@@ -954,7 +954,8 @@ function start(m){
     const wr=shuffle([...new Set(Object.keys(S.wrong).map(Number).concat(shaky()))].filter(i=>!mk.includes(i))).slice(0,12);
     const rest=shuffle(Q.map(q=>q.id).filter(i=>!mk.includes(i)&&!wr.includes(i)));
     ids=shuffle(mk.concat(wr,rest).slice(0,EXAM_N));}
-  sess={type,mode:m,title,items:ids.map(id=>({id,ord:order(Q[id-1]),ans:null})),i:m==='practice'?Math.min(S.pos,ids.length-1):0,done:false,filter:'all',end:m==='exam'?Date.now()+EXAM_MIN*6e4:0};
+  const pa=m==='practice'?(S.pa||{}):{};
+  sess={type,mode:m,title,items:ids.map(id=>({id,ord:order(Q[id-1]),ans:pa[id]!==undefined?pa[id]:null})),i:m==='practice'?Math.min(S.pos,ids.length-1):0,done:false,filter:'all',end:m==='exam'?Date.now()+EXAM_MIN*6e4:0};
   go('quiz');
 }
 
@@ -1048,6 +1049,7 @@ function renderQuiz(){
   <div class="jump"><button class="arr" id="sl" aria-label="גלול אחורה"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="strip" id="strip">${s.items.map((x,k)=>{let c='';if(x.ans!==null)c=exam?'a':(x.ans===0?'ok':'bad');else if(x.v&&k!==s.i)c='skip';return `<button class="${c} ${k===s.i?'c':''} ${isM(x.id)?'f':''}" data-j="${k}" aria-label="שאלה ${k+1}">${k+1}</button>`}).join('')}</div><button class="arr" id="sr" aria-label="גלול קדימה"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>`;
   app.querySelectorAll('.opt:not([disabled])').forEach(b=>b.onclick=()=>{
     it.ans=+b.dataset.o;
+    if(s.mode==='practice'){S.pa=S.pa||{};S.pa[it.id]=it.ans;save()}
     if(!exam){it.note=record(it.id,it.ans===0);
       if(it.ans===0){s.streak=(s.streak||0)+1;const g=10+Math.min(s.streak,10);s.pts=(s.pts||0)+g;S.best=Math.max(S.best||0,s.streak);save();s.fx={ok:1,g,k:+b.dataset.k}}
       else{s.streak=0;s.fx={ok:0};if(s.mode==='plan'&&!it.rq){it.rq=1;s.items.push({id:it.id,ord:order(Q[it.id-1]),ans:null,rq:1})}}
@@ -1059,7 +1061,7 @@ function renderQuiz(){
   if($('prev'))$('prev').onclick=()=>move(-1);
   if($('next'))$('next').onclick=()=>move(1);
   if($('skip'))$('skip').onclick=()=>{s.i=jumpTo;afterMove()};
-  if($('end'))$('end').onclick=()=>{if(s.mode==='practice'){S.pos=0;save()}if(s.mode==='plan'){if(s.items.every(x=>x.ans!==null))planDayDone();sess=null;return go('plan')}sess=null;go('home')};
+  if($('end'))$('end').onclick=()=>{if(s.mode==='practice'){S.pos=0;S.pa={};save()}if(s.mode==='plan'){if(s.items.every(x=>x.ans!==null))planDayDone();sess=null;return go('plan')}sess=null;go('home')};
   ['finish','finish2'].forEach(f=>{if($(f))$(f).onclick=finish});
   app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{s.i=+b.dataset.j;afterMove()});
   requestAnimationFrame(()=>app.style.minHeight='');
