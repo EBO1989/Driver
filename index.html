@@ -540,6 +540,17 @@ header{background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid #
 @keyframes pfill{from{width:0}}
 .pgo{font-size:13px;font-weight:600;color:#0284c7;white-space:nowrap}
 @media(max-width:720px){.pstrip{flex-wrap:wrap;gap:6px 10px;padding:9px 12px;margin-top:10px}.pl1{flex-basis:100%;flex-wrap:wrap;row-gap:0}.pl1 em{white-space:normal;font-size:12px;flex-basis:100%;padding-inline-start:38px;margin-top:-4px}.pbar2{flex:1 1 auto}.pl1 b{font-size:13px}}
+
+/* calmer quiz feedback */
+.qcard.still{animation:none!important}
+.qcard.shk,.qcard.wrongc{animation:none!important}
+.qcard.wrongc{box-shadow:0 0 0 2px #fca5a5,0 10px 30px #ef444418}
+.opt.bad{animation:badin .35s ease-out!important}
+@keyframes badin{from{background:#fff}}
+.qcard.still .opt.ok,.qcard.still .opt.ok .m{animation:okin .35s}
+#next.cd{position:relative;overflow:hidden}
+#next.cd::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:#ffffffb0;transform-origin:right;animation:cdw 2.6s linear forwards}
+@keyframes cdw{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 </style>
 </head>
 <body>
@@ -939,6 +950,7 @@ function bindMarks(root){root.querySelectorAll('[data-mark]').forEach(b=>b.oncli
 
 function renderQuiz(){
   const s=sess,it=s.items[s.i],q=Q[it.id-1],n=s.items.length,exam=s.type==='exam';
+  const same=s.lastI===s.i;s.lastI=s.i;const keepH=app.offsetHeight;app.style.minHeight=keepH+'px';
   it.v=1;
   const answered=s.items.filter(x=>x.ans!==null).length,left=n-answered;
   const skipped=s.items.map((x,k)=>k).filter(k=>k!==s.i&&s.items[k].v&&s.items[k].ans===null);
@@ -967,7 +979,7 @@ function renderQuiz(){
       <label class="auto"><input type="checkbox" id="auto" ${S.auto!==false?'checked':''}> מעבר אוטומטי אחרי תשובה נכונה</label>`}
     </div>
   </section>
-  <div class="card qcard ${reveal?(correct?'glow':'shk'):''}" id="qcard">
+  <div class="card qcard ${same?'still':''} ${reveal?(correct?'glow':'wrongc'):''}" id="qcard">
     <div class="qnum"><span>שאלה ${s.i+1} מתוך ${n}${exam?'':` · מספר ${q.id} בבנק`}${it.ans===null?'':exam?' · נענתה':''}${S.h[q.id]&&S.h[q.id].sh&&!reveal?` <span class="shb">בחיזוק ${S.h[q.id].st}/${NEED}</span>`:''}</span>${markBtn(q.id)}</div>
     <div class="qtext">${esc(q.q)}</div>
     <div class="opts">${optHTML(q,it,reveal)}</div>
@@ -999,6 +1011,7 @@ function renderQuiz(){
   if($('end'))$('end').onclick=()=>{if(s.mode==='practice'){S.pos=0;save()}if(s.mode==='plan'){if(s.items.every(x=>x.ans!==null))planDayDone();sess=null;return go('plan')}sess=null;go('home')};
   ['finish','finish2'].forEach(f=>{if($(f))$(f).onclick=finish});
   app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{s.i=+b.dataset.j;afterMove()});
+  requestAnimationFrame(()=>app.style.minHeight='');
   runTimer();
   const au=$('auto');if(au)au.onchange=()=>{S.auto=au.checked;save()};
   const st=$('strip');
@@ -1025,10 +1038,10 @@ function fx(){
     const st=document.getElementById('streak');if(st){st.classList.remove('bump');void st.offsetWidth;st.classList.add('bump')}
     if(MS[s.streak])toast(MS[s.streak],'ok');
     if(S.auto!==false&&s.i<s.items.length-1){const i0=s.i;autoT=setTimeout(()=>{if(sess===s&&s.i===i0&&view==='quiz')move(1)},1300)}
-  }
+  }else if(S.auto!==false&&s.i<s.items.length-1){const i0=s.i;const nb=document.getElementById('next');if(nb)nb.classList.add('cd');autoT=setTimeout(()=>{if(sess===s&&s.i===i0&&view==='quiz')move(1)},2600)}
 }
 function move(d){clearTimeout(autoT);sess.i=Math.max(0,Math.min(sess.items.length-1,sess.i+d));afterMove()}
-function afterMove(){if(sess.mode==='practice'){S.pos=sess.i;save()}renderQuiz();app.querySelector('.qcard').scrollIntoView({block:'nearest'})}
+function afterMove(){if(sess.mode==='practice'){S.pos=sess.i;save()}renderQuiz();const c=app.querySelector('.qcard'),r=c.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)window.scrollTo({top:window.scrollY+r.top-80,behavior:'smooth'})}
 
 let finArmed=false;
 function finish(force){
