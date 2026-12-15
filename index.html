@@ -447,6 +447,8 @@ header{background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid #
 .dk{color:#64748b!important}
 
 /* plan */
+.t8{--g:linear-gradient(135deg,#10b981,#6ee7b7);--sh:#10b98155}
+.mode:hover .okc .ck{stroke-dasharray:40;animation:gck2 .6s ease-out}@keyframes gck2{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
 .t7{--g:linear-gradient(135deg,#0ea5e9,#7dd3fc);--sh:#0ea5e955}
 .gi.pl{width:56px;height:56px}
 .mode:hover .cal .ck{stroke-dasharray:30;animation:gck .6s ease-out}
@@ -660,6 +662,7 @@ function renderPlan(){
     const back=document.createElement('button');back.className='lnk';back.textContent='ביטול, חזרה למסלול הקיים';back.onclick=()=>{S.plan=old;renderPlan()};app.querySelector('.plan-setup').appendChild(back)};
 }
 
+const known=()=>Object.keys(S.h).filter(k=>S.h[k].c>0).map(Number);
 const shaky=()=>Object.keys(S.h).filter(k=>S.h[k].sh).map(Number);
 const mastered=()=>Object.keys(S.h).filter(k=>S.h[k].last&&!S.h[k].sh).length;
 const cnt=o=>Object.keys(o).length;
@@ -709,7 +712,7 @@ function gauge(pct,ms){
 }
 function renderHome(){
   const seen=cnt(S.seen),w=cnt(S.wrong),m=cnt(S.marked),sk=shaky().length,ms=mastered(),pct=Math.round(ms/Q.length*100);
-  const pm=mission();
+  const pm=mission(),kq=known().length;
   const modes=[
     ['plan','t7','cal','מסלול למידה',pm?(pm.P.left>0?`עוד ${pm.P.left} ימים לסיום. היום: ${pm.ids.length} חדשות ו־${pm.rev.length} חזרות${pm.done?' (הושלם)':''}.`:'היום המבחן. בהצלחה!'):'בחר מתי מסתיים הקורס ונבנה לך תוכנית יומית מבוססת מחקר.',pm?(pm.done?'לצפייה במסלול':'למשימה של היום'):'לבנות מסלול',true],
     ['practice','t1','wheel','מצב תרגול','כל השאלות לפי הסדר, עם וי ירוק או איקס אדום אחרי כל תשובה.',S.pos>0?`להמשיך משאלה ${S.pos+1}`:'להתחיל לתרגל',true],
@@ -717,6 +720,7 @@ function renderHome(){
     ['wrong','t3','redo','חזרה על שגויות',w?`${w} שאלות שטעית בהן. תשובה נכונה מוציאה שאלה מהרשימה.`:'אין כרגע שאלות שגויות. כל הכבוד!','לתרגל שגויות',!!w],
     ['markedq','t4','bm','תרגול שמורות',m?`${m} שאלות ששמרת לחזרה, עם משוב מיידי.`:'עוד לא שמרת שאלות. לחץ על "שמור לחזרה" בכל שאלה.','לתרגל שמורות',!!m],
     ['shaky','t6','bolt','שאלות לחיזוק',sk?`${sk} שאלות שענית עליהן פעם נכון ופעם לא. יוצאות אחרי ${NEED} תשובות נכונות בימים שונים.`:'שאלה שתענה עליה פעם נכון ופעם לא נכון תופיע כאן עד שתשלוט בה.','לחזק',!!sk],
+    ['known','t8','okc','חזרה על שאלות שעניתי נכון',kq?`${kq} שאלות שכבר ענית עליהן נכון. עוברים עליהן שוב כדי לוודא שזה לא היה ניחוש.`:'כאן יופיעו שאלות שענית עליהן נכון, כדי לוודא שזה לא היה ניחוש.','לחזור עליהן',!!kq],
     ['study','t5','eye','למידת שמורות','כל השאלות ששמרת, עם התשובה הנכונה, לקריאה ולמידה.','לפתוח',!!m]];
   app.innerHTML=`
   <section class="hero3"><div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -779,7 +783,7 @@ function confetti(el){
 function meta(k){
   const last=S.hist[S.hist.length-1],best=S.hist.reduce((a,h)=>Math.max(a,h.s),0);
   const P7=planInfo();const v={plan:[P7?(P7.left>0?`עוד ${P7.left} ימים`:'יום המבחן'):'חדש',P7?Math.min(1,(P7.today-P7.p.start)/P7.T):null],practice:[`${S.pos}/${Q.length}`,S.pos/Q.length],exam:[S.hist.length?`שיא ${best}/${EXAM_N}`:'עוד לא נבחנת',S.hist.length?best/EXAM_N:0],
-    wrong:[`${cnt(S.wrong)} שאלות`,null],shaky:[`${shaky().length} שאלות`,null],markedq:[`${cnt(S.marked)} שאלות`,null],study:[`${cnt(S.marked)} שאלות`,null]}[k];
+    wrong:[`${cnt(S.wrong)} שאלות`,null],shaky:[`${shaky().length} שאלות`,null],markedq:[`${cnt(S.marked)} שאלות`,null],known:[`${known().length} שאלות`,null],study:[`${cnt(S.marked)} שאלות`,null]}[k];
   return `<span class="mmeta"><b>${v[0]}</b>${v[1]!==null?`<span class="mbar3"><i style="width:${Math.round(v[1]*100)}%"></i></span>`:''}</span>`;
 }
 function countUp(){
@@ -802,6 +806,8 @@ const P={
   d:'<g class="an st"><path class="w" d="M42 26V34M38 30H46" style="stroke-width:2.4"/></g>'},
  bk:{c:['#16a34a','#6ee7a0'],b:'<rect x="4" y="8" width="30" height="42" rx="6" transform="rotate(-8 19 29)"/>',f:'M8 16Q20 11 32 18Q44 11 56 16V52Q44 47 32 54Q20 47 8 52Z',
   d:'<path class="w" d="M32 19V52" style="stroke-width:2"/><g class="pg"><path class="w" d="M38 24Q44 21 50 23M38 31Q44 28 50 30M38 38Q44 35 50 37" style="stroke-width:2.2"/></g><path class="w" d="M14 24Q20 21 26 23M14 31Q20 28 26 30" style="stroke-width:2.2"/>'},
+ okc:{c:['#10b981','#6ee7b7'],b:'<rect x="30" y="4" width="30" height="30" rx="9"/>',f:'M32 10A22 22 0 1 1 31.99 10Z',
+  d:'<path class="w ck" d="M21 32L29 40L44 25" style="stroke-width:3.6"/>'},
  cal:{c:['#0ea5e9','#7dd3fc'],b:'<circle cx="46" cy="18" r="16"/>',f:'M10 16Q10 10 16 10H48Q54 10 54 16V50Q54 56 48 56H16Q10 56 10 50Z',
   d:'<path class="w" d="M22 5V14M42 5V14M10 24H54" style="stroke-width:2.6"/><path class="w ck" d="M23 39L29 45L41 33"/>'},
  light:{c:['#16a34a','#6ee7a0'],b:'<circle cx="44" cy="44" r="16"/>',f:'M28 4H40Q50 4 50 14V50Q50 60 40 60H28Q18 60 18 50V14Q18 4 28 4Z',
@@ -832,7 +838,7 @@ function img(k,cls){
   <g class="d">${p.d}</g></svg></span>`;
 }
 document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient></defs></svg>');
-const IMAP={cal:'cal',wheel:'automobile',clip:'stopwatch',redo:'warning',bolt:'bullseye',bm:'bookmark',eye:'open_book'};
+const IMAP={okc:'okc',cal:'cal',wheel:'automobile',clip:'stopwatch',redo:'warning',bolt:'bullseye',bm:'bookmark',eye:'open_book'};
 function icon(n){
   if(IMAP[n])return img(IMAP[n]);
   /* duotone illustrated icons, 48x48: soft fill + crisp white lines */
@@ -857,6 +863,7 @@ function start(m){
   else if(m==='markedq'){ids=shuffle(Object.keys(S.marked).map(Number));title='תרגול שמורות'}
   else if(m==='study'){return go('study')}
   else if(m==='plan'){return go('plan')}
+  else if(m==='known'){ids=shuffle(known());title='חזרה על שאלות שעניתי נכון'}
   else {type='exam';title='מבחן';
     const mk=shuffle(Object.keys(S.marked).map(Number)).slice(0,MARK_IN_EXAM);
     const wr=shuffle([...new Set(Object.keys(S.wrong).map(Number).concat(shaky()))].filter(i=>!mk.includes(i))).slice(0,12);
