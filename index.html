@@ -60,7 +60,7 @@ main{max-width:980px;margin:auto;padding:20px 16px 60px}
 .qtext{font-size:clamp(19px,2.6vw,23px);font-weight:700;line-height:1.35;margin:8px 0 18px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;align-items:center;gap:12px;text-align:start;width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);min-height:54px;font-size:17px}
-.opt:hover:not([disabled]){border-color:var(--pri)}
+@media(hover:hover){.opt:hover:not([disabled]){border-color:var(--pri)}}
 .opt .l{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--bg);font-weight:700;color:var(--mut)}
 .opt .t{flex:1}
 .opt .m{flex:none;width:30px;height:30px;border-radius:50%;display:none;place-items:center;color:#fff;font-weight:800}
@@ -170,7 +170,7 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:44px;border:1px
 .mark.on:hover{color:#fff}
 /* answers */
 .opt{transition:border-color .15s,background .15s,transform .15s}
-.opt:hover:not([disabled]){transform:translateX(-3px)}
+@media(hover:hover){.opt:hover:not([disabled]){transform:translateX(-3px)}}
 .opt.ok{animation:okin .35s}.opt.ok .m{animation:pop .4s}
 .opt.bad{animation:shake .4s}
 .fb{animation:up .3s both}
@@ -199,7 +199,7 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:44px;border:1px
 .qcard.glow{box-shadow:0 0 0 3px var(--ok),0 10px 30px #12a15033}
 .qcard.shk{animation:shake .45s}
 .opt .l{width:34px;height:34px;border-radius:10px;font-size:15px;border:1px solid var(--line)}
-.opt:hover:not([disabled]) .l{background:var(--pri);color:#fff;border-color:var(--pri)}
+@media(hover:hover){.opt:hover:not([disabled]) .l{background:var(--pri);color:#fff;border-color:var(--pri)}}
 .plus{direction:ltr;position:absolute;z-index:20;font-weight:800;font-size:26px;color:var(--ok);pointer-events:none;animation:plus 1.2s ease-out forwards}
 @keyframes plus{from{opacity:1;transform:translateY(0) scale(.8)}to{opacity:0;transform:translateY(-70px) scale(1.3)}}
 .toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:30;background:#0b1324;color:#fff;padding:12px 22px;border-radius:99px;font-weight:700;box-shadow:0 12px 30px #0006;animation:toast 2.2s both}
@@ -323,7 +323,7 @@ header{background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid #
 .qstats{color:var(--mut)}.qstats b{color:var(--ink)}.qstats .okq b{color:var(--ok)}.qstats .badq b{color:var(--bad)}.qstats .lft b{color:var(--pri)}.qstats .skq b{color:var(--skipi)}
 .tmr.low{color:#fff}
 .opt{background:#fff;border:1.5px solid #e4e9f2;border-radius:14px;min-height:56px}
-.opt:hover:not([disabled]){border-color:var(--pri);box-shadow:0 0 0 4px #2f6bff14}
+@media(hover:hover){.opt:hover:not([disabled]){border-color:var(--pri);box-shadow:0 0 0 4px #2f6bff14}}
 .opt .l{background:#f3f6fb;border-color:#e4e9f2;color:var(--mut)}
 .opt.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
 .btn.p{background:linear-gradient(135deg,#3b7bff,#2f6bff);border:0;box-shadow:0 8px 18px -6px #2f6bffaa}
@@ -600,6 +600,7 @@ const V='✓',X='✕';
 const KEY='drive-quiz-v1';
 let S={marked:{},wrong:{},seen:{},pos:0,hist:[],h:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s)}catch(e){}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 let cloud=null,saveT=null;
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
@@ -1044,7 +1045,7 @@ function renderQuiz(){
   </div>
   ${atEnd&&skipped.length?`<div class="skipbox"><b>דילגת על ${skipped.length} שאלות שעדיין לא ענית עליהן</b><span>לחץ על מספר כדי לחזור אליה:</span><div class="skl">${skipped.map(k=>`<button data-j="${k}">${k+1}</button>`).join('')}</div></div>`:''}
   <div class="jumpbar"><div class="leg">${exam?`<span><i style="background:var(--pri)"></i>נוכחית</span><span><i style="background:var(--pri2);border:1px solid var(--pri)"></i>נענתה</span>`:`<span><i style="background:var(--ok)"></i>נכונה</span><span><i style="background:var(--bad)"></i>שגויה</span>`}<span><i style="background:var(--skip);border:1px solid var(--skipb)"></i>דילגת</span><span><i style="background:var(--card);border:1px solid var(--line)"></i>לא נענתה</span><span><i style="background:var(--c2)"></i>שמורה</span></div>${exam?`<button class="btn" id="finish2">הגשת המבחן</button>`:''}</div>
-  <div class="jump"><button class="arr" id="sl" aria-label="גלול אחורה">›</button><div class="strip" id="strip">${s.items.map((x,k)=>{let c='';if(x.ans!==null)c=exam?'a':(x.ans===0?'ok':'bad');else if(x.v&&k!==s.i)c='skip';return `<button class="${c} ${k===s.i?'c':''} ${isM(x.id)?'f':''}" data-j="${k}" aria-label="שאלה ${k+1}">${k+1}</button>`}).join('')}</div><button class="arr" id="sr" aria-label="גלול קדימה">‹</button></div>`;
+  <div class="jump"><button class="arr" id="sl" aria-label="גלול אחורה"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="strip" id="strip">${s.items.map((x,k)=>{let c='';if(x.ans!==null)c=exam?'a':(x.ans===0?'ok':'bad');else if(x.v&&k!==s.i)c='skip';return `<button class="${c} ${k===s.i?'c':''} ${isM(x.id)?'f':''}" data-j="${k}" aria-label="שאלה ${k+1}">${k+1}</button>`}).join('')}</div><button class="arr" id="sr" aria-label="גלול קדימה"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>`;
   app.querySelectorAll('.opt:not([disabled])').forEach(b=>b.onclick=()=>{
     it.ans=+b.dataset.o;
     if(!exam){it.note=record(it.id,it.ans===0);
@@ -1091,7 +1092,7 @@ function fx(){
   }else if(S.auto!==false&&s.i<s.items.length-1){const i0=s.i;const nb=document.getElementById('next');if(nb)nb.classList.add('cd');autoT=setTimeout(()=>{if(sess===s&&s.i===i0&&view==='quiz')move(1)},2600)}
 }
 function move(d){clearTimeout(autoT);sess.i=Math.max(0,Math.min(sess.items.length-1,sess.i+d));afterMove()}
-function afterMove(){if(sess.mode==='practice'){S.pos=sess.i;save()}renderQuiz();const c=app.querySelector('.qcard'),r=c.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)window.scrollTo({top:window.scrollY+r.top-80,behavior:'smooth'})}
+function afterMove(){{const it=sess.items[sess.i];if(it&&it.ans===null&&!sess.done)it.ord=order(Q[it.id-1])}if(sess.mode==='practice'){S.pos=sess.i;save()}renderQuiz();const c=app.querySelector('.qcard'),r=c.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)window.scrollTo({top:window.scrollY+r.top-80,behavior:'smooth'})}
 
 let finArmed=false;
 function finish(force){
@@ -1170,7 +1171,8 @@ render();
     const snap=await ref.get();
     if(snap.exists){const d=snap.data();const r=JSON.parse(d.s||'{}');
       S.marked=Object.assign({},r.marked,S.marked);S.wrong=Object.assign({},r.wrong,S.wrong);S.seen=Object.assign({},r.seen,S.seen);for(const k in (r.h||{})){const a=r.h[k],b=S.h[k];if(!b||(a.c+a.w)>(b.c+b.w))S.h[k]=a}
-      if((r.hist||[]).length>S.hist.length)S.hist=r.hist;if(!S.pos&&r.pos)S.pos=r.pos;}
+      if((r.hist||[]).length>S.hist.length)S.hist=r.hist;if(!S.pos&&r.pos)S.pos=r.pos;
+      for(const k in r){if(S[k]===undefined||S[k]===null)S[k]=r[k]}if(r.lb){S.lb=S.lb||{};for(const k in r.lb){const a=r.lb[k],b=S.lb[k];if(!b||((a.n||0)>(b.n||0)))S.lb[k]=a}}}
     cloud=ref;save();if(view==='home')render();
   }catch(e){}
 })();
