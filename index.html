@@ -525,6 +525,21 @@ header{background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid #
 .hero3::after{content:"";position:absolute;inset:0;width:auto;height:auto;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,#ffffff99 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;animation:sheen 7s ease-in-out 1.2s infinite;pointer-events:none;mix-blend-mode:soft-light}
 @keyframes sheen{0%,70%{background-position:150% 0}100%{background-position:-60% 0}}
 @media (prefers-reduced-motion:reduce){.hero3 *,.hero3::after{animation:none!important}}
+
+.gauge.ign #garc,.gauge.ign #garc2{transition:stroke-dashoffset .8s cubic-bezier(.5,0,.3,1)!important}
+.gauge.ign #needle{transition:transform .8s cubic-bezier(.5,0,.3,1)!important}
+.gauge.ign .gdot{transition-delay:0s!important}
+.pstrip{grid-column:1/-1;display:flex;align-items:center;gap:14px;width:100%;font:inherit;text-align:start;background:#f8fafc;border:1px solid #eef2f7;border-radius:16px;padding:10px 14px;margin:16px 0 0;cursor:pointer;transition:background .2s,border-color .2s;animation:hup .7s cubic-bezier(.2,.8,.2,1) .25s both}
+.pstrip:hover{background:#f0f9ff;border-color:#bae6fd}
+.pl1{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
+.pl1 .gi.sm{width:28px;height:28px}
+.pl1 b{font-size:14px;font-weight:600;color:#0f172a;white-space:nowrap}
+.pl1 em{font-style:normal;font-size:13px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar2{flex:0 0 120px;height:5px;border-radius:99px;background:#e7ecf4;overflow:hidden}
+.pbar2 i{display:block;height:100%;width:calc(var(--f)*100%);background:linear-gradient(90deg,#0ea5e9,#22d3ee);border-radius:inherit;animation:pfill 1.2s cubic-bezier(.2,.8,.2,1) .5s both}
+@keyframes pfill{from{width:0}}
+.pgo{font-size:13px;font-weight:600;color:#0284c7;white-space:nowrap}
+@media(max-width:720px){.pstrip{flex-wrap:wrap;gap:6px 10px;padding:9px 12px;margin-top:10px}.pl1{flex-basis:100%;flex-wrap:wrap;row-gap:0}.pl1 em{white-space:normal;font-size:12px;flex-basis:100%;padding-inline-start:38px;margin-top:-4px}.pbar2{flex:1 1 auto}.pl1 b{font-size:13px}}
 </style>
 </head>
 <body>
@@ -596,6 +611,7 @@ function lbRecord(id,ok){
     e.d=t+GAPS[e.b];if(e.b<3)e.d=Math.max(t+1,Math.min(e.d,P.p.end-1))}
   else{e.b=0;e.d=t+1}
   e.l=t;e.n=(e.n||0)+1;
+  const c=P.p.cur;if(c&&c.d===t&&(c.ids.includes(+id)||c.rev.includes(+id))){c.a=c.a||{};c.a[id]=1}
 }
 function mission(fresh){
   const P=planInfo();if(!P)return null;const {p,today}=P,lb=LB();
@@ -759,8 +775,11 @@ function renderHome(){
       ${S.hist.length?`<div class="lvl">`:''}${(()=>{const L=S.hist[S.hist.length-1];if(!L)return '';const ok=L.s>=PASS;return `<span class="dot" style="background:${ok?'#10b981':'#ef4444'}"></span>מבחן אחרון: <b style="font-weight:700;margin-inline-start:4px;color:${ok?'#059669':'#dc2626'}">${L.s}/${EXAM_N} ${ok?'עברת':'לא עברת'}</b>`})()}${S.hist.length?'</div>':''}
     </div>
     <div class="gwrap">${gauge(pct,ms)}</div>
+    ${(()=>{const M=mission();if(!M)return `<button class="pstrip" data-go="plan"><span class="pl1">${img('cal','sm')}<b>מסלול למידה</b><em>עוד לא הגדרת תאריך סיום לקורס</em></span><span class="pgo">להגדרה ←</span></button>`;
+      const tot=M.ids.length+M.rev.length,dn=Object.keys((M.P.p.cur&&M.P.p.cur.a)||{}).length,f=tot?Math.min(1,dn/tot):1,lb=LB(),deep=Object.keys(lb).filter(id=>lb[id].b>=3).length;
+      return `<button class="pstrip" data-go="plan"><span class="pl1">${img('cal','sm')}<b>מסלול למידה</b><em>${M.P.left>0?`עוד ${M.P.left} ימים · היום ${Math.min(dn,tot)}/${tot}${M.done||f>=1?' ✓':''} · ${deep} נלמדו לעומק`:'היום המבחן'}</em></span><span class="pbar2"><i style="--f:${f}"></i></span><span class="pgo">${M.done||f>=1?'למסלול':'להמשך'} ←</span></button>`})()}
     <div class="hstats">
-      <div><b data-n="${seen}">0</b><span>נענו בתרגול</span></div>
+      <div><b data-n="${seen}">0</b><span>שאלות שענית</span></div>
       <div><b data-n="${w}">0</b><span>שגויות לחזרה</span></div>
       <div><b data-n="${sk}">0</b><span>לחיזוק</span></div>
       <div><b data-n="${m}">0</b><span>שמורות</span></div>
@@ -773,10 +792,14 @@ function renderHome(){
   </section>
   <p class="note">ההתקדמות, השמורות והשגויות נשמרות אוטומטית. סדר התשובות מתערבב בכל פעם.</p>`;
   app.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(b.dataset.m));
+  app.querySelectorAll('[data-go=plan]').forEach(b=>b.onclick=()=>go('plan'));
   countUp();
   app.querySelectorAll('.mode').forEach((b,i)=>setTimeout(()=>{b.classList.add('play');setTimeout(()=>b.classList.remove('play'),1600)},400+i*180));
   const off=418.9*(1-pct/100),ga=document.getElementById('garc'),gb=document.getElementById('garc2'),nd=document.getElementById('needle');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{ga.style.strokeDashoffset=off;gb.style.strokeDashoffset=off;nd.style.transform=`rotate(${-120+240*pct/100}deg)`;app.querySelectorAll('.gauge .gdot').forEach(c=>{if(+c.dataset.p<=pct)c.classList.add('on')});const sh=document.getElementById('gshim');if(sh&&pct>2){const L=418.9*pct/100;sh.style.setProperty('--L',L);sh.classList.add('run')}}));
+  const ign=!window.__ign&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(ign){window.__ign=1;const gw=app.querySelector('.gauge');gw.classList.add('ign');requestAnimationFrame(()=>requestAnimationFrame(()=>{ga.style.strokeDashoffset=0;gb.style.strokeDashoffset=0;nd.style.transform='rotate(120deg)';app.querySelectorAll('.gauge .gdot').forEach(c=>c.classList.add('on'))}));
+    setTimeout(()=>{gw.classList.remove('ign');app.querySelectorAll('.gauge .gdot').forEach(c=>c.classList.remove('on'))},900)}
+  setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{ga.style.strokeDashoffset=off;gb.style.strokeDashoffset=off;nd.style.transform=`rotate(${-120+240*pct/100}deg)`;app.querySelectorAll('.gauge .gdot').forEach(c=>{if(+c.dataset.p<=pct)c.classList.add('on')});const sh=document.getElementById('gshim');if(sh&&pct>2){const L=418.9*pct/100;sh.style.setProperty('--L',L);sh.classList.add('run')}})),ign?1000:0);
 }
 
 function dailyQ(){
