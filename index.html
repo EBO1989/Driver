@@ -563,13 +563,13 @@ header{background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid #
 #next.cd{position:relative;overflow:hidden}
 #next.cd::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:#ffffffb0;transform-origin:right;animation:cdw 2.6s linear forwards}
 @keyframes cdw{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-/* save button: one line, light */
-.mark,.mark.on{white-space:nowrap;flex:none;border:0;background:none;box-shadow:none;padding:4px 2px;min-height:32px;font-size:13px;font-weight:400;gap:5px;color:var(--mut)}
-.mark svg{width:15px;height:15px;opacity:.85}
-.mark:hover{background:none;color:var(--ink)}
-.mark.on,.mark.on:hover{color:var(--c2,var(--pri));font-weight:500}
+/* save button: one line, light chip */
+.mark,.mark.on{white-space:nowrap;flex:none;border:0;box-shadow:none;padding:6px 11px;min-height:32px;border-radius:999px;font-size:13.5px;font-weight:500;gap:6px;color:#5b5f86;background:rgba(108,92,231,.07)}
+.mark svg{width:16px;height:16px;opacity:.9}
+.mark:hover{background:rgba(108,92,231,.12);color:var(--ink)}
+.mark.on,.mark.on:hover{color:#5b45d6;background:rgba(108,92,231,.14);font-weight:600}
 .mark.on svg{opacity:1}
-.qnum>span:first-child{min-width:0}
+.qnum>span:first-child{min-width:0;font-size:13.5px}
 </style>
 </head>
 <body>
