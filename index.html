@@ -77,6 +77,18 @@ main{max-width:980px;margin:auto;padding:20px 16px 60px}
 .btn.g{background:var(--ok);color:#fff;border-color:var(--ok)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .nav .sp{flex:1}
+.xpl{display:inline-flex;align-items:center;gap:6px;margin:-4px 0 14px;border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 12px;min-height:38px;font-size:14px;font-weight:500;color:var(--pri);background:var(--card);transition:background .15s,border-color .15s}
+.xpl:hover{background:var(--pri2);border-color:var(--pri)}.xpl svg{width:17px;height:17px}
+.xov{position:fixed;inset:0;z-index:60;background:rgba(15,20,27,.38);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
+.xov.on{opacity:1}.xov .xs{background:var(--card);color:var(--ink);width:min(560px,100%);max-height:86vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 20px 28px;transform:translateY(24px);transition:transform .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.12)}
+.xov.on .xs{transform:none}@media(min-width:700px){.xov{align-items:center}.xov .xs{border-radius:22px}}
+.xs h3{margin:0 0 4px;font-size:19px;font-weight:700}.xs .sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+.xs .xb{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.xs .xb b.t{display:block;font-size:16px;margin-bottom:4px}.xs .xb p{margin:4px 0;font-size:15px}
+.xs .xb.hl{border-color:var(--pri);background:var(--pri2)}
+.xs .rule{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 2px}.xs .rule span{background:var(--bg);border-radius:10px;padding:6px 10px;font-size:14px;font-weight:500;direction:rtl}
+.xs .tip{border-inline-start:3px solid var(--ok);padding:8px 12px;background:var(--okbg);border-radius:10px;font-size:15px;margin:4px 0 12px}
+.xs .ex{font-size:14px;color:var(--mut)}.xs .cls{width:100%;margin-top:8px}
 .mark{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;min-height:40px;font-size:14px;font-weight:500;color:var(--mut)}
 .mark.on{background:var(--starbg);border-color:var(--star);color:var(--star);font-weight:700}
 .mark svg{width:18px;height:18px}
@@ -945,6 +957,28 @@ function optHTML(q,it,reveal){
     return `<button class="opt ${c}" data-k="${k}" data-o="${oi}" ${reveal?'disabled':''}><span class="l">${L[k]}</span><span class="t">${esc(q.o[oi])}</span><span class="m">${mk}</span></button>`;
   }).join('');
 }
+/* explanations: distance rules (braking grows by the square of speed) */
+const XT={brake:[8,36,180,195,317,330,345,444],react:[37,38,94,328,333],stop:[96,360,416,440]};
+const xTopic=id=>Object.keys(XT).find(k=>XT[k].includes(id));
+const BULB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>';
+function xplBtn(id){return xTopic(id)?`<button class="xpl" data-xpl="${id}">${BULB}הסבר: איך מחשבים מרחקים</button>`:''}
+function openXpl(id){
+  const k=xTopic(id);
+  const html=`<div class="xs" role="dialog" aria-modal="true" aria-label="הסבר"><h3>מרחק תגובה, בלימה ועצירה</h3><p class="sub">שלושה מרחקים, ולכל אחד כלל משלו</p>
+  <div class="xb ${k==='react'?'hl':''}"><b class="t">מרחק תגובה</b><p>מהרגע שראית סכנה ועד שהרגל מגיעה לבלם.</p><p><b>גדל באותו יחס כמו המהירות.</b></p><div class="rule"><span>מהירות פי 2 ← מרחק פי 2</span><span>מהירות חצי ← מרחק חצי</span></div><p class="ex">דוגמה: 40 קמ״ש = 8.5 מטר, אז 80 קמ״ש = 17 מטר</p></div>
+  <div class="xb ${k==='brake'?'hl':''}"><b class="t">מרחק בלימה</b><p>מהרגע שלחצת על הבלם ועד שהרכב עוצר.</p><p><b>גדל לפי הריבוע של המהירות.</b></p><div class="rule"><span>מהירות פי 2 ← מרחק פי 4</span><span>מהירות פי 3 ← מרחק פי 9</span></div>
+  <p class="ex">דוגמה: 30 קמ״ש = 5 מטר. 60 קמ״ש הוא פי 2 במהירות, ולכן 2×2 = פי 4, כלומר 5×4 = 20 מטר</p></div>
+  <div class="xb ${k==='stop'?'hl':''}"><b class="t">מרחק עצירה</b><p>הכול ביחד: <b>מרחק תגובה + מרחק בלימה</b>.</p></div>
+  <div class="tip"><b>טיפ בלי חישוב, "כפול בכפול":</b> כמה פעמים המהירות גדלה? כופלים את המספר בעצמו. בבלימה פי 2 הופך לפי 4. בתגובה פי 2 נשאר פי 2.</div>
+  <button class="btn p cls" data-xclose>הבנתי</button></div>`;
+  const ov=document.createElement('div');ov.className='xov';ov.innerHTML=html;document.body.appendChild(ov);
+  requestAnimationFrame(()=>ov.classList.add('on'));
+  const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),220);document.removeEventListener('keydown',esc_)};
+  const esc_=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc_);
+  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-xclose]'))close()};
+  ov.querySelector('[data-xclose]').focus({preventScroll:true});ov.querySelector('.xs').scrollTop=0;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-xpl]');if(b)openXpl(+b.dataset.xpl)});
 function markBtn(id){return `<button class="mark ${isM(id)?'on':''}" data-mark="${id}" aria-pressed="${isM(id)}">${isM(id)?STAR:STARO}<span>${isM(id)?'שמורה לחזרה':'שמור לחזרה'}</span></button>`}
 function bindMarks(root){root.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{const id=+b.dataset.mark;toggleMark(id);b.outerHTML=markBtn(id);bindMarks(root)})}
 
@@ -982,6 +1016,7 @@ function renderQuiz(){
   <div class="card qcard ${same?'still':''} ${reveal?(correct?'glow':'wrongc'):''}" id="qcard">
     <div class="qnum"><span>שאלה ${s.i+1} מתוך ${n}${exam?'':` · מספר ${q.id} בבנק`}${it.ans===null?'':exam?' · נענתה':''}${S.h[q.id]&&S.h[q.id].sh&&!reveal?` <span class="shb">בחיזוק ${S.h[q.id].st}/${NEED}</span>`:''}</span>${markBtn(q.id)}</div>
     <div class="qtext">${esc(q.q)}</div>
+    ${exam?'':xplBtn(q.id)}
     <div class="opts">${optHTML(q,it,reveal)}</div>
     ${reveal?`<div class="fb ${correct?'ok':'bad'}">${correct?V+' תשובה נכונה!':X+' תשובה שגויה. התשובה הנכונה מסומנת בירוק.'}</div>${it.note?`<div class="fb info">${esc(it.note)}</div>`:''}`:''}
     <div class="nav">
@@ -1060,7 +1095,7 @@ function finish(force){
 function reviewCard(it,k){
   const q=Q[it.id-1],ok=it.ans===0,none=it.ans===null;
   return `<div class="card rv"><div class="qnum"><span>שאלה ${k+1} · <b style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?V+' נכון':none?X+' לא נענתה':X+' שגוי'}</b></span>${markBtn(q.id)}</div>
-  <div class="qtext">${esc(q.q)}</div><div class="opts">${optHTML(q,it,true)}</div></div>`;
+  <div class="qtext">${esc(q.q)}</div>${xplBtn(q.id)}<div class="opts">${optHTML(q,it,true)}</div></div>`;
 }
 function renderResult(){
   const s=sess,n=s.items.length,sc=s.items.filter(x=>x.ans===0).length,bad=n-sc,pass=sc>=PASS;
