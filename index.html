@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="נהיגה נכונה">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>נהיגה נכונה – תרגול ומבחן</title>
+<meta name="claude:search" content="אפליקציית לימוד לבנק השאלות של קורס נהיגה נכונה בסיסי. אפשר לתרגל את כל השאלות לפי הסדר עם משוב מיידי, לגשת למבחן של 50 שאלות אקראיות עם ציון עובר 30, ולחזור על שאלות שגויות ושמורות. עיצוב נקי בעברית מימין לשמאל, בדומה לאפליקציית תיאוריה או שאלון אמריקאי.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f9,#0f141b);--card:light-dark(#fff,#18202a);--ink:light-dark(#16202c,#e8edf3);--mut:light-dark(#5d6b7c,#93a1b2);
+--line:light-dark(#e1e6ee,#2a3542);--pri:light-dark(#1f4fd8,#6f95ff);--pri2:light-dark(#e8eefe,#1c2a4d);--onpri:#fff;
+--ok:light-dark(#12804a,#3ccf86);--okbg:light-dark(#e5f6ec,#123224);--bad:light-dark(#d02a2a,#ff6b6b);--badbg:light-dark(#fdeaea,#3a1717);
+--star:light-dark(#c77700,#ffbf47);--starbg:light-dark(#fff4dd,#3a2c10);--head:light-dark(#14243d,#0b1018)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+header{background:var(--head);color:#fff}
+.bar{max-width:980px;margin:auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--pri);display:grid;place-items:center;flex:none}
+.bar h1{font-size:19px;margin:0;font-weight:700;line-height:1.2}
+.bar small{display:block;color:#aab8cc;font-size:13px;font-weight:400}
+.bar .sp{flex:1}
+.hbtn{color:#fff;border:1px solid #ffffff40;border-radius:10px;padding:8px 14px;min-height:44px}
+main{max-width:980px;margin:auto;padding:20px 16px 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.big{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.05;margin:0 0 8px}
+.mut{color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{border-radius:12px;padding:12px;background:var(--bg)}
+.stat b{display:block;font-size:28px;line-height:1.1}
+.stat span{font-size:13px;color:var(--mut)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.mode{text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;min-height:150px;transition:border-color .15s,transform .15s}
+.mode:hover{border-color:var(--pri);transform:translateY(-2px)}
+.mode .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--pri2);color:var(--pri);margin-bottom:4px}
+.mode h3{margin:0;font-size:18px}
+.mode p{margin:0;color:var(--mut);font-size:14px}
+.mode .go{margin-top:auto;color:var(--pri);font-weight:700;font-size:14px}
+.mode[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top h2{margin:0;font-size:22px;flex:1}
+.pill{background:var(--pri2);color:var(--pri);border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--pri);border-radius:99px;transition:width .2s}
+.qnum{color:var(--mut);font-size:14px;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qtext{font-size:clamp(19px,2.6vw,23px);font-weight:700;line-height:1.35;margin:8px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:start;width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);min-height:54px;font-size:17px}
+.opt:hover:not([disabled]){border-color:var(--pri)}
+.opt .l{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--bg);font-weight:700;color:var(--mut)}
+.opt .t{flex:1}
+.opt .m{flex:none;width:30px;height:30px;border-radius:50%;display:none;place-items:center;color:#fff;font-weight:800}
+.opt.sel{border-color:var(--pri);background:var(--pri2)}
+.opt.sel .l{background:var(--pri);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .m{display:grid;background:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .m{display:grid;background:var(--bad)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:700;display:flex;align-items:center;gap:10px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{min-height:46px;padding:10px 20px;border-radius:12px;font-weight:700;background:var(--bg);border:1px solid var(--line)}
+.btn.p{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.btn.g{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.nav .sp{flex:1}
+.mark{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;min-height:40px;font-size:14px;font-weight:500;color:var(--mut)}
+.mark.on{background:var(--starbg);border-color:var(--star);color:var(--star);font-weight:700}
+.mark svg{width:18px;height:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:16px}
+.grid button{height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500}
+.grid button.a{background:var(--pri2);border-color:var(--pri);color:var(--pri)}
+.grid button.c{outline:2px solid var(--ink);outline-offset:1px}
+.grid button.f{box-shadow:inset 0 -4px 0 var(--star)}
+.grid button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.grid button.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;margin-bottom:16px}
+@media(max-width:720px){.res{grid-template-columns:minmax(0,1fr)}}
+.verdict{border-radius:16px;padding:24px;color:#fff}
+.verdict.pass{background:var(--ok)}.verdict.fail{background:var(--bad)}
+.verdict .big{font-size:clamp(40px,8vw,64px)}
+.verdict p{margin:0;font-size:18px;font-weight:500}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.tab{border:1px solid var(--line);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:500;background:var(--card)}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rv{margin-bottom:12px}
+.rv .qtext{font-size:18px;margin:6px 0 12px}
+.rv .opt{font-size:16px;min-height:46px;padding:10px 14px}
+.empty{text-align:center;padding:40px 20px;color:var(--mut)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select,input[type=number]{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);color:var(--ink)}
+.note{font-size:13px;color:var(--mut);margin-top:24px;text-align:center}
+.hist{display:grid;gap:6px;margin-top:8px}
+.hist div{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- v2 ---- */
+:root{--c1:#2f6bff;--c1b:#5b8cff;--c2:#7a4dff;--c2b:#a07cff;--c3:#ff5a5f;--c3b:#ff8a7a;--c4:#10b3a3;--c4b:#4fd8c4;--c5:#12a150;--c5b:#4cd685}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes okin{from{transform:scale(.96)}60%{transform:scale(1.02)}to{transform:none}}
+@keyframes road{to{stroke-dashoffset:-80}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes cloud{from{transform:translateX(-120px)}to{transform:translateX(620px)}}
+@keyframes red{0%,40%{opacity:1}41%,100%{opacity:.18}}
+@keyframes yel{0%,40%{opacity:.18}41%,55%{opacity:1}56%,100%{opacity:.18}}
+@keyframes grn{0%,55%{opacity:.18}56%,100%{opacity:1}}
+@keyframes wig{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}60%{transform:rotate(6deg)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.hero2{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#1d3fb8,#3a6cff 55%,#7fb2ff);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;margin-bottom:18px;animation:up .5s both}
+@media(max-width:720px){.hero2{grid-template-columns:minmax(0,1fr)}}
+.hero2 .tx{padding:28px 26px;position:relative;z-index:1}
+.hero2 h2{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:0 0 10px;font-weight:800}
+.hero2 p{margin:0 0 18px;color:#e3ebff;font-size:17px}
+.hero2 svg.scene{width:100%;height:auto;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#ffffff26;border:1px solid #ffffff40;border-radius:14px;padding:8px 14px;min-width:92px;backdrop-filter:blur(4px)}
+.chip b{display:block;font-size:24px;line-height:1.1}
+.chip span{font-size:13px;color:#dfe8ff}
+.road-dash{stroke-dasharray:40 40;animation:road 1s linear infinite}
+.car{animation:bob .6s ease-in-out infinite}
+.cl{animation:cloud 26s linear infinite}.cl2{animation-duration:38s;animation-delay:-14s}
+.l-r{animation:red 6s infinite}.l-y{animation:yel 6s infinite}.l-g{animation:grn 6s infinite}
+.modes{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.mode{position:relative;overflow:hidden;animation:up .5s both;border:0;box-shadow:0 1px 2px #0000000d,0 6px 20px #1a2a4a12;min-height:190px;padding:20px}
+.mode:nth-child(2){animation-delay:.07s}.mode:nth-child(3){animation-delay:.14s}.mode:nth-child(4){animation-delay:.21s}.mode:nth-child(5){animation-delay:.28s}
+.mode:hover{transform:translateY(-4px);box-shadow:0 10px 30px #1a2a4a26}
+.mode:hover .ic{animation:wig .5s}
+.mode .ic{width:56px;height:56px;border-radius:16px;color:#fff;box-shadow:0 6px 14px var(--sh)}
+.mode .ic svg{width:28px;height:28px}
+.mode::after{content:"";position:absolute;inset-inline-start:-40px;bottom:-40px;width:130px;height:130px;border-radius:50%;background:var(--g);opacity:.08}
+.mode[disabled]:hover{transform:none;box-shadow:0 1px 2px #0000000d,0 6px 20px #1a2a4a12}.mode[disabled]:hover .ic{animation:none}
+.mode .go{display:inline-flex;align-items:center;gap:6px}
+.mode:hover .go{gap:10px}
+.t1{--g:linear-gradient(135deg,var(--c1),var(--c1b));--sh:#2f6bff55}.t2{--g:linear-gradient(135deg,var(--c2),var(--c2b));--sh:#7a4dff55}
+.t3{--g:linear-gradient(135deg,var(--c3),var(--c3b));--sh:#ff5a5f55}.t4{--g:linear-gradient(135deg,var(--c4),var(--c4b));--sh:#10b3a355}.t5{--g:linear-gradient(135deg,var(--c5),var(--c5b));--sh:#12a15055}
+.mode .ic{background:var(--g)}
+.histc{animation:up .5s .3s both;margin-top:18px}
+/* bookmark */
+.mark{border:0;background:var(--bg);color:var(--mut);border-radius:99px;padding:6px 14px 6px 10px;min-height:42px;gap:8px;font-weight:500;transition:background .2s,color .2s,box-shadow .2s}
+.mark:hover{color:var(--c2);background:light-dark(#f0ebff,#271d45)}
+.mark svg{width:20px;height:20px}
+.mark.on{background:linear-gradient(135deg,var(--c2),var(--c1));color:#fff;font-weight:700;box-shadow:0 4px 14px #5b4dff44}
+.mark.on svg{animation:pop .35s}
+.mark.on:hover{color:#fff}
+/* answers */
+.opt{transition:border-color .15s,background .15s,transform .15s}
+.opt:hover:not([disabled]){transform:translateX(-3px)}
+.opt.ok{animation:okin .35s}.opt.ok .m{animation:pop .4s}
+.opt.bad{animation:shake .4s}
+.fb{animation:up .3s both}
+.qcard{animation:up .3s both}
+/* quiz head */
+.qhead{border-radius:22px;color:#fff;padding:18px 20px 14px;margin-bottom:14px;position:relative;overflow:hidden;
+ background:radial-gradient(100% 120% at 0% 0%,#1e3a8a 0%,transparent 60%),linear-gradient(160deg,#0b1324,#111c36);box-shadow:0 14px 36px #0b132430}
+.qh1{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.qbig{font-size:18px;color:#b8c4d9}.qbig b{font-size:40px;color:#fff;font-weight:800;line-height:1}.qbig small{font-size:18px;color:#94a3b8;margin-inline-start:2px}
+.qhead .kick{margin-bottom:6px}
+.qside{display:flex;gap:10px}
+.streak,.pts,.tmr{display:flex;align-items:center;gap:6px;background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:8px 12px}
+.streak svg,.tmr svg{width:22px;height:22px;color:#94a3b8}.streak b,.pts b,.tmr b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.streak span,.pts span{font-size:13px;color:#94a3b8}
+.streak.hot{background:linear-gradient(135deg,#f97316,#facc15);border-color:transparent;color:#1a1200}.streak.hot svg,.streak.hot span{color:#1a1200}
+.streak.bump{animation:pop .45s}
+.tmr.low{background:var(--bad);border-color:var(--bad)}.tmr.low svg{color:#fff}
+.qbar{position:relative;height:8px;background:#ffffff1a;border-radius:99px;overflow:hidden;margin:14px 0 10px}
+.qbar i,.qbar em{position:absolute;inset-block:0;inset-inline-start:0;border-radius:99px;transition:width .4s}
+.qbar i{background:linear-gradient(90deg,#3b82f6,#22d3ee)}.qbar em{background:#34d399}
+.qstats{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px;color:#b8c4d9;align-items:center}
+.qstats b{color:#fff;font-size:16px}.qstats .okq b{color:#4ade80}.qstats .badq b{color:#f87171}.qstats .lft b{color:#a5b4fc}.qstats .skq b{color:#fca5a5}
+.auto{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;cursor:pointer;font-size:13px}
+.auto input{width:18px;height:18px;accent-color:#22d3ee}
+.qcard{transition:box-shadow .3s}
+.qcard.glow{box-shadow:0 0 0 3px var(--ok),0 10px 30px #12a15033}
+.qcard.shk{animation:shake .45s}
+.opt .l{width:34px;height:34px;border-radius:10px;font-size:15px;border:1px solid var(--line)}
+.opt:hover:not([disabled]) .l{background:var(--pri);color:#fff;border-color:var(--pri)}
+.plus{direction:ltr;position:absolute;z-index:20;font-weight:800;font-size:26px;color:var(--ok);pointer-events:none;animation:plus 1.2s ease-out forwards}
+@keyframes plus{from{opacity:1;transform:translateY(0) scale(.8)}to{opacity:0;transform:translateY(-70px) scale(1.3)}}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:30;background:#0b1324;color:#fff;padding:12px 22px;border-radius:99px;font-weight:700;box-shadow:0 12px 30px #0006;animation:toast 2.2s both}
+.toast.ok{background:linear-gradient(135deg,#f97316,#facc15);color:#1a1200}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-20px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+/* mode meta */
+.mtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.mmeta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:13px;color:var(--mut);text-align:end}
+.mmeta b{font-size:14px;color:var(--ink);font-weight:700}
+.mbar3{width:90px;height:6px;background:var(--line);border-radius:99px;overflow:hidden}.mbar3 i{display:block;height:100%;background:var(--g);border-radius:99px}
+.mode{min-height:200px}
+.mode .go{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* hero3 */
+.hero3{position:relative;overflow:hidden;border-radius:24px;color:#fff;margin-bottom:18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:8px 24px;padding:28px 28px 0;
+ background:radial-gradient(120% 90% at 15% 0%,#1e3a8a 0%,transparent 60%),radial-gradient(80% 80% at 100% 100%,#0e7490aa 0%,transparent 60%),linear-gradient(160deg,#0b1324,#111c36);
+ box-shadow:0 20px 50px #0b132433;animation:up .5s both}
+.hero3::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero3>*{position:relative}
+.kick{display:inline-block;font-size:13px;color:#93c5fd;background:#3b82f61f;border:1px solid #3b82f640;border-radius:99px;padding:4px 12px;margin-bottom:12px}
+.hero3 h2{font-size:clamp(30px,4.4vw,44px);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:-.5px}
+.hero3 p{margin:0 0 16px;color:#b8c4d9;font-size:16px;max-width:46ch}
+.lvl{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;background:#ffffff0f;border:1px solid #ffffff1f;border-radius:12px;padding:8px 14px}
+.lvl .dot{width:10px;height:10px;border-radius:50%;box-shadow:0 0 10px currentColor}
+.gwrap{display:flex;justify-content:center}
+.gauge{width:100%;max-width:270px;height:auto;overflow:visible}
+.gauge .gdot{fill:#cbd5e1}.gauge .gdot.big{fill:#94a3b8}
+.gauge .gsub{fill:#94a3b8;font:500 12px Heebo,Arial}
+.gauge .gcap{fill:#475569;font:600 13px Heebo,Arial}
+@media(max-width:720px){.gauge{max-width:220px!important}}
+#garc{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+#garc,#garc2{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+#needle{transform-box:view-box;transform-origin:130px 130px;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.hstats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff1f;margin:18px -28px 0;background:#ffffff08}
+.hstats div{padding:14px 18px;border-inline-start:1px solid #ffffff14}.hstats div:first-child{border:0}
+.hstats b{display:block;font-size:26px;line-height:1.1;font-weight:800}.hstats span{font-size:13px;color:#94a3b8}
+@media(max-width:720px){.hero3{grid-template-columns:minmax(0,1fr);padding:22px 18px 0}.hstats{margin:12px -18px 0;grid-template-columns:repeat(2,minmax(0,1fr))}.hstats div:nth-child(3){border:0}.hstats div:nth-child(n+3){border-top:1px solid #ffffff14}.gauge{max-width:280px}}
+/* mastery */
+.mast{display:flex;align-items:center;gap:14px;background:#ffffff1f;border:1px solid #ffffff38;border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.mring{width:92px;height:92px;flex:none}.mring circle{fill:none;stroke-width:11}.mring .bg{stroke:#ffffff38}.mring .fg{stroke:#7dffb8;stroke-linecap:round;transition:stroke-dashoffset 1.3s ease}
+.mast>div{flex:1}.mast>div>b{display:block;font-size:18px}.mast span{font-size:14px;color:#e3ebff}
+.mbar{height:8px;background:#ffffff38;border-radius:99px;margin-top:8px;overflow:hidden}.mbar i{display:block;height:100%;background:#7dffb8;border-radius:99px}
+.t6{--g:linear-gradient(135deg,#ff8a1f,#ffb85c);--sh:#ff8a1f55}
+.shb{display:inline-block;background:light-dark(#fff1e3,#3a2410);color:light-dark(#b55600,#ffb85c);border-radius:99px;padding:1px 10px;font-weight:700;font-size:13px}
+.fb.info{background:var(--pri2);color:var(--pri);font-weight:500}
+/* skipped */
+:root{--skip:light-dark(#ffe3e3,#3d1c1c);--skipb:light-dark(#ffb3b3,#7a3434);--skipi:light-dark(#c0392b,#ff8f8f)}
+.strip button.skip{background:var(--skip);border-color:var(--skipb);color:var(--skipi)}
+.st.skp{background:var(--skip);border-color:var(--skipb)}.st.skp b{color:var(--skipi)}
+.skipbox{margin-top:14px;background:var(--skip);border:1px solid var(--skipb);border-radius:16px;padding:14px 16px;display:grid;gap:6px;animation:up .3s both}
+.skipbox b{color:var(--skipi);font-size:17px}.skipbox span{font-size:14px;color:var(--mut)}
+.skl{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.skl button{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--skipb);color:var(--skipi);font-weight:700}
+.skl button:hover{background:var(--skipi);color:#fff}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.chip{min-width:0;padding:8px 10px}
+@media(max-width:420px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* timer */
+.st.tmr{background:var(--ink);border-color:var(--ink);color:var(--bg)}.st.tmr span{color:inherit;opacity:.75}.st.tmr b{font-variant-numeric:tabular-nums}
+.st.tmr.low{background:var(--bad);border-color:var(--bad);color:#fff}
+/* status */
+.status{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;display:flex;flex-direction:column;min-width:96px}
+.st span{font-size:13px;color:var(--mut)}.st b{font-size:22px;line-height:1.15}
+.st.big1{background:var(--pri);border-color:var(--pri);color:#fff}.st.big1 span{color:#dbe5ff}.st.big1 small{font-size:15px;font-weight:500;opacity:.85}
+.st.warn b{color:var(--c2)}
+/* quick jump strip */
+.jump{margin-top:14px;display:flex;align-items:center;gap:8px}
+.jump .arr{flex:none;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:18px}
+.strip{flex:1;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 4px;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;scroll-snap-align:center;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--mut);position:relative;transition:transform .15s}
+.strip button:hover{transform:translateY(-2px)}
+.strip button.a{background:var(--pri2);color:var(--pri);border-color:transparent}
+.strip button.ok{background:var(--okbg);color:var(--ok);border-color:transparent}
+.strip button.bad{background:var(--badbg);color:var(--bad);border-color:transparent}
+.strip button.c{background:var(--pri);color:#fff;border-color:var(--pri);transform:scale(1.12);box-shadow:0 4px 12px #2f6bff55}
+.strip button.f::after{content:"";position:absolute;top:-2px;inset-inline-end:-2px;width:12px;height:12px;border-radius:50%;background:var(--c2);border:2px solid var(--card)}
+.jumpbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;color:var(--mut);font-size:13px}
+.leg{display:flex;gap:12px;flex-wrap:wrap}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:4px;vertical-align:middle}
+/* results */
+.ring{width:150px;height:150px;flex:none}
+.ring circle{fill:none;stroke-width:12}
+.ring .bg{stroke:#ffffff40}.ring .fg{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset 1.2s ease}
+.verdict{display:flex;align-items:center;gap:20px;flex-wrap:wrap;animation:up .5s both}
+.verdict.pass{background:linear-gradient(135deg,#0f9a52,#3ccf86)}.verdict.fail{background:linear-gradient(135deg,#d0303a,#ff7a6b)}
+.conf{position:fixed;top:-20px;width:10px;height:16px;border-radius:2px;pointer-events:none;z-index:9;animation:fall linear forwards}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+
+.i3d{width:48px;height:48px;position:relative;filter:drop-shadow(0 6px 8px #0006);transition:transform .3s}
+.mode .ic{background:linear-gradient(145deg,#ffffff1f,#ffffff08)!important;border:1px solid #ffffff1f;box-shadow:inset 0 1px 0 #ffffff26,0 10px 24px #0005!important}
+.mode .ic::before{background:var(--g);opacity:.35;filter:blur(14px);inset:8px}
+.mode:hover .ic{animation:none}.mode:hover .i3d{transform:translateY(-4px) rotate(-6deg) scale(1.08)}
+.logo{background:linear-gradient(145deg,#ffffff1f,#ffffff08)!important;border:1px solid #ffffff1f}
+.lg{width:30px;height:30px}
+.sm{width:24px;height:24px}
+.streak:not(.hot) .sm{filter:grayscale(1) opacity(.6)}
+.big3{width:96px;height:96px;filter:drop-shadow(0 10px 14px #0005)}
+
+/* ===== light premium ===== */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f5f7fb;--card:#fff;--ink:#0f1b2d;--mut:#5d6b80;--line:#e4e9f2;--pri:#2f6bff;--pri2:#eaf1ff;--ok:#0f9d58;--okbg:#e8f7ee;--bad:#e5383b;--badbg:#fdecec;--skip:#ffe9e9;--skipb:#ffc2c2;--skipi:#c0392b}
+body{background:radial-gradient(900px 500px at 90% -10%,#dfe9ff,transparent 60%),radial-gradient(700px 500px at -10% 30%,#e3f7f4,transparent 60%),#f5f7fb;background-attachment:fixed}
+header{background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid #e4e9f2;color:var(--ink);position:sticky;top:0;z-index:5}
+.bar small{color:var(--mut)}
+.hbtn{color:var(--ink);border-color:#d5dcea;background:#fff}
+.logo{background:linear-gradient(145deg,#fff,#eef3fb)!important;border:1px solid #e4e9f2;box-shadow:0 6px 16px #1a2a4a14}
+.card,.mode{background:#fff;border:1px solid #e9edf5;box-shadow:0 1px 2px #0f1b2d0a,0 10px 30px -12px #1a2a4a26}
+.mode:hover{box-shadow:0 18px 40px -14px #1a2a4a40}
+.mode .ic{background:linear-gradient(145deg,#fff,#f1f5fb)!important;border:1px solid #e4e9f2;box-shadow:0 10px 22px -8px #1a2a4a30!important;width:64px;height:64px;border-radius:18px;position:relative}
+.mode .ic::before{content:"";position:absolute;inset:10px;border-radius:inherit;background:var(--g);opacity:.28;filter:blur(14px)}
+.i3d{width:44px;height:44px;filter:drop-shadow(0 5px 6px #0f1b2d33)}
+.hero3{background:linear-gradient(135deg,#ffffff,#f3f7ff 60%,#eefbf8);color:var(--ink);border:1px solid #e4e9f2;box-shadow:0 20px 50px -20px #1a2a4a33}
+.hero3::before{background-image:linear-gradient(#0f1b2d08 1px,transparent 1px),linear-gradient(90deg,#0f1b2d08 1px,transparent 1px)}
+.hero3 p{color:var(--mut)}
+.kick{color:var(--pri);background:var(--pri2);border-color:#cfdcff}
+.lvl{background:#fff;border-color:#e4e9f2;color:var(--ink);box-shadow:0 4px 12px #1a2a4a10}
+.hstats{background:#f8fafd;border-top-color:#e9edf5}.hstats div{border-color:#e9edf5!important}.hstats span{color:var(--mut)}
+.qhead{background:#fff;color:var(--ink);border:1px solid #e9edf5;box-shadow:0 10px 30px -14px #1a2a4a33}
+.qbig{color:var(--mut)}.qbig b{color:var(--ink)}.qbig small{color:var(--mut)}
+.streak,.pts,.tmr{background:#f5f7fb;border-color:#e4e9f2}.streak span,.pts span{color:var(--mut)}
+.qbar{background:#edf1f7}
+.qstats{color:var(--mut)}.qstats b{color:var(--ink)}.qstats .okq b{color:var(--ok)}.qstats .badq b{color:var(--bad)}.qstats .lft b{color:var(--pri)}.qstats .skq b{color:var(--skipi)}
+.tmr.low{color:#fff}
+.opt{background:#fff;border:1.5px solid #e4e9f2;border-radius:14px;min-height:56px}
+.opt:hover:not([disabled]){border-color:var(--pri);box-shadow:0 0 0 4px #2f6bff14}
+.opt .l{background:#f3f6fb;border-color:#e4e9f2;color:var(--mut)}
+.opt.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn.p{background:linear-gradient(135deg,#3b7bff,#2f6bff);border:0;box-shadow:0 8px 18px -6px #2f6bffaa}
+.btn.g{background:linear-gradient(135deg,#18b26b,#0f9d58);border:0;box-shadow:0 8px 18px -6px #0f9d58aa}
+.mark{border:1px solid #e4e9f2}
+.qcard.glow{box-shadow:0 0 0 3px var(--ok),0 10px 30px #0f9d5826}
+
+/* glass icons */
+.gi{display:inline-block;position:relative;flex:none;overflow:visible}
+.gi>svg{width:100%!important;height:100%!important;display:block;overflow:visible}
+.gi .b,.gi .f,.gi .d,.gi .b2{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.gi .o{fill:none;stroke:url(#edge);stroke-width:1.3}
+.gi .w{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1.5px color-mix(in srgb,var(--c1) 70%,#000 10%))}
+.gi .k{fill:var(--c1)}
+.gi .kc{fill:none;stroke:var(--c1);stroke-width:3.4;stroke-linecap:round}
+.gi .wf{fill:#fff;filter:drop-shadow(0 1px 1.5px color-mix(in srgb,var(--c1) 70%,#000 10%))}
+.gi.i3d{width:56px;height:56px;filter:none}
+.gi.lg{width:30px;height:30px}.gi.sm{width:24px;height:24px}.gi.big3{width:96px;height:96px;filter:none}
+.mode .ic{background:none!important;border:0!important;box-shadow:none!important;width:64px;height:64px}
+.mode .ic::before{display:none}
+.mode:hover .gi .b,.mode:hover .gi .b2{transform:translate(-3px,3px)}
+.mode:hover .gi .f,.mode:hover .gi .d{transform:translate(2px,-2px)}
+.mode:hover .i3d{transform:none}
+.car .wh{transform-box:fill-box;transform-origin:center}
+.mode:hover .car .wh{animation:gspin .7s linear infinite}
+@keyframes gspin{to{transform:rotate(360deg)}}
+.exam .hand{transform-box:view-box;transform-origin:38px 39px;transition:transform 1.2s cubic-bezier(.34,1.56,.64,1)}
+.mode:hover .exam .hand{transform:rotate(300deg)}
+.mode:hover .warn .ex{animation:gblink .9s ease-in-out infinite}
+@keyframes gblink{50%{opacity:.25}}
+.tgt .arr{transform-box:view-box}
+.mode:hover .tgt .arr{animation:gshoot .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes gshoot{from{transform:translate(14px,-14px);opacity:0}to{transform:none;opacity:1}}
+.tgt .ring2{transform-box:fill-box;transform-origin:center;opacity:0}
+.mode:hover .tgt .ring2{animation:gping .9s ease-out .35s}
+@keyframes gping{from{transform:scale(1);opacity:1}to{transform:scale(1.6);opacity:0}}
+.sav .st{transform-box:fill-box;transform-origin:center;transition:transform .8s cubic-bezier(.34,1.56,.64,1)}
+.mode:hover .sav .st{transform:rotate(72deg) scale(1.15)}
+.bk .pg{transform-box:view-box;transform-origin:32px 0;transition:transform .7s cubic-bezier(.34,1.3,.64,1)}
+.mode:hover .bk .pg{transform:scaleX(-1)}
+.light .glow{animation:gglow 2.4s ease-in-out infinite}
+@keyframes gglow{50%{opacity:.55}}
+.streak.hot .fire .d{animation:gflick 1s ease-in-out infinite;transform-origin:32px 50px}
+@keyframes gflick{50%{transform:scale(1.08,.94)}}
+.verdict .gi{animation:gpop .8s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes gpop{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.gi *{animation:none!important;transition:none!important}}
+
+/* compact mobile hero */
+@media(max-width:720px){
+ .hero3{grid-template-columns:minmax(0,1fr) 132px!important;gap:0 10px!important;padding:16px 16px 0!important;align-items:center}
+ .hero3 .kick{font-size:11px;padding:2px 9px;margin-bottom:6px}
+ .hero3 h2{font-size:22px!important;margin:0 0 8px!important;letter-spacing:0}
+ .hero3 .h3t p{display:none}
+ .hero3 .lvl{font-size:13px;padding:5px 10px}
+ .gwrap{justify-content:flex-end}
+ .gauge{max-width:132px!important}
+ .gauge .gcap,.gauge .gsub,.gauge .gdot{display:none}
+ .hstats{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin:12px -16px 0!important}
+ .hstats div{padding:9px 4px!important;text-align:center;border-top:0!important;border-inline-start:1px solid #e9edf5!important}
+ .hstats div:first-child{border-inline-start:0!important}
+ .hstats b{font-size:19px!important}.hstats span{font-size:11px!important;white-space:nowrap}
+}
+
+@media(max-width:720px){
+ .modes{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .mode{min-height:0!important;padding:12px 12px 14px!important;gap:2px!important;border-radius:16px}
+ .mode p,.mode .go{display:none!important}
+ .mode .mtop{margin-bottom:2px}
+ .mode .ic{width:44px!important;height:44px!important}
+ .gi.i3d{width:42px;height:42px}
+ .mode h3{font-size:15px!important}
+ .mmeta{font-size:11px}.mmeta b{font-size:12px}
+ .mbar3{width:56px!important}
+}
+
+/* refined hero */
+.hero3{background:linear-gradient(160deg,#ffffff 0%,#f7f9fd 55%,#f2f8fb 100%)!important;border:1px solid #edf1f7!important;box-shadow:0 1px 2px #0f1b2d08,0 24px 48px -28px #1e2a4a2e!important;border-radius:28px!important}
+.hero3::before{display:none}
+.hero3::after{content:"";position:absolute;inset:auto auto -120px -80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,#22d3ee14,transparent);pointer-events:none}
+.hero3 .kick{background:none!important;border:0!important;padding:0!important;color:#94a3b8!important;font-size:12px!important;font-weight:500;letter-spacing:.6px;margin-bottom:10px!important}
+.hero3 h2{font-weight:600!important;font-size:clamp(26px,3.4vw,36px)!important;letter-spacing:-.6px!important;color:#0f172a;line-height:1.15!important}
+.hero3 .h3t p{color:#7b8799!important;font-size:15px!important;font-weight:400;line-height:1.7;max-width:40ch}
+.hero3 .lvl{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font-weight:500!important;font-size:14px!important;color:#334155!important;gap:8px}
+.hero3 .lvl .dot{width:7px!important;height:7px!important;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 0%,#22d3ee22)}
+.hstats{background:none!important;border-top:1px solid #eef2f7!important}
+.hstats div{border-color:#eef2f7!important;padding:16px 20px!important}
+.hstats b{font-weight:300!important;font-size:24px!important;color:#0f172a;letter-spacing:-.5px}
+.hstats span{font-size:12px!important;color:#94a3b8!important;font-weight:400}
+@media(max-width:720px){
+ .hero3{border-radius:22px!important}
+ .hero3 h2{font-size:20px!important;letter-spacing:-.3px!important}
+ .hero3 .kick{font-size:10.5px!important;margin-bottom:6px!important}
+ .hero3 .lvl{font-size:12.5px!important}
+ .hstats div{padding:10px 4px!important}
+ .hstats b{font-size:18px!important}.hstats span{font-size:10.5px!important}
+}
+
+/* joy */
+.aur{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:0}
+.aur i{position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(60px);opacity:.38;animation:aur 18s ease-in-out infinite alternate}
+.aur i:nth-child(1){background:#a5b4fc;top:-140px;left:8%}
+.aur i:nth-child(2){background:#67e8f9;bottom:-170px;left:30%;animation-duration:22s;animation-delay:-6s}
+.aur i:nth-child(3){background:#fbcfe8;top:-120px;right:18%;opacity:.3;animation-duration:26s;animation-delay:-12s}
+@keyframes aur{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,30px) scale(1.15)}100%{transform:translate(-40px,20px) scale(.95)}}
+.hero3>*:not(.aur){position:relative;z-index:1}
+.hero3 .kick{background:linear-gradient(90deg,#6366f1,#06b6d4,#10b981)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;font-weight:600!important}
+.daily{background:#fff;border:1px solid #edf1f7;border-radius:22px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px #0f1b2d08,0 18px 40px -26px #1e2a4a30;position:relative;overflow:hidden}
+.daily::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#6366f1,#22d3ee,#34d399,#f59e0b);background-size:200% 100%;animation:dline 6s linear infinite}
+@keyframes dline{to{background-position:200% 0}}
+.dh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.gi.dq{width:40px;height:40px;flex:none}
+.dk{display:block;font-size:12px;color:#d97706;font-weight:600;letter-spacing:.4px;margin-bottom:2px}
+.dh b{font-weight:600;font-size:16px;line-height:1.45;color:#0f172a}
+.dopts{display:grid;gap:8px}
+.dopt{display:flex;gap:10px;align-items:center;text-align:start;font:inherit;font-size:14px;color:#334155;background:#f8fafc;border:1px solid #eef2f7;border-radius:12px;padding:10px 12px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.dopt span{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#fff;border:1px solid #e2e8f0;font-size:12px;font-weight:600;color:#64748b}
+.dopt:hover{background:#f1f5ff;border-color:#c7d2fe;transform:translateX(-2px)}
+.daily.done .dopt{cursor:default;transform:none}
+.dopt.good{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}.dopt.good span{background:#10b981;border-color:#10b981;color:#fff}
+.dopt.bad{background:#fef2f2;border-color:#fca5a5;color:#991b1b;animation:shake .4s}.dopt.bad span{background:#ef4444;border-color:#ef4444;color:#fff}
+.dmsg{margin:10px 0 0;font-size:13px;color:#94a3b8}
+.daily.done .dmsg{color:#334155;font-weight:500}
+.cf{position:fixed;width:7px;height:11px;border-radius:2px;z-index:999;pointer-events:none;animation:cf 1.2s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes cf{to{transform:translate(var(--x),calc(var(--y) + 160px)) rotate(var(--r));opacity:0}}
+@media(max-width:720px){.daily{padding:14px;border-radius:18px;margin-bottom:12px}.dh b{font-size:14.5px}.dopt{font-size:13px;padding:8px 10px}.aur i{width:220px;height:220px}}
+@media (prefers-reduced-motion:reduce){.aur i,.daily::before{animation:none}}
+
+/* calm down */
+.aur{display:none!important}
+.hero3 .kick{background:none!important;color:#94a3b8!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;font-weight:500!important}
+.daily::before{display:none}
+.dk{color:#64748b!important}
+
+/* plan */
+.t7{--g:linear-gradient(135deg,#0ea5e9,#7dd3fc);--sh:#0ea5e955}
+.gi.pl{width:56px;height:56px}
+.mode:hover .cal .ck{stroke-dasharray:30;animation:gck .6s ease-out}
+@keyframes gck{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+.plan-setup,.plan-top,.today{background:#fff;border:1px solid #edf1f7;border-radius:24px;padding:24px;margin-bottom:16px;box-shadow:0 1px 2px #0f1b2d08,0 20px 44px -28px #1e2a4a2e}
+.ph{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.ph h2{margin:2px 0 6px;font-weight:600;font-size:clamp(22px,3vw,30px);letter-spacing:-.4px;line-height:1.2}
+.ph h2 b{font-weight:700;color:#0284c7}
+.ph p{margin:0;color:#7b8799;font-size:15px;line-height:1.6;max-width:56ch}
+.plan-setup .kick,.plan-top .kick,.today .kick{background:none;border:0;padding:0;color:#94a3b8;font-size:12px;font-weight:500;letter-spacing:.4px;margin:0}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{font:inherit;font-size:14px;font-weight:500;color:#334155;background:#f8fafc;border:1px solid #e5eaf2;border-radius:99px;padding:8px 16px;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:#bae6fd}
+.chip.on{background:#0f172a;border-color:#0f172a;color:#fff}
+.pdate{display:flex;align-items:center;gap:10px;font-size:13px;color:#64748b;margin:4px 0 18px}
+.pdate input{font:inherit;font-size:14px;border:1px solid #e5eaf2;border-radius:10px;padding:7px 10px;color:#0f172a;background:#fff}
+.psub{font-size:15px;font-weight:600;margin:6px 0 10px}
+.btn.big{padding:12px 22px;font-size:15px;border-radius:14px;display:inline-flex;align-items:center;gap:8px}
+.why{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.why li{background:#f8fafc;border:1px solid #eef2f7;border-radius:14px;padding:12px 14px;font-size:13px;color:#64748b;line-height:1.55}
+.why b{display:block;color:#0f172a;font-weight:600;margin-bottom:2px}
+.lnk{font:inherit;font-size:13px;color:#64748b;background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px 0;display:block;margin-top:8px}
+.tl{position:relative;display:flex;gap:4px;margin:6px 0 22px}
+.tl div{position:relative}.tl i{display:block;height:6px;border-radius:99px;background:#e7ecf4}
+.tl div:nth-child(1) i{background:linear-gradient(90deg,#bae6fd,#7dd3fc)}.tl div:nth-child(2) i{background:linear-gradient(90deg,#a5b4fc,#818cf8)}.tl div:nth-child(3) i{background:linear-gradient(90deg,#6ee7b7,#34d399)}
+.tl span{display:block;font-size:11.5px;color:#94a3b8;margin-top:6px}
+.tl em{position:absolute;top:-5px;width:16px;height:16px;margin-inline-start:-8px;border-radius:50%;background:#fff;border:3px solid #0f172a;box-shadow:0 2px 6px #0f172a33}
+.pst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;border-top:1px solid #eef2f7;margin:0 -24px -24px}
+.pst div{padding:14px 20px;border-inline-start:1px solid #eef2f7}.pst div:first-child{border:0}
+.pst b{display:block;font-weight:300;font-size:24px;color:#0f172a}.pst small{font-size:13px;color:#94a3b8;font-weight:400}.pst span{font-size:12px;color:#94a3b8}
+.tdh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.okb{color:#059669;font-weight:600;font-size:14px}
+.tdr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.tdr div{background:#f8fafc;border:1px solid #eef2f7;border-radius:14px;padding:12px 14px}
+.tdr b{display:block;font-size:26px;font-weight:300;color:#0f172a}.tdr span{font-size:12px;color:#94a3b8}
+.tdb{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.today.dn{border-color:#a7f3d0}
+.today p{color:#475569;font-size:14px;margin:0 0 12px}
+.pcal{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-bottom:8px}
+.pcal div{text-align:center;padding:8px 0;border-radius:12px;font-size:11px;color:#94a3b8}
+.pcal b{display:block;font-size:14px;font-weight:500;color:#334155;margin:2px 0}
+.pcal i{display:block;width:6px;height:6px;border-radius:50%;margin:auto;background:#e2e8f0}
+.pcal .y i{background:#10b981}.pcal .n i{background:#fca5a5}.pcal .o{opacity:.35}
+.pcal .c{background:#0f172a}.pcal .c b,.pcal .c span{color:#fff}.pcal .c i{background:#38bdf8}
+.pfoot{text-align:center;margin:0}
+.pbar{display:block;height:4px;border-radius:99px;background:#eef2f7;margin:6px 0 2px;overflow:hidden}.pbar i{display:block;height:100%;background:#0ea5e9;border-radius:inherit}.pnote{display:block;font-size:11px!important}
+@media(max-width:720px){
+ .plan-setup,.plan-top,.today{padding:16px;border-radius:20px}
+ .pst{margin:0 -16px -16px}.pst div{padding:10px 12px}.pst b{font-size:19px}
+ .ph{gap:12px;margin-bottom:12px}.gi.pl{width:44px;height:44px}
+ .tdr b{font-size:20px}.tdr div{padding:10px}
+ .pcal{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .why{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="logo" aria-hidden="true" id="logo"></div>
+<div><h1>נהיגה נכונה</h1><small>תרגול ומבחן על בנק השאלות</small></div>
+<div class="sp"></div>
+<button class="hbtn" id="home" hidden>לתפריט הראשי</button>
+</div></header>
+<main id="app"><p class="mut">טוען…</p></main>
+<script id="qdata" type="application/json">[["היכן יש לעצור לפני צומת כשמוצב תמרור ״עצור״ ואין קו עצירה?","במקום שממנו אפשר לראות את התנועה בדרך החוצה.","כשחזית הרכב בקו אחד עם עמוד התמרור.","לפני מעבר חצייה. אם אין מעבר חצייה כשחזית הרכב בקו אחד עם עמוד התמרור.","כשחזית הרכב בקו הדמיוני הממשיך את המדרכה או שול הכביש של הדרך החוצה."],["מהו הרווח המומלץ בנסיעה מהרכב שלפנים?","שתי שניות לפחות.","שנייה אחת לפחות.","אורך של מכונית אחת לכל 15 קמ״ש מהמהירות.","כ-10 מטרים בעיר, כ-20 מטרים בדרך שאינה עירונית, 25 מטרים בדרך מהירה."],["באיזה מצב רווח של שתי שניות מהרכב שלפנים לא יספיק?","בחשיכה ובגשם.","במהירות העולה על 80 קמ״ש.","בתנועה צפופה.","כל התשובות נכונות."],["מדי כמה זמן מציץ נהג טוב וערני באחת ממראות הרכב?","אחת לכמה שניות.","אחת לחץי דקה.","אחת לחץי דקה בדרך עירונית, אחת לדקה עד שתיים בדרך שאינה עירונית.","רק לפני פניה, סטייה או בלימה."],["כיצד מתגוננים מפני פגיעת רכב המתקרב מאוד מאחור?","מגדילים את הרווח לפנים.","מפעילים את אורות החרום.","מאיצים בכל מקרה.","מאותתים לשמאל עד שסכנת הפגיעה תחלוף."],["את מי ניתן להאשים בתאונה בצומת שבו לאחד המעורבים היה תמרור ״עצור״?","את שני הנהגים: האחד שלא נתן זכות-קדימה, השני שנהג ברשלנות.","רק את הנהג שלא עצר בתמרור ״עצור״.","רק את הנהג שלא נתן זכות-קדימה למרות שהיה בדרכו תמרור ״עצור״.","אם הנהג שבדרכו לא היה ״עצור״ נהג במהירות מופרזת, הוא האשם היחיד."],["מי יכול היה למנוע תאונת חזית-צד שנגרמה בצומת מרומזר?","שני הנהגים, האחד שהיה צריך לציית לרמזור האדום, השני שנהג ברשלנות.","רק הנהג שלא ציית לרמזור האדום.","רק הנהג שנסע בירוק אבל נהג ברשלנות.","בנהיגה עירונית – שניהם, מחוץ לעיר רק זה שלא ציית לאדום."],["אם מרחק הבלימה (חרום) של רכב במהירות 30 קמ״ש, בכביש יבש הוא 5 מטר, מה יהיה מרחק הבלימה (חרום) של אותו רכב באותו כביש במהירות 60 קמ״ש?","כ-20 מטר.","כ-15 מטר.","כ-10 מטר.","כ-5 מטר."],["באיזה חלק של הכביש יש לנהוג רכב בדרך כלל?","בצד הימני הקיצוני של הכביש.","במרכז הנתיב הימני.","בתחומי הנתיב הימני.","בצד ימין של כביש בעל נתיב אחד בכיוון הנסיעה, במרכז כביש בעל יותר מנתיב אחד."],["באילו מקרים אפשר/מותר לסטות מהנתיב הימני שמאלה?","לעקיפה, לפני פנייה שמאלה ובנתיב לפניה ימינה בלבד.","בכל מקרה שאין בכך הפרעה לתנועה.","כשאין תנועת כלי-רכב בקרבת מקום.","בכביש חד סטרי בעל כמה נתיבי נסיעה מותר להשתמש באופן חופשי בכל נתיב."],["מהי ״מהירות סבירה״?","מהירות שבה הנוהג ברכב יוכל לעצור את רכבו (לא בבלימת חרום) או להפנות את ההגה (לא בבהלה) כדי למנוע תאונה או אירוע של כמעט תאונה.","מהירות שבה הנוהג ברכב חש שביטחונו בנהיגה מלא.","מהירות שאינה עולה על המהירות המרבית המותרת ועל-פי תנאי הדרך אף נמוכה ממנה ב-10 קמ״ש.","50 קמ״ש בעיר; 80-90 קמ״ש מחוץ לעיר; 100-110 קמ״ש בדרך מהירה."],["מהי ראיית ״מנהרה״?","הצרת שדה הראייה, הנובעת ממיקוד ההסתכלות למרחק בגלל מהירות נהיגה גבוהה.","נהיגה בכביש שלצידו עצמים (בתים ומכוניות) המסתירים את המתרחש ברחובות ובמדרכות המתחברים אל הכביש.","קשיי הראייה במנהרה בגלל המעבר מאור לחושך.","ראייה המאפיינת נהיגה בלילה."],["מהו המשפט הנכון?","במהירות גבוהה מאוד צריכת הדלק והבלואי עולים.","במהירות גבוהה מאוד צריכת הדלק והבלאי יורדים.","במהירות גבוהה מאוד עולה בלאי הרכב וצריכת הדלק יורדת.","אין קשר בין מהירות הנסיעה לבין צריכת הדלק והבלאי."],["באיזו מהירות מופרזת רשאי קצין משטרה לפסול רשיון נהיגה מייד, הנהג יוזמן לבית- המשפט ולאחר הרשעה יירשמו לחובתו 10 נקודות?","יותר מ-30 קמ״ש מעל המותר בדרך עירונית, או יותר מ-40 קמ״ש מעל המותר בדרך שאינה עירונית.","יותר מ-20 קמ״ש מעל המותר בדרך עירונית, או יותר מ-25 קמ״ש מעל המותר בדרך שאינה עירונית.","יותר מ-10% מהמהירות המרבית המותרת בדרך שנהג בה.","בכל מהירות מופרזת, במקרה שהנהג מורשע בעבירה או פעם שנייה בתום פרק זמן של שנתיים."],["כמה זמן, לפחות, נמשכת עקיפה של רכב במהירות 90 קמ״ש העוקף רכב במהירות 70 קמ״ש?","15 שניות.","10 שניות.","5 שניות.","45 שניות."],["איזה מרחק יעבור בעקיפה רכב במהירות 90 קמ״ש העוקף רכב במהירות 70 קמ״ש?","כ-375 מטר.","כ-250 מטר.","כ-150 מטר.","כ-100 מטר."],["היכן אסור לעקוף לפני מעבר חצייה?","בכל דרך.","רק בדרך עירונית.","רק בדרך שאינה עירונית.","כשמוצב תמרור המורה על איסור עקיפה לפני מעבר חצייה."],["מהו המשפט הנכון?","לפני עקיפה יש לשמור רווח של 2 שניות לפחות מהרכב שלפנים.","לפני עקיפה יש לצמצם את הרווח מהרכב שלפנים לשנייה אחת.","לפני עקיפה יש להגדיל את הרווח מהרכב שלפנים באופן משמעותי.","לפני עקיפה יש להתקרב מאוד לרכב שלפנים כדי לקצר את משך העקיפה."],["נהג נוסע במהירות 90 קמ״ש בכביש דו-סטרי, ומתכונן לעקוף רכב הנוסע במהירות 70 קמ״ש. מה אורך הדרך לפנים הצריכה להיות פנויה מרכב הבא ממול?","750 מטר לפחות.","500 מטר לפחות.","250 מטר לפחות.","150 מטר לפחות."],["האם מותר להבהב באורות כדי להודיע לנהג הרכב הנוסע לפניך על עקיפה?","צפירה ו/או הבהוב אורות.","לא להגביר את מהירות הנסיעה.","האצה קלה והתרחקות מהירה מהמקום."],["מהו שיעור המעורבות בתאונות-דרכים קטלניות וקשות של נהגים צעירים עד 24, בהשוואה לנהגים מבוגרים?","צעירים מעורבים בתאונות חמורות כמעט פי שניים ממבוגרים.","מעורבות הצעירים בתאונות חמורות קטנה בכ-50% ממבוגרים.","מעורבות הצעירים בתאונות חמורות קטנה בכ-5% ממבוגרים.","מבוגרים מעורבים בתאונות חמורות כמעט פי שניים מצעירים."],["רכב נוסע מתל-אביב לחיפה בכביש פנוי במהירות 90 קמ״ש במשך כ-65 דקות. בכמה זמן יתקצר זמן הנסיעה במהירות מופרזת – 110 קמ״ש?","בכ-12 דקות.","בכ-28 דקות.","בכ-44 דקות.","משך הנסיעה לא ישתנה למרות השינוי במהירות."],["כיצד משפיעה מהירות מופרזת על צריכת הדלק ברכב?","צריכת הדלק תגדל.","צריכת הדלק תקטן.","צריכת הדלק אינה משתנה.","צריכת הדלק קטנה וגדלה לסירוגין."],["אם מרחק בלימת חירום של רכב במהירות 30 קמ״ש, בכביש יבש הוא כ-5 מטר, מה יהיה מרחק בלימת החירום של אותו רכב באותו כביש במהירות 60 קמ״ש?","כ-20 מטר.","כ-15 מטר.","כ-10 מטר.","כ-5 מטר."],["אם מרחק בלימת חירום של רכב במהירות 30 קמ״ש, בכביש יבש הוא 5 מטר, מה יהיה מרחק בלימת החירום של אותו רכב באותו כביש במהירות 90 קמ״ש?","כ-45 מטר.","כ-35 מטר.","כ-25 מטר.","כ-15 מטר."],["אם מרחק בלימת חירום של רכב במהירות 30 קמ״ש, בכביש יבש הוא 5 מטר, מה יהיה מרחק בלימת החירום של אותו רכב באותו כביש במהירות 120 קמ״ש?","כ-80 מטר.","כ-60 מטר.","כ-40 מטר.","כ-20 מטר."],["מהו ״זמן תגובה״ בנהיגה?","הזמן שעובר מרגע שהנהג מבחין באירוע המחייב תגובה עד שהוא מתחיל להגיב","המרחק שהרכב עובר מרגע שהנהג מבחין באירוע המחייב תגובה עד שהוא מתחיל להעביר את הרגל לדוושת הבלם או להפנות את ההגה.","הזמן שהרכב עובר מרגע שהנהג החל לבלום עד לעצירת הרכב.","הזמן שהרכב עובר מרגע שהנהג מבחין באירוע המחייב תגובה עד שהסתיימה פעולת התגובה בהגה או בבלימת הרכב."],["מהו ״מרחק תגובה״ בנהיגה?","המרחק שהרכב עובר מרגע שהנהג מבחין באירוע המחייב תגובה עד שהוא מתחיל להעביר את הרגל לדוושת הבלם או להפנות את ההגה.","המרחק שהרכב עובר מרגע שהנהג החל לבלום עד לעצירה המוחלטת של הרכב.","המרחק שהרכב עובר מרגע שהנהג הבחין באירוע המחייב תגובה עד שמסתיימת פעולת התגובה בהגה או בבלימת הרכב.","מרחק התגובה הוא מרחק העצירה של הרכב במצב חירום."],["אילו מצבים מאריכים את זמן התגובה של הנוהג ברכב?","עייפות, הסחת הדעת, אלכוהול...","כביש רטוב, חול על-פני הדרך...","בלמים לא תקינים, צמיגים שחוקים...","כל התשובות נכונות."],["מהו מרחק הבלימה של הרכב?","המרחק שהרכב עובר מרגע שהנהג מתחיל להפעיל את דוושת הבלימה עד לעצירה.","המרחק שהרכב עובר מרגע שהנהג מבחין באירוע המחייב בלימה עד לעצירה.","המרחק שהרכב עובר בזמן התגובה של הנהג עד לתחילת הבלימה.","כל התשובות נכונות."],["אילו גורמים מאריכים את מרחק הבלימה של הרכב?","כביש רטוב, בלמים לא תקינים, צמיגים שחוקים.","עייפות הנהג, הסחת הדעת, אלכוהול.","חשכה ותנאי ראות לקויים.","כל התשובות נכונות."],["מהן הפעולות שבאמצעותן נהג שולט ברכבו?","האצה, היגוי ובלימה.","בלימה, היגוי ומראות.","מראות, היגוי ומנוע.","מנוע, תיבת הילוכים וציר מניע."],["מהו ״תחום חוסר השליטה״ של הנוהג ברכב?","התחום לפני רכב נע שבו לא בטוח שהנהג יספיק לפעול ולמנוע תאונה במצב חירום.","התחום הפסיכולוגי והפיזיולוגי שמגביל את שליטת הנהג ברכב בהתרחשות קיצונית.","מרחק התגובה ועוד מרחק הבלימה במצב חירום, בסה״כ מרחק העצירה.","מרחק הבלימה של הרכב בבלימת חירום במצב חירום."],["אילו גורמים משפיעים על מרחק העצירה של הרכב?","מצב הנהג, מצב הרכב, מצב הדרך.","מצב המנוע, תיבת ההילוכים ומערכת העברת הכוח של הרכב.","מצב הדרך והתאמת מפרטי הרכב לדרך שבה הוא נוסע.","מצב הנהג ומספר שנות הוותק שלו בנהיגה."],["מהו ״מרחק עצירה״?","המרחק שהרכב עובר בזמן התגובה ועוד מרחק הבלימה.","מרחק הבלימה כפול זמן הבלימה.","מרחק הבלימה של הרכב בהפחתת מרחק התגובה.","המרחק שהרכב עובר בזמן הבלימה לפני ואחרי חריקת הצמיגים."],["מה גורם לכך שמרחק הבלימה גדל לא ביחס ישר לגידול במהירות אלא הרבה יותר?","חוקי הטבע.","מערכת הבלימה המשוכללת של הרכב.","התחממות הצמיגים.","התחממות הבלמים."],["במהירות 40 קמ״ש מרחק התגובה של נוהג ערני יהיה כ-8.5 מטר. מה יהיה מרחק התגובה של אותו נוהג במהירות 80 קמ״ש?","כ- 17 מטר.","כ-25 מטר.","כ-34 מטר.","כ-8 מטר."],["במהירות 80 קמ״ש מרחק התגובה של נוהג ערני יהיה 17 מטר, מה יהיה מרחק התגובה של אותו נוהג במהירות 40 קמ״ש?","8.5 מטר.","25.5 מטר.","34 מטר.","17 מטר."],["בהתנגשות ניסוי של רכב במחסום בטון במהירות 20 קמ״ש, נמדדה עצמת המכה שספג הרכב. בניסוי שני התנגש אותו רכב באותו מחסום במהירות 40 קמ״ש. מה הייתה עוצמת המכה שספג הרכב בהתנגשות השנייה?","פי 4.","פי 2.","כמו בראשונה.","פי 6."],["מהו ״הכוח הצנטריפוגלי״ הפועל על רכב בסיבוב?","כוח הדוחף את הרכב מנתיבו אל מחוץ לסיבוב.","כוח המייצב את הרכב בנתיב הנסיעה ומגביל את אחיזת הצמיגים בכביש.","כוח המושך את הרכב מנתיבו לכיוון מרכז הסיבוב.","כוח התנגשות בעוצמה רבה מהרגיל."],["מהי מהירות סבירה?","מהירות המאפשרת לנהג לקיים שליטה מוחלטת ברכב ולהגיב נכון לכל מצב.","המהירות המרבית המותרת על-פי החוק באותה דרך.","מהירות השיוט של הרכב בהילוך הגבוה ביותר.","10 קמ״ש מתחת למהירות המרבית המותרת בכל דרך."],["מדוע החוק (תקנות התעבורה) קובע חובת האטה כאשר עוברים לידי אוטובוס בתחנה?","כדי שאפשר יהיה לעצור בגלל הולכי-רגל שיפתיעו בכביש לפני או מאחוריו.","כי יש סכנה שהאוטובוס יתחיל לנסוע לפנים או לאחור בלי אזהרה מוקדמת.","כי לאוטובוס ניתנת עדיפות בכל מצב בזכות זה שהוא מסיע נוסעים רבים.","כי נהג אוטובוס אינו רואה את התנועה העוקפת אותו בגלל השטחים המתים."],["על מי חלה חובת האטה במעבר ליד אוטובוס עומד בתחנה?","על כל נהג החולף על-פני האוטובוס מכל כיוון.","על הנהגים העוקפים את האוטובוס בכיוון נסיעתם בלבד.","חובת האטה חלה רק במעבר ליד אוטובוס הנושא שלט ״ילדים״.","חובת ההאטה חלה רק על נהג החייב לסטות כדי לעקוף אוטובוס בתחנה."],["מדוע יש לנסוע לאט בירידה תלולה וארוכה?","כדי למנוע שימוש ממושך בבלמים שיגרום להם להתחמם והבלימה תחלש.","כדי לא לעבור את המהירות המרבית המותרת.","כדי לא לגרום נזק לתיבת ההילוכים על-ידי התחממות השמן בתיבה.","כדי למנוע תאונות חזית-אחור."],["מהי מהירות הנסיעה הבטוחה כאשר הראות מוגבלת על-ידי חשכה, גשם או ערפל?","מהירות המאפשרת עצירה בתחום הנראה על-ידי הנהג.","מהירות נמוכה ב-10 קמ״ש מהמהירות המרבית המותרת.","10-15 קמ״ש בערפל; 25-30 קמ״ש בגשם; 70-80 קמ״ש בחשכה.","מהירות שיוט, בהילוך אחד שמתחת להילוך הגבוה."],["מהי המהירות המרבית המותרת לרכב פרטי, לרכב מסחרי עד 12 טון, למונית ולאופנוע בדרך עירונית?","50 קמ״ש.","40 קמ״ש.","60 קמ״ש.","פרטי ומסחרי עד 3.5 טון ומונית – 50 קמ״ש, האחרים – 40 קמ״ש."],["מהי המהירות המרבית המותרת לרכב פרטי, לרכב מסחרי עד 12 טון, למונית ולאופנוע בדרך שאינה דרך עירונית?","80 קמ״ש.","70 קמ״ש.","90 קמ״ש.","פרטי ומסחרי עד 3.5 טון ומונית – 80 קמ״ש, אחרים – 70 קמ״ש."],["מהי המהירות המרבית המותרת לרכב פרטי, לרכב מסחרי עד 12 טון, למונית ולאופנוע בדרך לא-עירונית שיש בה שטח הפרדה בנוי?","90 קמ״ש.","80 קמ״ש.","100 קמ״ש.","פרטי ומסחרי עד 3.5 טון ומונית – 90 קמ״ש, האחרים – 80 קמ״ש."],["מהי המהירות המרבית המותרת לרכב פרטי, לרכב מסחרי עד 12 טון, למונית ולאופנוע בדרך מהירה שלא הוצב בה תמרור מיוחד למהירות?","110 קמ״ש.","100 קמ״ש.","90 קמ״ש.","פרטי ומסחרי עד 3.5 טון ומונית – 110 קמ״ש, האחרים – 100 קמ״ש."],["מה הוא ״שטח הפרדה בנוי״?","שטח המחלק את הדרך לאורכה באמצעות התקן מוגבה או בנוי או צמחיה.","שטח המפריד בין שני כבישים שבתוכו מבני אבן או עץ.","בניני מגורים המפרידים בין רחובות חד-סטריים.","תעלת בטון בין שני כבישים המהווים דרך אחת."],["על מה מורה תמרור ״מהירות מיוחדת״?","מהירות מרבית מותרת שונה מהמהירות הרגילה לדרך.","מהירות מרבית גבוהה יותר מהמהירות הרגילה בדרכים מהירות.","מהירות החלה על רכב בטחון והצלה.","מהירות מופרזת מותרת לסוגי רכב מסוימים בדרכים מסוימות."],["מהי ״ראיית מנהרה״, בהקשר של מהירות הנסיעה?","התמקדות הראייה למרחק לפנים ופחות לצידי הדרך במהירות גבוהה.","הצרת שדה הראייה של הנהג בגלל העייפות המצטברת במהירות נמוכה.","נהיגה במנהרה מטשטשת את הראיה ומכבידה עליה.","המעבר מאור היום לאפלולית המנהרה, הגורמת לעיוורון חלקי למשך זמן קצר."],["כיצד משפיעה מהירות הנסיעה על צריכת הדלק ברכב?","מהירות מופרזת, מעל 90-100 קמ״ש (תלוי ברכב) מעלה את צריכת הדלק.","מהירות מופרזת, מעל 90-100 קמ״ש (תלוי ברכב) חוסכת דלק.","מהירות מופרזת בעליה מעלה את צריכת הדלק, בירידה – חוסכת.","מהירות הנסיעה אינה משפיעה על צריכת הדלק."],["עד היכן תקפה הוריית התמרור ״מהירות מיוחדת״?","עד לתמרור המבטל אותו או עד לצומת הקרוב, או לתמרור קצה הדרך העירונית.","עד להופעת שלט צהוב ובו ההודעה על ביטול המהירות המיוחדת.","עד לצומת המרומזר הקרוב ביותר.","עד לתמרור המורה על כניסה לתחום דרך עירונית."],["האם נקבעה מהירות מינימלית לדרך מהירה?","לא, אבל רכב שאינו מורשה או אינו מסוגל להגיע ל-55 קמ״ש (על-פי תמרור) אינו רשאי להיכנס לדרך מהירה.","כן. מהירות המינימום בדרך מהירה היא 55 קמ״ש (לפי תמרור) ואין לרדת מתחת למהירות זו.","לא, אבל רכב שאינו מורשה או אינו מסוגל להגיע ל-90 קמ״ש אינו רשאי להיכנס לדרך מהירה.","על-פי התמרורים, המהירות המרבית המותרת בדרך מהירה היא בין 55 קמ״ש ל-90 קמ״ש."],["באיזו דרך חלה חובת האטה לפני מעבר-חצייה?","לפני כל מעבר בכל דרך.","לפני מעבר חצייה מרומזר.","לפני מעבר-חצייה רק בדרך עירונית.","לפני מעבר-חצייה רק בדרך שאינה עירונית."],["מהי המהירות שאסור לנהוג מהר ממנה?","מהירות סבירה שאינה עולה על המהירות המרבית המותרת.","המהירות המרבית המותרת.","בתחום של עד 10 קמ״ש מעל או מתחת למהירות המרבית המותרת.","40 קמ״ש בעיר; 80 קמ״ש בדרך שאינה עירונית; 90 קמ״ש בדרך מהירה."],["איזו מהירות מהמתוארות בתשובות היא ״מהירות סבירה״?","מהירות שבה הנוהג ברכב יוכל לעצור את רכבו או להפנות את ההגה כדי למנוע תאונה או אירוע של כמעט תאונה.","מהירות שבה הנוהג ברכב חש שביטחונו בנהיגה מלא, והוא משוכנע שבמהירות זו לא יסתכן ולא יסכן את עצמו, את נוסעיו ואת סביבתו.","מהירות שאינה עולה על המהירות המרבית המותרת ועל-פי תנאי הדרך אף נמוכה ממנה ב-10 קמ״ש.","50 קמ״ש בעיר; 80-90 קמ״ש מחוץ לעיר; 100-110 קמ״ש בדרך מהירה."],["מהי ״ראיית מנהרה״?","הצרת שדה הראייה הנובעת ממיקוד ההסתכלות למרחק בגלל מהירות גבוהה.","נהיגה בכביש שלצדו עצמים (בתים ומכוניות) המסתירים את המתרחש ברחובות ובמדרכות המתחברים אל הכביש.","קשיי הראייה במנהרה בגלל המעבר מאור לחושך.","ראייה המאפיינת נהיגה בלילה."],["מהו המשפט הנכון המעיד על צריכת הדלק והבלאי ברכב?","במהירות גבוהה מאוד צריכת הדלק והבלאי עולים.","במהירות גבוהה מאוד צריכת הדלק והבלאי יורדים.","במהירות גבוהה מאוד עולה בלאי הרכב ויורדת צריכת הדלק.","אין קשר בין מהירות הנסיעה לבין צריכת הדלק והבלאי."],["באיזו מהירות מופרזת ייפסל מייד רישיונו של נהג על-ידי קצין משטרה, הוא יוזמן לבית-המשפט ולאחר הרשעה יירשמו לחובתו 10 נקודות?","יותר מ-30 קמ״ש מעל המותר בדרך עירונית, או יותר מ-40 קמ״ש מעל המותר בדרך שאינה עירונית.","יותר מ-20 קמ״ש מעל המותר בדרך עירונית, או יותר מ-25 קמ״ש מעל המותר בדרך שאינה עירונית.","יותר ב-10% מהמהירות המרבית המותרת בדרך שנהג בה.","בכל מהירות מופרזת, במקרה שהנהג מורשע בעבירה זו פעם שנייה בפרק זמן של שנתיים."],["כיצד מושפע ״הכוח הצנטריפוגלי״ בדרך ובסיבובים ממהירות הנסיעה?","הכוח הצנטריפוגלי גדל לפי ריבוע הגידול במהירות.","הכוח הצנטריפוגלי גדל ביחס ישר לגידול במהירות.","הכוח הצנטריפוגלי הוא ערך קבוע לפי משקל הרכב, והמהירות אינה משפיעה עליו.","ככל שהמהירות גדלה, הכוח הצנטריפוגלי קטן ביחס ישר לגידול במהירות."],["האם אפשר שבדרך עירונית יוצב תמרור ״מהירות מיוחדת״ המורה על מהירות מרבית מותרת גבוהה מ-50 קמ״ש?","כן. האפשרות קיימת לגבי עורקי תנועה ראשיים ומוסדרים היטב.","לא. ייעודו של תמרור ״מהירות מיוחדת״ להקטין את מהירות הנסיעה ברחובות עירוניים בעייתיים.","לא. אין מציבים תמרור ״מהירות מיוחדת״ בדרכים עירוניות, אלא מחוץ לעיר.","כן. ייעודו של התמרור ״מהירות מיוחדת״ הוא לאפשר תנועה במהירות גבוהה מהמותר בלבד."],["מהי המהירות המרבית המותרת בכביש בינעירוני דו-סטרי, לעומת דרך שאינה עירונית מופרדת על-ידי שטח הפרדה בנוי?","המהירות המרבית המותרת בכביש בינעירוני דו- סטרי היא 80 קמ״ש, בדרך מופרדת על-ידי שטח הפרדה בנוי 90 קמ״ש.","המהירות המותרת בשתי הדרכים היא 80 קמ״ש, אלא שבדרכים המופרדות מרבה הרשות להציב תמרורי 90 קמ״ש.","המהירות המותרת בשתי הדרכים היא 90 קמ״ש, אלא שבדרכים שאינן מופרדות מרבה הרשות להציב תמרורי 80 קמ״ש.","המהירות המרבית המותרת בשתי הדרכים 80 קמ״ש, אלא אם הוצב תמרור המורה על מהירות אחרת."],["מהו ההבדל במהירות המרבית המותרת בין דרך שאינה עירונית עם שטח הפרדה בנוי שהוצב בה תמרור ״דרך מהירה״, לדרך כזו ללא התמרור?","בדרך עם תמרור ״דרך מהירה״ המהירות המרבית המותרת 110 קמ״ש, אלא אם הוצב תמרור המורה אחרת; בדרך ללא התמרור ״דרך מהירה״ המהירות המרבית המותרת 90 קמ״ש.","בדרך עם תמרור ״דרך מהירה״ המהירות המרבית המותרת 90 קמ״ש על-פי תמרור ״מהירות מיוחדת״; בדרך ללא התמרור ״דרך מהירה״ המהירות המרבית המותרת 90 קמ״ש ללא תמרור ״דרך מיוחדת״.","המהירות המרבית המותרת בשתי הדרכים, בין שהוצב תמרור ״דרך מהירה״ ובין אם לאו, 90 קמ״ש אלא אם כן תמרור ״מהירות מיוחדת״ מורה אחרת.","דרך שאינה עירונית עם שטח הפרדה בנוי היא ״דרך מהירה״ בכל מקרה, והמהירות המותרת היא 90 קמ״ש. בדרך שהוצב תמרור ״דרך מהירה״ אסורה החניה."],["מהו הגורם העיקרי המשפיע על יציבות הרכב בתנועה?","אחיזה טובה של הצמיגים בכביש.","מהירות הנסיעה.","מספר הנוסעים או כמות המטען ברכב.","נפח המנוע."],["אילו פעולות בנהיגה מושפעות בעיקר מאחיזת הצמיגים בפני הדרך?","האצה, היגוי, בלימה.","העלאה והורדת הילוכים.","עבודת המצמד ברכב בעל הילוכים שאינם אוטומטיים.","כל התשובות נכונות."],["רכב נוסע בעקומת דרך שמאלה, לאיזה כיוון ידחק אותו הכוח הצנטריפוגלי?","ימינה.","שמאלה.","ימינה ואחר-כך שמאלה, ושוב ימינה...","שמאלה ואחר-כך ימינה, ושוב שמאלה..."],["מה גורם לנהגים צעירים להיות מעורבים יותר בתאונות?","כל התשובות נכונות.","לחץ חברתי הגורם למהירות מופרזת ואי-ציות לתמרורים.","ניסיון מועט בנהיגה.","נהיגה עם ריגושים, לעיתים בהתנהגות תחרותית."],["האם כל שיחת טלפון בנהיגה מסיחה את דעתו של הנוהג?","כן.","לא, רק שיחת טלפון המתנהלת ללא דיבורית.","לא, רק שיחת טלפון מלווה במוסיקה קטלנית.","לא, רק שיחת טלפון ארוכה."],["האם מותר להעביר מסרון (SMS) בטלפון בעת נהיגה?","לא.","כן, רק כאשר הטלפון מונח בעריסה ולא ביד הנוהג.","כן, אבל בנסיעה איטית בלבד בדרך עירונית.","לנהג צעיר עד גיל 24 אסור להעביר מסרון; לנהג מבוגר – מותר בתנאי שהוא נוקט אמצעי זהירות."],["האם מותר לקרוא מסרון (SMS) בטלפון בעת נהיגה?","לא.","כן, רק כאשר הטלפון מונח בעריסה ולא ביד הנוהג.","כן, אבל בנסיעה איטית בלבד בדרך עירונית.","לנהג צעיר עד גיל 24 אסור לקבל מסרון; לנהג מבוגר – מותר בתנאי שהוא נוקט אמצעי זהירות."],["באילו מקרים מותר לנהג להסיר יד אחת מההגה?","כאשר היד נחוצה לתפעול חיוני של הרכב, כמו העברת הילוך, איתות וכד׳.","כאשר היד נחוצה לתפעול הרכב או טיפול במערכת שמע או טלפון, לזמן קצר בלבד.","כאשר יד שמאל יציבה על ההגה, מותר להסיר את יד ימין בכל עת לכל מטרה.","כל התשובות נכונות."],["האם נהג עייף רשאי לנהוג?","אם העייפות גורמת לחולשה גופנית, ״ניקור״ (נפילת העפעפיים) וחוסר ריכוז, אסור לנהוג.","רק נהג מקצועי עייף אינו רשאי לנהוג.","נהג עייף רשאי לנהוג אם הוא נוקט פעולות למניעת הרדמות כמו מוזיקה, קפה וכד׳.","נהג עייף רשאי לנהוג ובלבד שיעשה הפסקת רענון אחת לשעה לפחות."],["מה גורם לעייפות בנהיגה?","חוסר שינה, נהיגה ממושכת, נהיגה מאומצת, דרך משעממת.","חוסר שינה, נהיגה במהירות סבירה, גיל הנהג וחוסר מיומנות בנהיגה.","נהיגה ממושכת, שמירת רווח, הימנעות מעקיפות, דרך משעממת.","כל התשובות נכונות."],["מה מומלץ לאדם שמתכוון לנהוג אחרי לילה ללא שינה?","להימנע מנהיגה.","לשתות קפה חזק, כוס אחת לכל שעה בערך.","לעשות הפסקה לרענון וחילוץ עצמות אחת לשעה.","לשטוף את הפנים במים קרים אחת לשעה ולשתות הרבה מים."],["האם הגברת מהירות הנסיעה מעוררת נהג עייף?","לא.","מהירות גבוהה מעוררת נהג שאינו מנוסה. ערנותו של נהג מנוסה לא תושפע מהגברת המהירות.","כן, כי מהירות גבוהה מעוררת חשש והתרגשות וגם את הנוהג ברכב.","מהירות מופרזת מעוררת, אבל היא בעייתית בגלל האיסור החוקי."],["מה מומלץ לנהג החייב בנטילת תרופות?","שיתייעץ עם הרופא בדבר מינון התרופה וזמני נטילתה בהתחשבות בזמני הנהיגה.","לא לנהוג כלל וכלל.","לעולם אין ליטול תרופות לפני הנהיגה.","לנהוג ללא מגבלות אך להרבות בהפסקות."],["כמה אלכוהול ישתה אדם עד שנהיגתו תיפגם?","לגימות אחדות.","שתי כוסות/פחיות בירה או שתי כוסיות משקה חריף.","למעלה משתי כוסיות/פחיות בירה או למעלה משתי כוסיות משקה חריף.","אדם בעל משקל נמוך יושפע לרעה אחרי שתי כוסיות/פחית בירה או כוסיות משקה חריף. אדם בעל משקל גבוה יושפע רק אחרי שלש או ארבע מנות משקה."],["כיצד משפיע אלכוהול על מהירות התגובה של נהג?","זמן התגובה מתארך.","זמן התגובה מתקצר מאד עד לרמה של תגובה לא אחראית.","זמן התגובה מושפע רק אחרי שתיית כמות רבה מאד של אלכוהול.","זמן התגובה של הרגיל בשתיית אלכוהול לא מושפע."],["כיצד משפיע אלכוהול על ראייתו של נהג?","אלכוהול גורם לטשטוש הראייה, להצרת שדה הראייה ולרגישות יתר לסנוור.","אלכוהול גורם לקוצר ראיה זמני, לטשטוש ולהופעת דמויות בלתי מציאותיות לנגד העיניים.","אלכוהול גורם לטשטוש והרחבה משמעותית של שדה הראייה, במיוחד בלילה.","אלכוהול גורם לרגישות יתר לסנוור ולזליגת דמעות קבועה מהעיניים הגורמות לטשטוש."],["אילו פעולות נהיגה משתבשות בגלל אלכוהול?","התאמת מהירות הנסיעה לדרך מתעכבת, והנוהג מאיץ ובולם לעיתים שלא לצורך.","החלפת ההילוכים, במיוחד ברכב בעל העברת הילוכים ידנית.","תשומת הלב של הנהג מופנית לעצמים קרובים שבצדי הדרך ואינו שם לב למרכז הדרך לפנים.","הנהג מתאמץ להתמקד במד המהירות ומאיץ ובולם שלא לצורך."],["מהו השינוי הרצוי בנהיגה של אדם רענן (בשעות הבוקר) לנהיגתו של אותו אדם בתום יום עבודה?","בתום היום כדאי שהרווח מהרכב שלפנים יהיה גדול יותר.","מהירות הנסיעה בתום היום תהיה נמוכה בכ-15% מהמהירות בבוקר.","אדם הנוהג בתום יום עבודה ימנע משיחות עם הנוסעים ברכב.","כל התשובות נכונות."],["מה גורם להסחת דעת מיותרת ומסוכנת בנהיגה?","שימוש בטלפון, ג׳י.פי.אס. או מכשיר קשר, סריקת ערוצים ברדיו, טיפול בחפצים ברכב, שתייה או אכילה.","שימוש בטלפון, קריאת נתוני מד המהירות, האזנה למוסיקה המושמעת ברדיו, מבטים במראות.","קריאת התמרורים, שימוש בטלפון, אמדן הרווח מהרכב שלפנים, הסתכלות במראות, הפעלת איתות.","סריקת ערוצים ברדיו, אמדן הרווח מהרכב שלפנים, קריאת מד המהירות, הסתכלות במראות ובמד המהירות."],["בזמן תגובה של שנייה אחת, במהירות 50 קמ״ש, עובר הרכב ללא תגובה ממשית כ-14 מטר. איזה מרחק יעבור הרכב באותה מהירות בזמן תגובה של 1½ שנייה?","כ-21 מטר.","כ-28 מטר.","כ-14 מטר.","פי 3 – 42 מטר."],["האם מותר לעצור או לחנות בשולי דרך בינעירונית שאינה מהירה?","לא, אלא להעלאת או הורדת נוסעים, חילוץ נפגעים או ביצוע עבודות ציבוריות.","כן, ובלבד שהרכב החונה או העוצר לא יבלוט לכביש.","מותר בשולי עפר או כורכר, אסור בשוליים סלולים אספלט.","מותר מעבר לקו הצהוב – אם סומן; אסור כשאין קו צהוב."],["מהן הפעולות העיקריות שבאמצעותן שולט הנהג ברכב?","האצה (גז), היגוי ובלימה.","בלימה, איתות וצפירה.","איתות, מראות והיגוי.","בלם שרות, בלם תניה ומערכת הילוכים."],["הנהג מספר: ״נהגתי בעיר במהירות 40 קמ״ש. 5 מטר לפני רץ ילד לכביש מבין שתי מכוניות ישר מול חזית הרכב שלי...״ כיצד הסתיים האירוע?","הרכב פגע בילד.","הנהג בלם ועצר את הרכב לפני שהגיע לילד.","הנהג סובב במהירות את ההגה שמאלה ומנע פגיעה בילד.","הנהג סובב במהירות את ההגה ימינה או שמאלה ומנע פגיעה בילד."],["מהו ״תחום חוסר שליטה״ בנהיגה?","קטע בחזית הרכב, שבו הנהג לא יספיק להגיב במקרה חירום.","חלקו האחורי של הרכב שבו הוא אינו מוגן מפני פגיעה מאחור.","תחום פיזי ונפשי של הנוהג ברכב שמשבש את שליטתו ברכב.","תחום שבו שליטת הנהג ברכב נפגמת בגלל תקלה במערכת הבלמים."],["מה גורם להתארכות תחום חוסר השליטה בנהיגה?","הגדלת המהירות ו/או חוסר ערנות.","הקטנת המהירות, המשפיעה באופן שלילי על ערנות הנהג.","הקטנת המהירות וכמו-כן דריכות יתר.","אי-שמירת רווח מהמכונית שלפנים וכמו-כן רכב שנצמד מאחור."],["מהי ״מעטפת בטיחות״ בנהיגה?","סביבה בטוחה לרכב שמהירותו סבירה ושהנוהג בו שומר מרחק מעוברי דרך לפנים, מאחור ובצדדים.","תשתיות כבישים בעלי נתיבים רחבים, שדה ראיה מצוין לפנים, העדר שיפועים ועקומות דרך חדות, ושוליים תקינים.","מערכת מכנית אלקטרונית מתוחכמת המתריעה מפני התקרבות לרכב אחר, או התקרבות של רכב אחר.","תאורת הרכב לפנים ומאחור, המבטיחה שהרכב ייראה לעיני עוברי דרך אחרים ממרחק רב, גם ביום, גם בלילה וגם במזג אוויר סוער."],["מהו ״מרחק עצירה״ של רכב?","המרחק שרכב עובר מרגע שהנהג מבחין במצב המחייב עצירה עד לעצירתו המוחלטת של הרכב.","המרחק שרכב עובר מרגע שהנהג מבחין במצב המחייב עצירה עד ללחיצה על דוושת הבלם.","המרחק שרכב עובר מרגע שהנהג לוחץ על דוושת הבלם עד לעצירתו המוחלטת של הרכב.","אורכם של סימני העצירה של הצמיגים על-פני הדרך."],["באיזה מרחק יש לנהוג בעקבות רכב אחר?","מרחק שיאפשר עצירה בטוחה בכל מקרה.","מרחק שיאפשר לראות את גלגלי הרכב שלפנים.","מרחק שיאפשר לרכב עוקף להיכנס לפני הרכב העוקב.","מרחק שיאפשר לנוהג לראות מגע צמיגי הרכב שלפנים בכביש."],["מהו מרחק התגובה בנהיגה?","המרחק שהרכב עובר מהרגע שהנהג מבחין בסכנה עד שהוא מתחיל להגיב.","המרחק שהרכב עובר מהרגע שהנהג מפעיל דוושת הבלם ועד לעצירתו.","המרחק שהרכב עובר מהרגע שהנהג מבחין בסכנה ועד עצירתו.","המרחק שהרכב עובר במהירות נתונה בזמן קבוע של 3/4 שנייה."],["מהו ״זמן תגובה״ בנהיגה?","הזמן שהרכב עובר מרגע שהנהג מבחין באירוע המחייב תגובה עד שהוא מתחיל בתגובה הנכונה.","המרחק שהרכב עובר מרגע שהנהג מבחין באירוע המחייב תגובה עד שהוא מתחיל להעביר את הרגל לדוושת הבלם או להפנות את ההגה.","הזמן שהרכב עובר מרגע שהנהג החל לבלום עד לעצירת הרכב.","הזמן שהרכב עובר מרגע שהנהג מבחין באירוע המחייב תגובה עד שהסתיימה פעולת התגובה בהגה או בבלימת הרכב."],["מהו מרחק העצירה מרגע ההבחנה בהולך-רגל היוצא מאחורי אוטובוס עד לעצירת הרכב, בכביש יבש ובתנאי דרך טובים, במהירות 30 קמ״ש?","למעלה מ-10 מטר.","כ-5 מטר.","למעלה מ-30 מטר.","כ-50 מטר."],["מהן הסיבות שיכולות לגרום להתארכות או התקצרות מרחק העצירה של הרכב?","מצב הנהג, מצב הרכב, מצב הדרך.","מצב המנוע, תיבת ההילוכים ומערכת העברת הכוח של הרכב.","מצב הדרך והתאמת מפרטי הרכב לדרך שבה הוא נוסע.","מצב הנהג ומספר שנות הוותק שלו בנהיגה."],["בהתנגשות ניסוי של רכב במחסום בטון במהירות 20 קמ״ש, נמדדה עצמת המכה שספג הרכב. בניסוי שני התנגש אותו רכב באותו מחסום במהירות 40 קמ״ש. מה הייתה עוצמת המכה שספג הרכב בהתנגשות השנייה?","פי 4.","פי 2.","כמו בראשונה.","פי 6."],["כיצד ניתן להקטין את ״הכוח הצנטריפוגלי״ הפועל על רכב בעיקול דרך?","האטה.","בלימה עם הכניסה לסיבוב.","האצה.","שמירה על מהירות אחידה והעברה להילוך סרק (ניוטרל)."],["מהו המשפט הנכון על צריכת הדלק והבלאי ברכב?","במהירות גבוהה מאוד צריכת הדלק והבלאי עולים.","במהירות גבוהה מאוד צריכת הדלק והבלאי יורדים.","במהירות גבוהה מאוד עולה בלאי הרכב וצריכת הדלק יורדת.","אין קשר בין מהירות הנסיעה לבין צריכת הדלק והבלאי."],["מהו הרווח שמומלץ לשמור מהרכב שלפנים לנסיעה בטוחה?","שתי שניות לפחות.","שנייה אחת לפחות.","אורך של מכונית אחת לכל 15 קמ״ש מהמהירות.","כ-10 מטרים בעיר, כ-20 מטרים בדרך שאינה עירונית, 25 מטרים בדרך מהירה."],["באיזה מצב רווח של שתי שניות לא יספיק?","בחשכה ובגשם.","במהירות העולה על 80 קמ״ש.","בתנועה צפופה.","כל התשובות נכונות."],["כיצד מתגוננים מפני פגיעת רכב המתקרב מאוד מאחור?","סוטים ימינה ומאפשרים לו לעקוף.","מפעילים את אורות החרום.","מאיצים בכל מקרה.","מאותתים לשמאל עד שסכנת הפגיעה תחלוף."],["מהו המשפט הנכון?","לפני עקיפה יש לשמור רווח של 2 שניות לפחות מהרכב שלפנים.","לפני עקיפה יש לצמצם את הרווח מהרכב שלפנים לשנייה אחת.","לפני עקיפה יש להגדיל את הרווח מהרכב שלפנים באופן משמעותי.","לפני עקיפה יש להתקרב מאוד לרכב שלפנים כדי לקצר את משך העקיפה."],["מהם היתרונות בשמירת רווח שלפנים?","כל התשובות נכונות.","מניעת תאונה עם הרכב שלפנים במקרה שיבלום.","לראות ולהיראות טוב יותר, להימנע ממתח בנהיגה, לחסוך דלק ולהקטין את בלאי הרכב.","מניעת פגיעה מאחור על-ידי הקטנת הצורך בבלימות חירום."],["כיצד בודקים אם הרווח לפנים בטיחותי בשיטת 2 השניות לפחות, בתאורה טובה ומזג-אוויר נאה?","כאשר הרכב שלפנים עובר ליד עצם נייח סופרים שתי שניות. אם בתום הספירה הרכב טרם הגיע לעצם הנייח, הרווח בטיחותי.","כאשר הרכב שלפנים עובר ליד עצם נייח סופרים שתי שניות, אם בתום שתי השניות הרכב עובר ליד העצם הנייח, הרווח מצוין בכל מצב.","כאשר הרכב לפנים עובר ליד עצם נייח סופרים שתי שניות. אם בין השנייה הראשונה לשנייה עוברים ליד העצם הנייח, הרווח בסדר.","כאשר הרכב שלפנים עובר ליד עצם נייח סופרים שתי שניות ובוחנים אם בשנייה הראשונה הרכב עבר מחצית המרחק אל העצם הנייח."],["מדי כמה זמן מציץ נהג טוב וערני באחת ממראות הרכב?","אחת לכמה שניות.","אחת לחץי דקה.","אחת לחץי דקה בדרך עירונית, אחת לדקה עד שתיים בדרך שאינה עירונית.","רק לפני פניה, סטייה או בלימה."],["מתי על הנוהג ברכב להציץ באחת ממראות הרכב?","לעיתים קרובות מאד ותמיד לקראת האטה, בלימה או פניה.","רק לפני פניה, סטייה או עצירה.","אחת ל-15 שניות בדרך עירונית ; על-פי הצורך בדרך שאינה עירונית.","רק לפני פניה או סטייה או כאשר נשמעת צפירת כלי-רכב אחר."],["מהי הפעולה הקבועה והחשובה שעל נהג לעשות למניעת הפתעה מאחור?","הצצה לעיתים קרובות במראות הרכב.","נסיעה באורות דולקים גם ביום.","שימוש רב בדוושת הבלימה להפעלת אורות הבלימה.","נהיגה עם מהבהבי חירום פועלים."],["כשרכב נצמד מאחור, מהי הדרך היעילה ביותר להימנע מפגיעה מאחור?","הגדלת הרווח לפנים ועידוד הנצמד מאחור לעקוף.","האצה תוך התקרבות לרכב שלפנים והתרחקות מהרכב הנצמד מאחור.","בלימות חזקות לסירוגין לאזהרת הנוהג ברכב שמאחור.","הפעלת איתות לאורך זמן ימינה או שמאלה, כדי להסב את תשומת לב הנוהג מאחור."],["מהו סדר הפעולות במניעת תאונה מאחור?","(1) שימוש רצוף במראות הרכב; (2) האטה; (3) סטייה ימינה.","(1) איתות; (2) סטייה ימינה; (3) האטה.","(1) איתות; (2) סטייה ימינה; (3) הסתכלות במראות הרכב.","(1) סטייה ימינה; (2) איתות ימינה; (3) האטה."],["מה היתרון של רווח גדול יותר לפנים בשעה שרכב מאחור אינו שומר רווח?","אם צריך, ניתן לבלום בעדינות רבה, והרווח שלפנים מאפשר לנהג שמאחור לעקוף.","ניתן להאיץ ולברוח מהרכב הנצמד מאחור.","ההאטה להגדלת הרווח לפנים תרמוז לנהג שמאחור על קרבת היתר שלו.","חסכון בדלק, מניעת מתח, מניעת פגיעה על-ידי חפצים נופלים."],["מה גורם לתאונה החזיתית להיות הקשה מכל התאונות?","שני כלי-רכב בתנועה נפגשים בחזיתם ונבלמים זה בזה.","חולשת הפגושים של כלי-הרכב (בהשוואה לפגושי המתכת שהיו נהוגים לפני כמה עשרות שנים) וחולשת החומרים מהם בנוי הרכב המודרני.","סכנת השריפה הנובעת מאיכות הדלק.","ההפתעה."],["מהו הגורם העיקרי לתאונה חזיתית בין כלי-רכב הנוסעים זה מול זה?","אחד מכלי-הרכב חוצה את קו האמצע של הכביש.","מהירות מופרזת.","כביש צר.","חוסר שוליים בדרך."],["מהי ההתנהגות הנכונה ביותר בכביש דו-סטרי כשתנועת כלי-רכב ממול והנהג מבחין בסימנים מעידים על סטיית אחד מכלי-הרכב מנתיבו?","להאט ולסטות ימינה.","להישאר בנתיב הימני אבל להבהב באורות ולצפור צפירה ארוכה.","לסטות לשול הדרך ולהמשיך בו את הנסיעה עד חלוף הסכנה.","לעצור בצד הדרך."],["שני כלי-רכב נוסעים זה מול זה בכביש דו-סטרי במהירות 90 קמ״ש, המרחק ביניהם 150 מטר. כעבור כמה זמן יחלפו זה לצד זה?","בעוד 3 שניות.","בעוד 12 שניות.","בעוד 22 שניות.","בעוד 6 שניות."],["האם זה נכון לצאת לעקיפה מייד מאחורי רכב לפנים היוצא לעקיפה?","לא, כי הרכב לפנים מסתיר את הדרך ממול.","כן, אבל רק אם הכביש ישר לחלוטין במרחק רב המספיק להשלמת העקיפה.","כן, כי הרכב שלפנים מפלס את נתיב העקיפה ומגונן על העוקף שמאחוריו.","כן, כי היציאה לעקיפה של הרכב שלפנים מעידה על כך שהעקיפה אפשרית."],["לאיזה מרחק מאיר בחשכה האור הנמוך ברכב?","30 מטר לפחות.","20 מטר לכל היותר.","20 מטר לפחות.","טווח אלומת האור הנמוך משתנה לפי מהירות הנסיעה בין 20 ל-50 מטר."],["לאיזה מרחק מאיר בחשכה האור הגבוה ברכב?","100 מטר לפחות.","80 מטר לכל היותר.","80 מטר לפחות.","טווח אלומת האור משתנה לפי מהירות הנסיעה בין 100 ל-200 מטר."],["מהי תרומתו לבטיחות של מחזיר-אור בחשכה?","מחזיר-אור מאפשר לראות מוקדם יותר רכב או הולך-רגל העונד אותו.","מחזיר-אור דולק בחשכה ומסמן את מקומו.","מחזיר-אור מטעין את עצמו בתנועה ומאיר בצבעים שונים.","מחזיר-אור פועל עם הפעלתו עד לגמר הסוללות הטמונות בו שאינן ניתנות להחלפה."],["האם נהיגה בחשכה מעייפת יותר?","כן, בגלל מאמצי ההסתכלות והריכוז הנדרשים מהנהג.","כן, כי נהיגה בחשכה היא בדרך כלל אחרי יום עבודה או פעילות.","לא, כי מספר העצמים שעיניו של אדם קולטות קטן יותר ולכן עליו להתאמץ פחות.","לנהג מיומן אין הבדל בין נהיגה לאור היום לבין נהיגה בחשכה."],["מהו ההבדל בין האור הגבוה ברכב לאור הנמוך?","האור הגבוה מאיר למרחק ומסנוור את מי שנקלע לאלומת האור; האור הנמוך מאיר מעט לצד ונמוך ואינו מסנוור.","האור הגבוה מפזר את הערפל, האור הנמוך חוזר לעיני הנוהג ברכב.","האור הגבוה מאיר לגובה צמרות העצים ולכן אינו מסנוור, האור הנמוך מאיר בגובה העיניים ולכן הוא מסנוור.","האור הגבוה אסימטרי כדי להקטין את עצמתו, האור הנמוך ישיר."],["מהו היתרון של נהיגה בחשכה?","אורות הפנסים של כלי-רכב נראים היטב.","בחשכה קל יותר לאמוד את מהירות הרכב האחר.","בחשכה קל מאד לאמוד את המרחק אל הרכב האחר.","בחשכה האוויר צלול יותר והראות טובה יותר."],["מתי יש לעמעם את האורות ברכב?","כשרכב מתקרב ממול וכשאלומת האור הגבוה מאירה את אחורי הרכב שלפנים.","במרחק של כ-200 מטר מהרכב הבא ממול וכשנוסעים 50 מטר או פחות מאחורי רכב.","כשנוהג הרכב ממול מבקש זאת בהבהוב אורות, ובמרחק של פחות מ-2 שניות מהרכב שלפנים.","בלילות בהירים מאור הירח."],["מהי מהירות סבירה בחשכה?","מהירות המאפשרת עצירה בתחום המואר, במקרה של הפתעה, ולא יותר מהמהירות המרבית המותרת.","כ-10 עד 15 קמ״ש פחות מהמהירות המרבית המותרת בדרך.","המהירות המרבית המותרת ובלבד שהנוהג יאט במקרה של תנועת כלי-רכב ממול.","30 קמ״ש בעיר ו-80 קמ״ש מחוץ לעיר; 90 קמ״ש בדרך מהירה."],["מהי החובה החלה על נהג הזכאי לקבל זכות-קדימה בצומת?","להתכונן לעצירה למקרה שהחייב לתת זכות-קדימה לא ייתן.","להמשיך בנסיעה ולגרום על-ידי כך שהחייב לתת זכות-קדימה ייתן.","לבחור כיוון נסיעה אחר ובלבד שתמנע התאונה.","לצפור ו/או להבהב באורות כדי להזהיר את הנהג החייב לתת זכות-קדימה."],["האם נהיגה ברכב שלחץ הניפוח בצמיגיו נמוך תחשב לנהיגה בקלות ראש ובאי- זהירות?","כן, כי נהיגה ברכב תקין היא באחריות הנוהג בו.","לא, כי לחץ ניפוח נמוך בצמיגים הוא בבחינת תקלה ברכב.","כן, רק אם הנוהג ברכב הוא בעל הרכב.","לא, כי האחריות על לחץ ניפוח הצמיגים על-פי החוק חלה על המוסך."],["איזו מהתשובות משקפת את דרישת החוק לנהוג על-פי סוג הרכב והמטען?","עומס בחלקו האחורי של הרכב מחייב תוספת לחץ ניפוח לצמיגים האחוריים.","סוג הדלק המשמש את הרכב נקבע על-פי סוג הרכב, דגם, שנת-ייצור והמטען.","נהיגת רכב עם מנוע דיזל שונה באופן משמעותי מנהיגת רכב עם מנוע בנזין, במיוחד כשהוא עמוס.","כל התשובות נכונות."],["חובת הזהירות הכללית בדיני התעבורה דורשת מהנהג להקדיש תשומת לב לתנועת עוברי דרך. איזה משפט מבטא היטב דרישה זו?","כשאור ירוק ברמזור, אפשר שהנוהג המתקרב בדרך החוצה לא יציית לאדום שבכיוונו.","על הנהג להיות ער לעוברי דרך במצוקה, הזקוקים לסיוע או להסעה.","על הנהג להיות מסוגל ללמוד על הסביבה שבה הוא נמצא לפי גיל עוברי הדרך, לבושם, סוג הרכב שהם משתמשים בו וכד׳.","כל התשובות נכונות."],["חובת הזהירות הכללית בדיני התעבורה דורשת מהנהג לשים לב למצב הדרך. איזה משפט מבטא היטב דרישה זו?","כביש משובש מגביל את המהירות.","כביש אספלט גורם לחימום יתר של צמיגים ויש להפחית את לחץ ניפוח הצמיגים.","אבני המרצפת של רחוב משולב גורמים לרעידת הרכב ויש להפחית את לחץ ניפוח הצמיגים.","כל התשובות נכונות."],["האם מותר לחנות או לעצור רכב על שולי דרך מהירה?","לא.","לא, אלא להורדת והעלאת נוסעים.","כן, ובלבד שמרחק הרכב מהקו הצהוב יהיה חצי מטר לפחות.","כן, אלא אם מוצב תמרור האוסר עצירה וחניה."],["באיזה מקרה עלולה שיחת טלפון ברכב להסיח את דעתו של הנוהג מהנהיגה?","בכל מקרה.","כאשר השיחה מתנהלת בלי דיבורית.","כאשר המשוחח הוא נוהג בלתי מיומן.","כאשר השיחה נמשכת יותר מדקה לערך."],["האם לאדם שנוהג ברכב מותר להסיר יד אחת מההגה?","לא, אלא לשם פעולה הנחוצה לתפעול הרכב.","כן, אם היד השניה אוחזת את ההגה ביציבות, במרכזו בחלק העליון.","מותר לנהג שאינו נהג חדש וגילו מעל 21 שנה.","לא, אלא לשם החלפת הילוך, איתות, סריקת ערוצים ברדיו וחיוג בטלפון בשעה שהשיחה עצמה מתנהלת באמצעות דיבורית."],["האם לאדם שנוהג ברכב מותר לאכול או לשתות תוך כדי נהיגה?","לא. הסרת יד מההגה שלא לשם תפעול הרכב – אסורה.","לאכילה אסור להסיר יד מההגה, לשתיה מותר כי שתייה בנהיגה רצויה לשמירה על ערנות הנהג.","כן, כי מותר להסיר יד אחת מההגה לפרק זמן קצר הדרוש לנוחות הנוהג.","לאכילה מותר להסיר יד מההגה, לשתיה אסור, כי שתייה מחייבת שינוי זווית הראש והעיניים."],["באיזה מקרה מותר לעצור רכב על שולי דרך בינעירונית שאינה מהירה?","להעלאה או להורדת נוסעים או לחילוץ.","למנוחה או לתיקון הרכב במקרה של תקלה.","בכל מקרה, ובלבד שהרכב עומד במרחק של 1 מטר לפחות מהקו הצהוב.","להעלאה או הורדה של נוסעים, חילוץ או מנוחה, רק בשולי עפר או כורכר."],["האם מותר להעמיד רכב על הכביש בדרך בינעירונית שאינה מהירה?","לא.","כן, אלא אם כן מוצב תמרור האוסר עצירה וחניה.","לא, אלא להעלאת והורדת נוסעים ולא יותר ממשך הזמן הנדרש לשם כך.","כן, אם העמדת הרכב אינה גורמת לעיכובים בתנועה."],["כיצד יש לסמן רכב עומד בדרך בגלל תקלה?","יש להציב את משולש האזהרה מאחורי הרכב ולהפעיל את פנסי החירום המהבהבים.","יש להפעיל את פנסי החירום המהבהבים או להציב את משולש האזהרה מאחורי הרכב.","בכביש חד-סטרי יש להציב את משולש האזהרה מאחורי הרכב, ובכביש דו-סטרי בחזית הרכב.","יש להפעיל את פנסי החירום המהבהבים, וכשאלה פועלים אין צורך במשולש האזהרה."],["היכן יש להציב את משולש האזהרה ליד רכב בגלל תקלה?","שייראה ממרחק של 100 מטר לפחות מאחורי הרכב.","במרחק של 100 מטר לפחות מאחורי הרכב.","שייראה ממרחק של 150 מטר לפחות מאחורי הרכב.","במרחק של 150 מטר לפחות מאחורי הרכב."],["בדרך מהירה, היכן אסור להחנות או לעצור רכב?","בין הגדרות הקובעות את גבולות רצועת הדרך.","על הכביש ועל שולי האספלט של הדרך.","על הכביש ובמרחק של עד 3 מטרים מהקו הצהוב.","על הכביש בלבד."],["באיזו דרך חגורת הבטיחות יעילה במיוחד?","בכל דרך – עירונית ובינעירונית.","רק בדרך עירונית. מחוץ לעיר, במהירות גבוהה החגורה אינה מועילה.","בדרך שאינה עירונית. בעיר, במהירות נמוכה החגורה מיותרת.","בכל דרך למעט דרכי-עפר."],["באיזה מצב חגורת הבטיחות יעילה ביותר?","כשהיא עוברת מכתפו של האדם ברכב, דרך חזהו אל חגורת המותן, וצמודה לחוגר.","כשמושב הנהג או הנוסע מוטה קצת לאחור ונותר רווח בין החגורה לבין החזה.","כשהחגורה האלכסונית מונחת על החזה וחגורת המותן מונחת גבוה על הבטן.","חגורת המותן נמוכה, והאלכסונית מונחת מעל או מתחת לבית השחי של האדם."],["כיצד חגורת הבטיחות מונעת או מקטינה את הפגיעה באדם ברכב בתאונה?","תנועת גופו נבלמת בחגורה במקום בעצמים קשיחים ברכב.","האדם נשאר מרותק ללא תזוזה כלל וגופו אינו זז ממקומו.","מיתון הפגיעה מתרחש בתאונה בעיר ובכבישים סואנים ולא בדרכי-עפר או בתנועה דלילה.","מיתון הפגיעה נכון לגבי הנוסעים ברכב וכמעט אינו מתקיים לגבי הנהג התומך את גופו בהגה בעזרת ידיו."],["האם מומלץ לנמוכי קומה להעביר את חגורת האלכסון של חגורת הבטיחות מתחת לבית השחי או מאחורי הגב?","לא. חגורת הבטיחות יעילה כשהיא מעל הכתף.","כן. מומלץ למי שקומתו נמוכה להעביר את החגורה האלכסונית מאחורי גבו או מתחת לבית השחי.","כן. מומלץ לילד עד גיל 14 להעביר את החגורה האלכסונית מאחורי גבו אך לא מתחת לבית השחי.","כן. מומלץ לילד עד גיל 14 להעביר את החגורה האלכסונית מתחת לבית השחי אך לא מאחורי גבו."],["רכב נוסע במהירות 35 קמ״ש ומתנגש במשאית חונה; נוסע השוקל 70 ק״ג מוטח קדימה ונבלם בחגורת הבטיחות בעוצמה מסוימת. איזו עוצמה תספוג חגורת הבטיחות אם אותו אדם יוטח קדימה בהתנגשות דומה במהירות 70 קמ״ש?","עוצמה פי 4.","עוצמה פי 2.","אותה עוצמה.","עוצמה פי 10."],["באיזה רכב חובה על הנהג והנוסעים לחגור חגורת בטיחות?","בכל רכב שמותקנות בו חגורות בטיחות.","רק ברכב פרטי ומסחרי קל.","רק ברכב פרטי ובאוטובוס המסיעים תלמידים.","רק ברכב פרטי ובמונית."],["האם חגורת הבטיחות יעילה בנסיעה בשטח שאינו כביש?","כן, בגלל הטלטולים וסכנת התהפכות בשיפועים.","לא, אבל הנהג והנוסעים חייבים בחגירתה כי החוק מחייב.","לא, חגורת הבטיחות מסוכנת בשטח שאינו כביש כי היא עלולה לעכב את הנוסעים ברכב מלקפוץ ממנו בעת התהפכות.","כן, בגלל סכנת תאונות חזית-אחור."],["האם חובה לחגור חגורות בטיחות באוטובוס?","כן. חובה לחגור בכל מושב בכל רכב שהותקנה בו חגורת בטיחות כולל אוטובוס.","לא. החגירה באוטובוס היא זכותו של הנוסע והמלצה אך אינה חובה.","החובה לחגור באוטובוס חלה רק על הנהג ועל הנוסע במרכז המושב האחורי מול המעבר.","רק ילדים עד גיל 14 חייבים לחגור."],["כשרכב מתהפך, האם בטוח יותר להישאר בתוכו או להיזרק החוצה?","המקום הבטוח ביותר, ברוב המוחלט של המקרים, הוא להישאר מרוסן למושב ברכב.","בנסיעה בדרכי-עפר ובשטח שאינו כביש עדיף להיזרק החוצה; בכביש עמוס תנועה עדיף להישאר מרוסן למושב בתוך הרכב.","לנוסעים במושב הקדמי עדיף להיזרק החוצה; ליושבים במושב/ים האחורי/ים עדיף להישאר ברכב, מרוסנים למושב.","ברוב המקרים עדיף להיזרק החוצה וכך להינצל מהרכב שהיה מעורב בתאונה."],["באיזה מקרה מהמקרים הבאים מותר לא לחגור חגורת בטיחות?","לנהג הנוהג את רכבו לאחור.","בתחום מושב או קיבוץ.","בדרכי-עפר.","כל התשובות נכונות."],["מדוע חלה חובה לחגור את חגורת הבטיחות גם בנסיעה איטית מאד?","כי התאונה יכולה להתרחש עם רכב אחר הנע במהירות גבוהה.","כי אפשר שנסיעה איטית תתפתח למהירה, ועל הנהג והנוסעים להיות חגורים מראש.","כי השוטר האוכף אינו יודע באיזו מהירות הרכב נוסע.","כי משימת החגירה מסובכת ומורכבת, לכן יש למלאה פעם אחת בתחילת הנסיעה."],["האם אדם שגבהו 1.55 מטר או פחות רשאי לחגור את חגורת הבטיחות האלכסונית מאחורי גבו או מתחת לבית שחיו?","לא. עליו לכוון את נקודת העיגון של החגורה ולהתאימה לממדי גופו.","כן. אם החגורה האלכסונית נוגעת בצווארו עליו להעבירה מאחורי גבו, בשום פנים ואופן לא מתחת לבית שחיו.","כן. אם החגורה האלכסונית נוגעת בצווארו עליו להעבירה מתחת לבית שחיו, בשום פנים ואופן לא מאחורי גבו.","אדם שגבהו 1.65 מטר או פחות פטור מחגורת בטיחות."],["האם ילד שטרם מלאו לו 8 שנים רשאי לחגור את חגורת הבטיחות האלכסונית מאחורי גבו או מתחת לבית שחיו?","לא, עליו לשבת במושב מגביה.","לא, עליו לשבת במושב האחורי ואז הוא פטור מחגירה.","כן. אם החגורה האלכסונית נוגעת בצווארו עליו להעבירה מאחורי גבו, בשום פנים ואופן לא מתחת לבית שחיו.","כן. אם החגורה האלכסונית נוגעת בצווארו עליו להעבירה מתחת לבית שחיו, בשום פנים ואופן לא מאחורי גבו."],["באיזה מקרה אסור להושיב ילד (במושב בטיחות) במושב הקדמי?","כאשר מול המושב הקדמי מותקנת כרית אוויר שלא נותקה.","גילו פחות מ-9 שנים.","גילו פחות מ-14 שנה.","כאשר מול המושב הקדמי אין כרית אוויר שתגן עליו בתאונה."],["מאיזה גיל חלה חובה בנסיעה ברכב להושיב ילד במושב בטיחות, חגור בחגורת בטיחות?","בן יומו.","מגיל חודש.","מגיל שנה.","מגיל 3."],["עד איזה גיל חובה להושיב ילד במושב בטיחות (להבדיל ממושב מגביה)?","עד גיל 3 לפחות.","עד גיל שנה לפחות.","עד גיל 8 לפחות.","עד גיל 14."],["איזה תפקיד ממלאת חגורת הבטיחות של הרכב בחגירת פעוט במושב בטיחות?","חגורת הבטיחות של הרכב מעגנת את מושב הבטיחות למושב הנוסע ולגוף הרכב; הפעוט חגור בחגורות מושב הבטיחות.","חגורת הבטיחות של הרכב חוגרת את הפעוט היושב במושב הבטיחות כשהיא עוברת מכתפיו דרך מותניו ודרך המושב.","חגורת הבטיחות של הרכב אינה בשימוש כאשר פעוט חגור בחגורות מושב הבטיחות שלו.","תפקידה של חגורת הבטיחות של הרכב לרתק את מושב הבטיחות המונח ברכב כשהפעוט אינו נוסע בו."],["מהו הערך הבטיחותי של כרית אוויר מתנפחת בתאונה מול אדם שאינו חגור בחגורת בטיחות?","הכרית מסכנת את חייו.","הערך הבטיחותי קטן בכ-50%.","אם האדם אינו חגור, הכרית תציל את חייו.","כרית אוויר ממלאת את תפקיד חגורת הבטיחות ביעילות רבה יותר."],["מהו הסימן המעיד על הימצאות כריות אוויר ועל מקומן ברכב?","AIRBAG או SRS.","ABS או ESR.","ABW.","ציור של בלון מנופח."],["עד איזה גיל חובה להושיב ילד במושב בטיחות כשגבו לכיוון הנסיעה?","שנה.","שנתיים.","שלוש שנים.","ארבע שנים."],["מדוע יש להושיב תינוק ברכב במושב בטיחות כשגבו לכיוון הנסיעה?","כדי להעניק לתינוק תמיכה לכל הגוף, כולל הראש, במקרה בלימה או תאונה.","כדי שייראה טוב יותר לעיני המבוגר/ת שנוסע/ת איתו ברכב.","כדי לאפשר קשירה ועיגון טובים יותר של המושב לרכב.","כי חגורות הבטיחות של מושב הבטיחות אינן יעילות לריסון התינוק."],["באיזה מקרה מתנפחות כריות האוויר המותקנות מול הנהג והנוסע במושב הקדמי?","בהתנגשות חזקה מאד לפנים שהרכב מעורב בה.","בכל התנגשות שהרכב מעורב בה.","בכל התנגשות חזקה מאד מאחור שהרכב מעורב בה.","בהתהפכות הרכב."],["מהו מושב מגביה לילדו","מתקן להגבהת הילד, כדי שיוכל להיחגר על-ידי חגורת הבטיחות המותקנת ברכב.","מושב בטיחות גבוה המגביה את הילד לגובה שיאפשר למבוגר ברכב לראות אותו.","מושב המגביה את הילד באופן שמאפשר לו ליהנות מנוף הדרך ולהיות רגוע.","מושב גבוה וחזק שמאפשר לילד לשבת במושב שלצידו של הנהג."],["באיזה גיל על ילד לשבת במושב מגביה?","3 עד 8 שנים לפחות.","שנה עד שלוש שנים.","4 עד 14 שנים.","מלידתו עד גיל 9 לפחות."],["באיזו חגורת בטיחות יש לחגור את הילד היושב במושב מגביה?","בחגורת הבטיחות הרגילה של הרכב.","בחגורת המושב המגביה. המושב המגביה מרותק למושב הרכב על-ידי חגורת הבטיחות הרגילה.","בחגורת המושב המגביה בלבד. אין להשתמש בחגורת הבטיחות הרגילה של הרכב.","בחגורה מיוחדת המסופקת ביחד עם המושב המגביה."],["מאיזה גיל רשאי ילד להיחגר בחגורת הבטיחות של הרכב בלי מושב מגביה?","מגיל 8. מומלץ שילד שגבהו פחות מ-1.45 מטר יישב במושב מגביה גם אחרי גיל 8.","מגיל 4, ובלבד שגבהו מעל 1.25 מטר.","מגיל 14.","מגיל 12. מומלץ שילד שגובהו פחות מ-1.45 מטר יישב במושב מגביה גם אחרי גיל 12."],["האם חלה על הנהג אחריות חוקית על חגירת הנוסעים ברכב?","כן, הנהג אחראי לחגירת הנוסעים ברכב.","הנהג אחראי לחגירתו ולחגירת הנוסעים ברכב רק עד גיל 14.","הנהג חייב לחגור והוא אחראי רק שהנוסע לצדו חגור.","הנהג אינו אחראי לחגירת הנוסעים אלא לשלמות כל החגורות ברכבו."],["מהי ״בטיחות אקטיבית״ ברכב?","אמצעים ברכב שתפקידם לפצות על שגיאות בנהיגה, כמו ABS או ESP.","אמצעים שתפקידם למנוע או להפחית פגיעה באדם ברכב במקרה תאונה, כמו חגורות בטיחות או כריות אוויר.","אמצעים ברכב שמתריעים בפני הנהג על תקלות צפויות במנוע, כמו מד לחץ שמן או מד חום נוזל הקירור.","נהיגה מונעת."],["מהי ״בטיחות פסיבית״ ברכב?","אמצעים שתפקידם למנוע או להפחית פגיעה באדם ברכב במקרה תאונה, כמו חגורות בטיחות או כריות אוויר.","אמצעים ברכב שתפקידם לפצות על שגיאות בנהיגה, כמו ABS או ESP.","אמצעים ברכב שמתריעים בפני הנהג על תקלות צפויות במנוע, כמו מד לחץ שמן או מד חום נוזל הקירור.","נהיגה מונעת."],["כיצד מתבצעת השליטה ברכב?","על-ידי העברת כוחות אחיזה, האצה, בלימה והיגוי לכביש באמצעות הצמיגים.","על-ידי עצמת כוח המנוע, הספקו ומהירות הסיבובים שלו.","על-ידי בלימת הרכב במצב חירום בעזרת ABS המונע החלקה.","על-ידי תיבת ההילוכים, רגילה או אוטומטית, הקובעת את המהירות ו/או עצמת הכוח המועברת לגלגלים."],["לאיזה לחץ ניפוח מומלץ לנפח צמיגי רכב פרטי העמוס מאחור בנוסעים או במטען?","להוסיף לחץ ניפוח בשיעור של כ-2 PSI בצמיגים האחוריים.","להפחית את לחץ הניפוח בשיעור של כ-2 PSI בצמיגים האחוריים.","להוסיף לחץ ניפוח בשיעור של כ-2 PSI בכל צמיגי הרכב.","להפחית את לחץ ניפוח הצמיגים בשיעור של כ-2 PSI בכל צמיגי הרכב."],["מה יגרום לחץ ניפוח נמוך ברכב בעקומת דרך?","נחלשת ההתנגדות ל״זריקת זנב״ הנגרמת בגלל ״הכוח הצנטריפוגלי״.","שחיקת הצמיג גוברת בשיעור של 30-40 אחוז.","הגה המכונית מתקשה עד כדי כך שקשה לשלוט בו.","צריכת הדלק בנסיעה בדרך רצופת עקומות דרך, גדלה בשיעור של 60-90 אחוז."],["מבין המשפטים הבאים, מהי ההמלצה היעילה ביותר לבדיקת לחץ הניפוח בצמיגים?","יש לבדוק את מצב הצמיגים בהסתכלות מדי יום ביומו או לפני כל נסיעה, ובדיקה עם מד לחץ מדי שבוע או בעת תדלוק.","יש לבדוק את מצב הצמיגים בהסתכלות מדי שבוע או מדי תדלוק ובדיקה עם מד לחץ בעת הטיפול התקופתי במוסך.","בדיקת לחץ הניפוח בצמיגים היא עניין לבעלי מקצוע ויש לעשותה בעת הטיפול התקופתי במוסך, או אחת ל-6 חודשים בבית המלאכה לתיקון נקרים.","יש לבצע בדיקה במד לחץ מדי בוקר וערב כשהצמיג קר. מי שנוסע יותר מ-150 ק״מ ביום יבצע בדיקה נוספת במד לחץ אחרי המתנה להתקררות הצמיג."],["כיצד ידע הנהג מהו לחץ הניפוח הנדרש בצמיגי רכבו?","לחץ הניפוח רשום בספר הנהג (הרכב) ו/או על גבי טבלה צמודה לגוף הרכב.","לחץ הניפוח רשום על הדופן השמאלית של הצמיג.","הלחץ ברכב נוסעים פרטי קבוע: 30 PSI בקדמיים (כ-2 bar), 32 PSI באחוריים (2.2 bar).","מרכז המידע של משרד התחבורה מוסר פרטים בדבר לחץ הניפוח של הצמיגים, לפי סוג הרכב וסוג הצמיגים."],["למה צמיגים אחוריים של רכב עמוס זקוקים ללחץ ניפוח גבוה יותר?","כדי להקשיח את דפנות הצמיגים ולמנוע את דחיקת החלק האחורי של הרכב כשפועל עליו ״כוח צנטריפוגלי״.","כדי להגן על הקפיצים והמתלים של הציר האחורי מפני קפיצות וזעזועים.","כדי להקשיח את דפנות הצמיגים ולמנוע קפיצות וחוסר נוחות לנוסעים ברכב.","כדי שדליפת האוויר מהצמיגים הנובעת מהמשקל שבאחורי הרכב לא תביא את לחץ ניפוח הצמיגים מתחת לנדרש."],["מהן הוראות יצרני הרכב הפרטי לגבי לחץ הניפוח ברוב רובם של הצמיגים?","לחץ הניפוח בצמיגי הציר הקדמי קבוע; בצמיגי הציר האחורי יש להוסיף לחץ במידה שנקבעה על ידי היצרן למקרה שהרכב עמוס באחוריו.","לחץ הניפוח בצמיגי הציר הקדמי נמוך בכ-10% מלחץ הניפוח של הציר האחורי – בכל מצב, עמוס ושאינו עמוס.","לחץ הניפוח של כל צמיגי הרכב, כולל הרזרבי, שווה בכל מצב – עמוס ושאינו עמוס.","לחץ הניפוח של צמיגי הרכב קבוע על-פי הוראות היצרן, אולם בטמפרטורה העולה על 25 מעלות צלסיוס יש להפחית את הלחץ בשיעור של כ-10%."],["למה עלול לגרום לחץ ניפוח נמוך מהוראות היצרן בצמיגי הרכב?","לשיבוש ביציבות הרכב ולשחיקה מוגברת של הצמיגים.","לתוספת יציבות במהירויות נמוכות, ליציבות פחות טובה במהירויות גבוהות.","לקירור טוב של הצמיגים בימים חמים, לשחיקת יתר בימים קרירים.","לריבוי נקרים הנגרמים מחספוס פני הכביש."],["כיצד נראית שחיקה בצמיג תקין לאחר תקופה ממושכת של שימוש?","השחיקה בסוליית הצמיג שווה לכל רוחבו.","מרכז סוליית הצמיג שחוק יותר.","צידי סוליית הצמיג שחוקים יותר.","שחיקת סוליית הצמיג עדיין לא עברה את תעלות (חריצי) הצמיג לכל הרוחב."],["מהו עומק תעלות (חריצי) הצמיג שפחות מהן הצמיג אינו תקין?","2 מ״מ.","1 מ״מ.","3 מ״מ.","4 מ״מ."],["מהי מערכת ESP לבקרת יציבות הרכב?","מערכת אלקטרונית הפועלת לייצוב הרכב בסיבובים במהירות גבוהה מדי.","מערכת אלקטרונית המונעת החלקה על-ידי מניעת נעילת גלגלים בבלימה.","מערכת אלקטרונית המתריעה בפני הנהג על סטייה לא מבוקרת מנתיב הנסיעה.","מערכת אלקטרונית המתריעה בפני הנהג על התקרבות יתר לעצם כלשהו בנסיעה לאחור."],["כיצד משפיעה מהירות הנסיעה על מרחק הבלימה של רכב?","מרחק הבלימה גדל לפי ריבוע הגידול במהירות.","מרחק הבלימה גדל ביחס ישר לגידול במהירות.","מרחק הבלימה הוא ערך קבוע לפי משקל הרכב והמהירות אינה משפיעה עליו.","ככל שהמהירות גדלה מרחק הבלימה קטן באופן יחסי לגידול במהירות."],["מה גורם לתאונת ״שרשרת״ שבה כמה כלי-רכב פוגעים זה בזה בתאונת חזית-אחור?","אי שמירת רווח.","מהירות מופרזת.","ציות לתמרורים.","מתן זכות-קדימה בצומת."],["מתי יש ללבוש את האפוד הזוהר?","במקרה של עצירת הרכב ויציאה ממנו בשול דרך בינעירונית בגלל תקלה.","בכל מקרה שנהג יוצא מרכבו במקום שאינו מקום חניה חוקי.","בעת נהיגה בלילה בדרך בינעירונית דו-סטרית חשוכה.","ברכיבה על רכב דו-גלגלי בדרך בינעירונית ראשית."],["מהו רצף פעולות הנהג למניעת תאונה חזיתית?","נהיגה בצד ימין, הבחנה בסימן מעיד, האטה וסטייה ימינה.","הבחנה בסימן מעיד, ירידה לשול הדרך ועצירה.","הבחנה בסימן מעיד, אי-הגברת מהירות הנסיעה, הבהוב אורות או צפירה.","הבהוב אורות או צפירה (או שניהם), סטייה ימינה והאטה."],["מהי משמעותו של ״השעון הביולוגי״ של האדם לגבי נהיגה?","הנוהג בשעות שהוא רגיל לישון בהן או לנוח, יסבול מעייפות במשך הנהיגה.","ככל שהאדם מבוגר יותר, כך יקשה עליו לנהוג זמן ממושך.","אדם צעיר הרגיל לישון יותר שעות ביממה, יתעייף מהר יותר בנהיגה.","נוהג בשעות הלילה הקרירות ערני יותר."],["מתי חובה להדליק את אורות החזית של כל רכב בכל ימות השנה?","בלילה וכשהראות לקויה מסיבה כלשהי.","בכל נסיעה, ביום ובלילה.","רבע שעה לפני שקיעת השמש עד רבע שעה אחרי זריחתה.","כשהנהג מתקשה בגלל החשכה לראות עצמים במרחק של 50 מטר ויותר ממנו."],["מתי חובה להדליק אורות גם בשעות היום?","אופנוע – תמיד; כל סוגי הרכב – כשהראות לקויה; מ-1 בנובמבר עד 31 במרץ – רכב פרטי ומשאית עד 15 טון מחוץ לעיר, משאית כבדה, אוטובוס ומונית בכל דרך.","באופנוע מומלץ להדליק אורות בכל נסיעה; החובה לכל כלי-הרכב להדליק אורות ביום חלה רק כאשר תנאי מזג האוויר קשים ומקשים מאד על הראות.","אין חובה להדליק אורות ביום אלא כשהראות לקויה; מומלץ להדליק אורות כל היום שבין 1 בנובמבר עד 31 במרץ כל שנה, במיוחד בדרכים שאינן עירוניות","בחודשי החורף חלה חובה על אופנוע, רכב כבד ואוטובוס להדליק אורות גם ביום, בשאר ימות השנה חל איסור להדליק אורות בשעות האור של היום."],["מהי התועלת הבטיחותית בהדלקת אורות ביום?","ברכב שאורותיו דולקים קל יותר להבחין ממרחק רב יותר, והוא נתפס כקרוב יותר.","רכב שאורותיו דולקים, יוצא דופן בנוף תנועת כלי-הרכב ומושך תשומת לב.","נהג שאורות רכבו דולקים גם ביום, לא ישכח להדליקם כשהראות לקויה.","אורות דולקים תמיד מאריכים את חיי הנורות והמצבר בזכות מיעוט הדלקתם וכיבויים."],["האם אופנועים חייבים בהדלקת אורות גם ביום?","כן. פנסי החזית של האופנוע ופנס אחורי חייבים לפעול בכל נסיעה גם ביום, בכל השנה.","אופנוע חייב באורות דולקים גם ביום בין 1 בנובמבר עד 31 במרץ כל שנה, בכל דרך שאינה עירונית. יתר הזמן – פטור.","אופנוע פטור מהדלקת אורות גם ביום, אלא אם הראות לקויה.","בגלל המצבר הקטן של האופנוע, הדלקת אורות ביום היא המלצה בלבד, במיוחד בחודשי החורף."],["האם נוהג ברכב רשאי להדליק את פנסי החזית והאור האחורי של רכבו בכל עת שהוא רוצה, גם לאור היום וגם כשהראות תקינה?","כן.","לא.","רק בחודשי החורף.","רק רוכבי אופנועים."],["מבין פעולות אלו, איזו היא היעילה ביותר למניעת מתח בנהיגה?","שמירת רווח לפנים.","מציצת סוכרייה חמוצה או עישון (למעשנים).","האזנה לתוכנית מלל ברדיו.","נסיעה במהירות נמוכה מהסבירה או מהמרבית המותרת."],["מה ניתן ללמוד מכיסוי שמשת הרכב הקדמית בבוץ שניתז מגלגלי מכוניות אחרות?","שגם פני הפנסים מכוסים בוץ ויש לנקותם בהקדם.","שיתכן ושמן המנוע ספג מים עכורים.","שכדאי לבדוק את לחץ ניפוח הצמיגים.","שצפוי לרדת גשם."],["מהו הקשר בין רווח מהרכב שלפנים לצריכת דלק?","שינויי המהירות התכופים ברכב הנוסע קרוב לזה שלפניו גורמים לצריכת יותר דלק.","העיכוב שנוצר בגלל הרכב שלפנים גורם לצריכת דלק מוגברת.","תת הלחץ (ואקום) שנוצר מאחורי הרכב הקרוב שלפנים גורם לצריכת דלק מופחתת.","אחיזת הצמיגים של רכב צמוד לאחורי הרכב אחר משובשת ומעלה את צריכת הדלק."],["באילו מקרים יש לשמור מהרכב שלפנים רווח גדול מ-2 שניות?","בכביש רטוב, בחשכה, אחרי יום עבודה...","בדרך שאינה דרך עירונית, בכביש רטוב...","בדרך מהירה, אחרי יום עבודה...","בדרך הררית, בכביש דו-סטרי, בחשכה..."],["כיצד אומדים רווח בן 2 שניות לפחות מהרכב שלפנים?","כאשר הרכב שלפנים עובר ליד עצם נייח מתחילים בספירת 21, 22...","מתקרבים ככל האפשר לרכב שלפנים ואז מאטים תוך ספירת 21, 22...","כאשר הרכב שלפנים עובר ליד עצם נייח, מבקשים מחבר לציין מתי חולפות 2 שניות בלוח השעון שלו.","מנצלים רכב עוקף וסופרים 21, 22 בזמן שהוא עובר לצדנו עד שהוא מגיע לרכב שלפנים."],["מה משפיע על מרחק הבלימה של הרכב?","מהירות הנסיעה, מצב הכביש ומצב הצמיגים.","מהירות הנסיעה ומהירות התגובה של הנהג.","מצב הנהג ומהירות התגובה שלו.","ערנותו של הנוהג ברכב, דריכות והימנעות מהסחות דעת."],["כמה מראות חייבות להיות ברכב נוסעים פרטי, לפי החוק?","שלוש – מראה פנימית ושתי מראות צד.","שתיים – מראה פנימית ומראת צד שמאל.","אחת – מראה פנימית. מראות הצד הן תוספת לפי החלטת יצרן הרכב או בחירת בעל הרכב.","ברכב שרוחבו עד 1.60 מטר, חייבות להיות מראות פנים וצד שמאל. מעל 1.60 מטר חייבת להיות גם מראת צד ימין."],["כיצד יש לכוון את מראות הצד?","דפנות הרכב משתקפות בפס צר במראות, או שהן מוסטות מעט כלפי הכביש מבלי שהן משקפות את דפנות המכונית, אלא כשהנהג מטה מעט את ראשו לעברן.","מחציתן של המראות משקפות את דפנות המכונית.","כל מראת צד משקפת את כל דופן הרכב שבצידה, מהדלת הקדמית עד פינת הפגוש האחורי.","מראת הצד הימנית משקפת את הצמיג האחורי למטרות חניה בנסיעה לאחור; מראת הצד השמאלית משקפת את דופן הרכב והמתרחש לצידה."],["כיצד יש להתייחס לתמרור ״עצור״ המוצב ביציאה מתחנת דלק?","יש לציית לו כמו לכל תמרור עצור.","תחנת דלק היא בית עסק פרטי ולכן התמרור עצור אינו חוקי.","אם הוצמד לתמרור שלט המציין את הצבתו על-ידי הגורם המוסמך יש לציית לו. לא הוצמד השלט – התמרור אינו חוקי.","תחנות הדלק רשאיות להציב תמרור ״תן זכות-קדימה״, ולא תמרור ״עצור״."],["האם תמרור ״תן זכות-קדימה״, המוצב לפני צומת, מחייב גם להאט?","כן. החוק קובע: ״נוהג רכב המתקרב לצומת שלפניו הוצב תמרור המורה לתת זכות-קדימה, יאט ובמקרה הצורך יעצור״.","התמרור מחייב לעצור אם יש תנועה בדרך החוצה. אין תנועה בדרך החוצה – אין חובה להאט.","אם קודקודו של משולש התמרור כלפי מעלה ובסיסו למטה חלה חובה להאט.","אם שדה הראיה מאפשר לראות את התנועה בדרך החוצה ממרחק של 15 מטר לפחות אין חובה להאט."],["מי עלול להיות אשם בתאונה בין שני כלי-רכב בצומת?","נהג אחד שלא נתן זכות-קדימה ונהג שני שהיה משוכנע שזכות-הקדימה תינתן לו.","רק הנהג שלא נתן זכות-קדימה.","רק הנהג שנהג ברשלנות ולא נקט אמצעי זהירות מתוך בטחון שזכות-קדימה תינתן לו.","בכל מקרה, נהג הרכב שבא משמאל."],["מהם היתרונות של האטה תוך העברת הרגל אל דוושת הבלם?","אור הבלימה יופעל ומרחק העצירה יתקצר.","תימנע טעות של לחיצה לא רצונית על דוושת הגז.","ערנות הנהג נשמרת יותר.","חסכון בדלק."],["מהי חובתו של נהג המתקרב למעבר חצייה ובו הולכי-רגל?","להאט תמיד ואף לעצור על-פי הצורך ולאפשר להולכי-רגל להשלים חצייתם בבטחה.","להאט ולצפור בקצרה כדי להזהיר את הולכי-הרגל.","לעקוף את הולכי-הרגל באיטיות, בלי לסכן אותם.","לעצור ולסמן ביד להולך-הרגל שהוא יכול לחץות את הכביש ללא הפרעה."],["באיזה מצב על הנוהג ברכב לאפשר להולך-רגל החוצה את הכביש לחץות בבטחה?","בכל מקום.","רק במעבר חצייה.","רק כאשר הולך-הרגל הוריד את כף רגלו לכביש במעבר חצייה.","רק כאשר הולך-הרגל הוריד את כף רגלו לכביש, עם או בלי מעבר חצייה."],["כיצד משפיע אלכוהול על בטחונו העצמי של הנוהג ברכב?","הביטחון העצמי גדל, אבל הוא מדומה וגורם לנטילת סיכונים.","הביטחון העצמי קטן וגורם לנהג לפחדים המשפיעים על יכולת התגובה שלו.","הביטחון העצמי גדל וגורם לנהג ליטול יתר אחריות על מעשיו למרות שראייתו מטושטשת.","הביטחון העצמי קטן וגורם להאטה משמעותית במהירות הנסיעה."],["מהן הסחות דעת מיותרות ומסוכנות בנהיגה?","שימוש בטלפון, ג׳י.פי.אס. או מכשיר קשר, סריקת ערוצים ברדיו, טיפול בחפצים ברכב, שתייה או אכילה.","שימוש בטלפון, קריאת נתוני מד המהירות, האזנה למוסיקה המושמעת ברדיו או מדיסק, מבטים במראות.","קריאת התמרורים, שימוש בטלפון, אמדן הרווח מהרכב שלפנים, הסתכלות במראות, הפעלת איתות.","כל התשובות נכונות."],["מהי ״נהיגה מונעת״?","נהיגה על-פי החוק והתחשבות מתמדת בשגיאות של אחרים.","נהיגה במהירות נמוכה ב-10% לפחות מהמהירות המרבית המותרת.","נהיגה תוך שמירה על זכויות המוקנות על-פי החוק.","הקפדה על חגירת כל הנוסעים ברכב בחגורות בטיחות."],["כאשר שני כלי-רכב באים מכיוונים נגדיים בדרך מישורית שהכביש בה אינו רחב במידה מספקת למעבר שניהם, איזה מהנהגים חייב לפנות את הדרך?","שני הנהגים יפחיתו את מהירות הנסיעה ויסטו ימינה ככל האפשר לשפת הכביש, ולפי הצורך והאפשר אף מעבר לשפת הכביש.","על-פי מבחן הגודל: נהג הרכב הקטן יותר יסטה ימינה עד כמה שצריך ויפנה את הדרך לגדול יותר אף מעבר לשפת הכביש.","בכבישים צרים עד כדי כך שאין אפשרות מעבר לשני כלי-רכב זה מול זה, מוצבים תמרורים הקובעים מי יפנה את הדרך.","על הנהג הראשון המבחין ברכב הבא ממול לעצור אף מעבר לשפת הכביש ולהמתין בצד הדרך עד שהרכב הבא מנגד יחלוף על-פניו."]]</script>
+<script>
+{
+const RAW=JSON.parse(document.getElementById('qdata').textContent);
+const Q=RAW.map((r,i)=>({id:i+1,q:r[0],o:r.slice(1)}));
+const EXAM_N=50,PASS=30,MARK_IN_EXAM=15,EXAM_MIN=90;
+const L='אבגדהו';
+const app=document.getElementById('app'),homeBtn=document.getElementById('home');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>';
+const STARO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/><path d="M12 7v6M9 10h6"/></svg>';
+const V='✓',X='✕';
+
+/* ---------- state (local + cloud) ---------- */
+const KEY='drive-quiz-v1';
+let S={marked:{},wrong:{},seen:{},pos:0,hist:[],h:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s)}catch(e){}
+let cloud=null,saveT=null;
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(cloud){clearTimeout(saveT);saveT=setTimeout(()=>{cloud.set({s:JSON.stringify(S),t:Date.now()}).catch(()=>{})},800)}
+}
+const isM=id=>!!S.marked[id];
+function toggleMark(id){if(S.marked[id])delete S.marked[id];else S.marked[id]=1;save()}
+const DAY=864e5,NEED=4;
+/* h[id]: c=correct count, w=wrong count, last=1/0 last answer, sh=in strengthening list, st=counted correct streak, t=time of last counted, g=graduated */
+function record(id,ok){
+  S.seen[id]=1;lbRecord(id,ok);if(ok)delete S.wrong[id];else S.wrong[id]=1;
+  const h=S.h[id]||(S.h[id]={c:0,w:0,last:0,sh:0,st:0,t:0});const now=Date.now();let note='';
+  if(ok)h.c++;else h.w++;
+  h.last=ok?1:0;
+  if(!ok){h.g=0;if(h.c>0||h.sh){if(!h.sh)note='השאלה נכנסה לרשימת החיזוק.';else if(h.st)note=`ההתקדמות בחיזוק התאפסה (0/${NEED}).`;h.sh=1;h.st=0;h.t=0}}
+  else if(!h.sh&&h.w>0&&!h.g){h.sh=1;h.st=1;h.t=now;note=`נכנסה לחיזוק (ענית עליה גם נכון וגם לא נכון). התקדמות: 1/${NEED}`}
+  else if(h.sh){
+    if(!h.t||now-h.t>=DAY){h.st++;h.t=now;
+      if(h.st>=NEED){h.sh=0;h.st=0;h.g=1;note=`כל הכבוד! ${NEED} פעמים נכון בימים שונים – השאלה יצאה מרשימת החיזוק.`}
+      else note=`התקדמות בחיזוק: ${h.st}/${NEED}. הפעם הבאה תיספר בעוד יום לפחות.`}
+    else{const hr=Math.ceil((DAY-(now-h.t))/36e5);note=`נכון! בחיזוק נספרת תשובה נכונה אחת ביום – הבאה תיספר בעוד כ-${hr} שעות (${h.st}/${NEED}).`}
+  }
+  save();return note;
+}
+
+/* ---------- study plan (spaced retrieval + successive relearning) ---------- */
+const dnum=(d)=>Math.floor(((d||new Date()).getTime()-(d||new Date()).getTimezoneOffset()*6e4)/DAY);
+const dstr=n=>{const d=new Date(n*DAY);return d.getUTCDate()+'.'+(d.getUTCMonth()+1)};
+const GAPS=[1,1,3,6,10,16,25],PASSES=3;
+const LB=()=>S.lb||(S.lb={});
+function planInfo(){
+  const p=S.plan;if(!p)return null;
+  const today=dnum(),T=Math.max(1,p.end-p.start),left=p.end-today;
+  const introEnd=p.start+Math.max(1,Math.ceil(T*.5)),prepStart=p.end-Math.max(2,Math.round(T*.2));
+  const phase=left<=0?3:today>=p.end-1?2.5:today>=prepStart?2:today>=introEnd?1:0;
+  return {p,today,T,left,introEnd,prepStart,phase};
+}
+function lbRecord(id,ok){
+  const P=planInfo();if(!P)return;const t=P.today,e=LB()[id]||(LB()[id]={b:0,d:t,l:-1});
+  if(ok){if(e.l!==t||e.b===0){e.b=Math.min(e.b+1,GAPS.length-1)}
+    e.d=t+GAPS[e.b];if(e.b<3)e.d=Math.max(t+1,Math.min(e.d,P.p.end-1))}
+  else{e.b=0;e.d=t+1}
+  e.l=t;e.n=(e.n||0)+1;
+}
+function mission(){
+  const P=planInfo();if(!P)return null;const {p,today}=P,lb=LB();
+  const log=(p.log||{})[today];
+  const unseen=Q.map(q=>q.id).filter(id=>!lb[id]);
+  let nNew=0;
+  if(P.phase<2&&unseen.length){const until=today<P.introEnd?P.introEnd:P.prepStart;nNew=Math.ceil(unseen.length/Math.max(1,until-today))}
+  else if(P.phase===2&&unseen.length)nNew=Math.ceil(unseen.length/Math.max(1,p.end-1-today));
+  nNew=Math.min(nNew,unseen.length);
+  let due=Object.keys(lb).map(Number).filter(id=>lb[id].d<=today).sort((a,b)=>lb[a].b-lb[b].b||lb[a].d-lb[b].d);
+  if(P.phase===2.5)due=due.slice(0,25);
+  else{ /* guarantee at least PASSES passes over every question before the exam */
+    const daysLeft=Math.max(1,p.end-1-today),seenIds=Object.keys(lb).map(Number);
+    const deficit=seenIds.reduce((a,id)=>a+Math.max(0,PASSES-(lb[id].n||0)),0);
+    const want=Math.ceil(deficit/daysLeft),have=due.filter(id=>(lb[id].n||0)<PASSES).length;
+    if(want>have){const extra=seenIds.filter(id=>!due.includes(id)&&(lb[id].n||0)<PASSES&&lb[id].l!==today).sort((a,b)=>(lb[a].n||0)-(lb[b].n||0)||lb[a].d-lb[b].d).slice(0,want-have);due=due.concat(extra)}
+  }
+  if(P.phase===2.5)nNew=0;
+  const nRev=due.length;
+  const mock=P.phase===2&&((p.end-today)%2===0);
+  const ids=unseen.slice(0,nNew),rev=due;
+  return {P,ids,rev,mock,done:!!(log&&log.done),log,mins:Math.max(3,Math.round((ids.length+rev.length)*.5))};
+}
+function startPlan(kind){
+  const m=mission();if(!m)return;
+  if(kind==='mock'){start('exam');sess.plan=1;sess.title='מבחן הדמיה מהמסלול';return}
+  const ids=shuffle(m.ids.concat(m.rev));
+  if(!ids.length){toast('אין משימות להיום. נתראה מחר!','ok');return}
+  sess={type:'practice',mode:'plan',plan:1,title:'המשימה של היום',items:ids.map(id=>({id,ord:order(Q[id-1]),ans:null})),i:0,done:false,filter:'all',end:0};
+  go('quiz');
+}
+function planDayDone(){
+  const P=planInfo();if(!P)return;const p=P.p;p.log=p.log||{};
+  const it=sess.items.filter(x=>x.ans!==null),ok=it.filter(x=>x.ans===0).length;
+  p.log[P.today]={done:1,n:it.length,ok};save();
+}
+function planIcon(){return img('cal','i3d')}
+function renderPlan(){
+  const P=planInfo();
+  if(!P){
+    const t=dnum();
+    const opt=[[14,'שבועיים'],[30,'חודש'],[60,'חודשיים'],[90,'3 חודשים']];
+    app.innerHTML=`<section class="plan-setup">
+      <div class="ph">${img('cal','pl')}<div><span class="kick">מסלול למידה</span><h2>מתי מסתיים הקורס?</h2><p>לפי התאריך נבנה לך מסלול יומי שמבוסס על מחקרי למידה: כל 207 השאלות בהדרגה, לפחות 3 סבבים על כל החומר, חזרות בדיוק בזמן הנכון ומבחני הדמיה לקראת הסוף.</p></div></div>
+      <div class="pchips" id="pq">${opt.map(([d,l],i)=>`<button class="chip ${i===1?'on':''}" data-d="${d}">${l}</button>`).join('')}</div>
+      <label class="pdate">או בחר תאריך מדויק <input type="date" id="pdate" min="${new Date((t+14)*DAY).toISOString().slice(0,10)}" max="${new Date((t+90)*DAY).toISOString().slice(0,10)}" value="${new Date((t+30)*DAY).toISOString().slice(0,10)}"></label>
+      <button class="btn p big" id="pgo">בנה לי מסלול</button>
+      <ul class="why"><li><b>חזרה מרווחת.</b> כל שאלה חוזרת אחרי יום, יומיים, ארבעה ימים ויותר, והמרווחים מותאמים לזמן שנשאר עד המבחן.</li><li><b>תרגול שליפה.</b> לומדים דרך ניסיון לענות ולא דרך קריאה, וזו הדרך שהכי מחזקת את הזיכרון.</li><li><b>למידה חוזרת עד שליטה.</b> שאלה נחשבת נלמדת רק אחרי 3 תשובות נכונות בימים שונים. טעות מחזירה אותה להתחלה.</li><li><b>ערבוב.</b> שאלות מנושאים שונים מעורבבות בכל יום, כמו במבחן האמיתי.</li></ul>
+    </section>`;
+    const $=id=>document.getElementById(id);
+    app.querySelectorAll('#pq .chip').forEach(b=>b.onclick=()=>{app.querySelectorAll('#pq .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('pdate').value=new Date((t+ +b.dataset.d)*DAY).toISOString().slice(0,10)});
+        $('pdate').onchange=()=>app.querySelectorAll('#pq .chip').forEach(x=>x.classList.remove('on'));
+    $('pgo').onclick=()=>{const v=$('pdate').value;if(!v)return;let e=dnum(new Date(v+'T12:00:00'));e=Math.min(t+90,Math.max(t+14,e));
+      const mins=0;
+      S.plan={start:t,end:e,mins,log:{}};const lb=LB();
+      Object.keys(S.h).forEach(id=>{if(!lb[id]){const h=S.h[id];lb[id]={b:h.last&&!h.sh?1:0,d:t,l:-1}}});
+      save();renderPlan();window.scrollTo(0,0)};
+    return;
+  }
+  const m=mission(),{p,today,T,left}=P,lb=LB();
+  const learned=Object.keys(lb).length,strong=Object.keys(lb).filter(id=>lb[id].b>=3).length;
+  const pass=Q.reduce((a,q)=>Math.min(a,(lb[q.id]&&lb[q.id].n)||0),99),nxt=Math.min(pass+1,PASSES),inN=Q.filter(q=>((lb[q.id]&&lb[q.id].n)||0)>=nxt).length;
+  const pos=Math.min(1,Math.max(0,(today-p.start)/T));
+  const segs=[[0,P.introEnd-p.start,'היכרות'],[P.introEnd-p.start,P.prepStart-p.start,'חיזוק'],[P.prepStart-p.start,T,'הכנה למבחן']];
+  const ph=['היכרות עם החומר','חיזוק וחזרות','הכנה למבחן','יום לפני המבחן: חזרה קלה','יום המבחן'][P.phase===2.5?3:P.phase===3?4:P.phase];
+  const days=[];for(let d=today-6;d<=today+7;d++)days.push(d);
+  app.innerHTML=`<section class="plan-top">
+    <div class="ph">${img('cal','pl')}<div><span class="kick">מסלול למידה · ${ph}</span><h2>${left>0?`עוד <b>${left}</b> ימים לסיום הקורס`:'הגעת ליום המבחן. בהצלחה!'}</h2><p class="mut">סיום ב־${dstr(p.end)} · לפחות ${PASSES} סבבים על כל ${Q.length} השאלות</p></div></div>
+    <div class="tl">${segs.map(([a,b,l])=>`<div style="flex:${Math.max(.5,b-a)}"><i></i><span>${l}</span></div>`).join('')}<em style="inset-inline-start:${pos*100}%"></em></div>
+    <div class="pst"><div><b>${learned}<small>/${Q.length}</small></b><span>שאלות שהכרת</span></div><div><b>${strong}<small>/${Q.length}</small></b><span>נלמדו לעומק</span></div><div><b>${Math.min(pass,PASSES)}<small>/${PASSES}</small></b><span>סבבים על כל החומר</span>${pass<PASSES?`<em class="pbar"><i style="width:${inN/Q.length*100}%"></i></em><span class="pnote">סבב ${nxt}: ${inN}/${Q.length}</span>`:''}</div></div>
+  </section>
+  <section class="today ${m.done?'dn':''}">
+    <div class="tdh"><span class="kick">המשימה של היום · ${dstr(today)}</span>${m.done?`<b class="okb">${V} הושלמה</b>`:''}</div>
+    ${left<=0?`<p>היום המבחן. לא לומדים חומר חדש, רק לישון טוב ולהגיע רגוע.</p>`:`
+    <div class="tdr"><div><b>${m.ids.length}</b><span>שאלות חדשות</span></div><div><b>${m.rev.length}</b><span>חזרות מתוזמנות</span></div><div><b>${m.mins}</b><span>דקות בערך</span></div></div>
+    ${m.done&&m.log?`<p class="mut">ענית היום על ${m.log.n} שאלות, ${m.log.ok} נכון. אפשר לעשות סבב נוסף אם תרצה.</p>`:''}
+    <div class="tdb">${m.ids.length+m.rev.length?`<button class="btn p big" id="tgo">${m.done?'סבב נוסף':'להתחיל את המשימה'}</button>`:`<p class="mut">אין חזרות שמחכות היום.</p>`}${m.mock?`<button class="btn big" id="tmock">${img('stopwatch','sm')} מבחן הדמיה מלא</button>`:''}</div>
+    ${P.phase===2.5?`<p class="mut">מחר המבחן: חזרה קצרה רק על השאלות החלשות, ולישון מוקדם. שינה אחרי למידה מקבעת את הזיכרון.</p>`:''}`}
+  </section>
+  <section class="pcal">${days.map(d=>{const L2=(p.log||{})[d],c=d===today?'c':d<p.start||d>p.end?'o':L2?'y':d<today?'n':'';return `<div class="${c}"><span>${'אבגדהוש'[new Date(d*DAY).getUTCDay()]}</span><b>${new Date(d*DAY).getUTCDate()}</b><i></i></div>`}).join('')}</section>
+  <p class="pfoot"><button class="lnk" id="pre">שינוי תאריך הסיום</button></p>`;
+  const $=id=>document.getElementById(id);
+  if($('tgo'))$('tgo').onclick=()=>startPlan();
+  if($('tmock'))$('tmock').onclick=()=>startPlan('mock');
+  $('pre').onclick=()=>{const keep=S.plan;S.plan=null;renderPlan();const old=keep;
+    const back=document.createElement('button');back.className='lnk';back.textContent='ביטול, חזרה למסלול הקיים';back.onclick=()=>{S.plan=old;renderPlan()};app.querySelector('.plan-setup').appendChild(back)};
+}
+
+const shaky=()=>Object.keys(S.h).filter(k=>S.h[k].sh).map(Number);
+const mastered=()=>Object.keys(S.h).filter(k=>S.h[k].last&&!S.h[k].sh).length;
+const cnt=o=>Object.keys(o).length;
+
+/* option order: shuffle, keep "כל התשובות" last; correct = original index 0 */
+function order(q){
+  const idx=q.o.map((_,i)=>i);
+  const last=idx.filter(i=>/כל התשובות/.test(q.o[i]));
+  return shuffle(idx.filter(i=>!last.includes(i))).concat(last);
+}
+
+/* ---------- views ---------- */
+let view='home',sess=null;
+function go(v){view=v;homeBtn.hidden=v==='home';render();window.scrollTo(0,0)}
+homeBtn.onclick=()=>{if(sess&&sess.type==='exam'&&!sess.done&&!confirmLeave())return;sess=null;go('home')};
+let leaveArmed=false;
+function confirmLeave(){if(leaveArmed){leaveArmed=false;return true}leaveArmed=true;homeBtn.textContent='לחץ שוב ליציאה מהמבחן';setTimeout(()=>{leaveArmed=false;homeBtn.textContent='לתפריט הראשי'},3000);return false}
+
+function render(){
+  if(view==='home')return renderHome();
+  if(view==='quiz')return renderQuiz();
+  if(view==='result')return renderResult();
+  if(view==='study')return renderStudy();
+  if(view==='plan')return renderPlan();
+}
+
+function gauge(pct,ms){
+  const cx=130,cy=130,R=100,P=(a,r)=>[cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)];
+  let dots='';for(let i=0;i<=20;i++){const a=210-i*12,[x,y]=P(a,R+14);dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i%5?0.9:1.6}" class="gdot${i%5?'':' big'}"/>`}
+  const arc='M43.4 180 A100 100 0 1 1 216.6 180';
+  return `<svg class="gauge" viewBox="0 0 260 215" role="img" aria-label="מד שליטה ${pct} אחוז">
+  <defs>
+   <linearGradient id="gg" x1="0" y1="1" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+   <linearGradient id="gtx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+   <filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+   <filter id="gorb" x="-100%" y="-100%" width="300%" height="300%"><feDropShadow dx="0" dy="1" stdDeviation="2.5" flood-color="#0e7490" flood-opacity=".45"/></filter>
+  </defs>
+  ${dots}
+  <path d="${arc}" fill="none" stroke="#dde3ee" stroke-width="5" stroke-linecap="round"/>
+  <path id="garc" d="${arc}" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="418.9" stroke-dashoffset="418.9" filter="url(#gl)" opacity=".45"/>
+  <path id="garc2" d="${arc}" fill="none" stroke="url(#gg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="418.9" stroke-dashoffset="418.9"/>
+  <g id="needle" style="transform:rotate(-120deg)"><circle cx="130" cy="30" r="7" fill="#fff" filter="url(#gorb)"/><circle cx="130" cy="30" r="3" fill="#22d3ee"/></g>
+  <text x="130" y="138" text-anchor="middle" fill="url(#gtx)" font-size="54" font-weight="300" font-family="Heebo,Arial" letter-spacing="-2"><tspan data-n="${pct}">0</tspan><tspan font-size="22" font-weight="500" dx="3" fill="#64748b">%</tspan></text>
+  <text x="130" y="164" text-anchor="middle" class="gcap">רמת שליטה בחומר</text>
+  <text x="130" y="200" text-anchor="middle" class="gsub">${ms} מתוך ${Q.length} שאלות</text>
+  </svg>`;
+}
+function renderHome(){
+  const seen=cnt(S.seen),w=cnt(S.wrong),m=cnt(S.marked),sk=shaky().length,ms=mastered(),pct=Math.round(ms/Q.length*100);
+  const pm=mission();
+  const modes=[
+    ['plan','t7','cal','מסלול למידה',pm?(pm.P.left>0?`עוד ${pm.P.left} ימים לסיום. היום: ${pm.ids.length} חדשות ו־${pm.rev.length} חזרות${pm.done?' (הושלם)':''}.`:'היום המבחן. בהצלחה!'):'בחר מתי מסתיים הקורס ונבנה לך תוכנית יומית מבוססת מחקר.',pm?(pm.done?'לצפייה במסלול':'למשימה של היום'):'לבנות מסלול',true],
+    ['practice','t1','wheel','מצב תרגול','כל השאלות לפי הסדר, עם וי ירוק או איקס אדום אחרי כל תשובה.',S.pos>0?`להמשיך משאלה ${S.pos+1}`:'להתחיל לתרגל',true],
+    ['exam','t2','clip','מצב מבחן',`${EXAM_N} שאלות אקראיות. ${PASS} נכונות ומעלה – עברת. שאלות שמורות נכנסות בעדיפות.`,'להתחיל מבחן',true],
+    ['wrong','t3','redo','חזרה על שגויות',w?`${w} שאלות שטעית בהן. תשובה נכונה מוציאה שאלה מהרשימה.`:'אין כרגע שאלות שגויות. כל הכבוד!','לתרגל שגויות',!!w],
+    ['markedq','t4','bm','תרגול שמורות',m?`${m} שאלות ששמרת לחזרה, עם משוב מיידי.`:'עוד לא שמרת שאלות. לחץ על "שמור לחזרה" בכל שאלה.','לתרגל שמורות',!!m],
+    ['shaky','t6','bolt','שאלות לחיזוק',sk?`${sk} שאלות שענית עליהן פעם נכון ופעם לא. יוצאות אחרי ${NEED} תשובות נכונות בימים שונים.`:'שאלה שתענה עליה פעם נכון ופעם לא נכון תופיע כאן עד שתשלוט בה.','לחזק',!!sk],
+    ['study','t5','eye','למידת שמורות','כל השאלות ששמרת, עם התשובה הנכונה, לקריאה ולמידה.','לפתוח',!!m]];
+  app.innerHTML=`
+  <section class="hero3"><div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="h3t">
+      <span class="kick">${(()=>{const h=new Date().getHours();return h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב'})()} · ${Q.length} שאלות בבנק</span>
+      <h2>המוכנות שלך למבחן</h2>
+      <p>המד מראה על כמה שאלות אתה כבר עונה נכון ובביטחון. שאלות שגויות ושאלות לחיזוק מורידות אותו עד שתשלוט בהן.</p>
+      <div class="lvl">${(()=>{const L=S.hist[S.hist.length-1];if(!L)return `<span class="dot" style="background:#94a3b8"></span>עוד לא נבחנת · מעבר ב־${PASS}/${EXAM_N}`;const ok=L.s>=PASS;return `<span class="dot" style="background:${ok?'#10b981':'#ef4444'}"></span>מבחן אחרון: <b style="font-weight:700;margin-inline-start:4px;color:${ok?'#059669':'#dc2626'}">${L.s}/${EXAM_N} ${ok?'עברת':'לא עברת'}</b>`})()}</div>
+    </div>
+    <div class="gwrap">${gauge(pct,ms)}</div>
+    <div class="hstats">
+      <div><b data-n="${seen}">0</b><span>נענו בתרגול</span></div>
+      <div><b data-n="${w}">0</b><span>שגויות לחזרה</span></div>
+      <div><b data-n="${sk}">0</b><span>לחיזוק</span></div>
+      <div><b data-n="${m}">0</b><span>שמורות</span></div>
+    </div>
+  </section>
+  <section class="modes">${modes.map(([k,t,ic,h,p,go,on])=>`<button class="mode ${t}" data-m="${k}" ${on?'':'disabled'}><span class="mtop"><span class="ic">${icon(ic)}</span>${meta(k)}</span><h3>${h}</h3><p>${esc(p)}</p>${on?`<span class="go">${go} <span aria-hidden="true">←</span></span>`:''}</button>`).join('')}</section>
+  <section class="card histc">
+    <h3 style="margin:0 0 4px">מבחנים אחרונים</h3>
+    ${S.hist.length?`<div class="hist">${S.hist.slice(-5).reverse().map(h=>`<div><span>${esc(h.d)}</span><b style="color:${h.s>=PASS?'var(--ok)':'var(--bad)'}">${h.s}/${EXAM_N} · ${h.s>=PASS?'עבר':'נכשל'}</b></div>`).join('')}</div>`:`<p class="mut" style="margin:0">עוד לא נבחנת. כדי לעבור צריך ${PASS} תשובות נכונות מתוך ${EXAM_N}.</p>`}
+  </section>
+  <p class="note">ההתקדמות, השמורות והשגויות נשמרות אוטומטית. סדר התשובות מתערבב בכל פעם.</p>`;
+  app.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(b.dataset.m));
+  bindDaily();
+  countUp();
+  const off=418.9*(1-pct/100),ga=document.getElementById('garc'),gb=document.getElementById('garc2'),nd=document.getElementById('needle');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ga.style.strokeDashoffset=off;gb.style.strokeDashoffset=off;nd.style.transform=`rotate(${-120+240*pct/100}deg)`}));
+}
+
+function dailyQ(){
+  const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+  const q=Q[(day*37)%Q.length];
+  let r=day;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
+  const idx=q.o.map((_,i)=>i).sort(()=>rnd()-.5);
+  const all=idx.findIndex(i=>/^כל התשובות/.test(q.o[i]));if(all>-1)idx.push(idx.splice(all,1)[0]);
+  return `<section class="daily" id="daily"><div class="dh">${img('bullseye','dq')}<div><span class="dk">שאלת היום</span><b>${esc(q.q)}</b></div></div>
+  <div class="dopts">${idx.map((i,n)=>`<button class="dopt" data-ok="${i===0?1:0}"><span>${'אבגדהוזח'[n]}</span>${esc(q.o[i])}</button>`).join('')}</div>
+  <p class="dmsg" id="dmsg">בחר תשובה. שאלה חדשה מחכה לך כל יום.</p></section>`;
+}
+function bindDaily(){
+  const box=document.getElementById('daily');if(!box)return;
+  box.querySelectorAll('.dopt').forEach(b=>b.onclick=()=>{
+    if(box.classList.contains('done'))return;box.classList.add('done');
+    const ok=b.dataset.ok==='1';
+    box.querySelectorAll('.dopt').forEach(x=>{if(x.dataset.ok==='1')x.classList.add('good')});
+    if(!ok)b.classList.add('bad');
+    document.getElementById('dmsg').textContent=ok?'מעולה! צדקת. נתראה מחר עם שאלה חדשה.':'כמעט. התשובה הנכונה מסומנת בירוק.';
+    if(ok)confetti(b);
+  });
+}
+function confetti(el){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=el.getBoundingClientRect(),C=['#10b981','#34d399','#a7f3d0','#cbd5e1','#94a3b8'];
+  for(let i=0;i<36;i++){const d=document.createElement('i');d.className='cf';
+    const a=Math.random()*Math.PI*2,v=60+Math.random()*120;
+    d.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;background:${C[i%5]};--x:${Math.cos(a)*v}px;--y:${Math.sin(a)*v-80}px;--r:${Math.random()*720-360}deg`;
+    document.body.appendChild(d);setTimeout(()=>d.remove(),1300)}
+}
+function meta(k){
+  const last=S.hist[S.hist.length-1],best=S.hist.reduce((a,h)=>Math.max(a,h.s),0);
+  const P7=planInfo();const v={plan:[P7?(P7.left>0?`עוד ${P7.left} ימים`:'יום המבחן'):'חדש',P7?Math.min(1,(P7.today-P7.p.start)/P7.T):null],practice:[`${S.pos}/${Q.length}`,S.pos/Q.length],exam:[S.hist.length?`שיא ${best}/${EXAM_N}`:'עוד לא נבחנת',S.hist.length?best/EXAM_N:0],
+    wrong:[`${cnt(S.wrong)} שאלות`,null],shaky:[`${shaky().length} שאלות`,null],markedq:[`${cnt(S.marked)} שאלות`,null],study:[`${cnt(S.marked)} שאלות`,null]}[k];
+  return `<span class="mmeta"><b>${v[0]}</b>${v[1]!==null?`<span class="mbar3"><i style="width:${Math.round(v[1]*100)}%"></i></span>`:''}</span>`;
+}
+function countUp(){
+  const els=app.querySelectorAll('[data-n]'),t0=performance.now(),D=900;
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const step=t=>{const k=rm?1:Math.min(1,(t-t0)/D),e=1-(1-k)**3;els.forEach(el=>el.textContent=Math.round(+el.dataset.n*e));if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+
+const P={
+ car:{c:['#2f6bff','#7aa7ff'],b:'<circle cx="42" cy="22" r="17"/>',f:'M6 42Q6 33 15 32L22 21Q25 17 30 17H40Q45 17 47 21L53 32Q60 33 60 42V47H6Z',
+  d:'<path class="w" d="M26 23H44M14 38H18M48 38H52" opacity=".9"/><g class="wh"><circle class="k" cx="19" cy="48" r="7"/><circle class="w" cx="19" cy="48" r="3.5" style="stroke-width:2.2"/><path class="w" d="M19 44.5V51.5" style="stroke-width:1.6"/></g><g class="wh"><circle class="k" cx="47" cy="48" r="7"/><circle class="w" cx="47" cy="48" r="3.5" style="stroke-width:2.2"/><path class="w" d="M47 44.5V51.5" style="stroke-width:1.6"/></g>'},
+ exam:{c:['#7c4dff','#b69bff'],b:'<rect x="6" y="6" width="30" height="40" rx="8"/><rect x="13" y="2" width="16" height="9" rx="4"/>',f:'M38 19A20 20 0 1 1 37.99 19Z',
+  d:'<path class="w" d="M34 13H42M38 13V19M53 25L56 22"/><path class="w" d="M38 26V27M51 39H50M38 52V51M25 39H26" style="stroke-width:2.4"/><g class="hand"><path class="w" d="M38 39V29"/></g><circle class="wf" cx="38" cy="39" r="3"/>'},
+ warn:{c:['#ef4444','#ff8f7a'],b:'<circle cx="42" cy="22" r="18"/>',f:'M28 8Q32 2 36 8L60 50Q63 56 56 56H8Q1 56 4 50Z',
+  d:'<g class="ex"><path class="w" d="M32 22V38" style="stroke-width:4.4"/><circle class="wf" cx="32" cy="47" r="3"/></g>'},
+ tgt:{c:['#f59e0b','#ffcf6b'],b:'<circle cx="28" cy="36" r="24"/>',f:'M28 22A14 14 0 1 1 27.99 22Z',
+  d:'<circle class="w ring2" cx="28" cy="36" r="14" style="stroke-width:2"/><circle class="wf" cx="28" cy="36" r="4"/><g class="arr"><path class="w" d="M30 34L56 8"/><path class="w" d="M48 6H58V16" /></g>'},
+ sav:{c:['#0ea5a0','#5ee0d3'],b:'<path d="M10 4H38Q42 4 42 8V58L24 46L6 58V8Q6 4 10 4Z"/>',f:'M42 18L46.7 27.6L57.3 29.1L49.7 36.6L51.5 47.1L42 42.1L32.5 47.1L34.3 36.6L26.7 29.1L37.3 27.6Z',
+  d:'<g class="an st"><path class="w" d="M42 26V34M38 30H46" style="stroke-width:2.4"/></g>'},
+ bk:{c:['#16a34a','#6ee7a0'],b:'<rect x="4" y="8" width="30" height="42" rx="6" transform="rotate(-8 19 29)"/>',f:'M8 16Q20 11 32 18Q44 11 56 16V52Q44 47 32 54Q20 47 8 52Z',
+  d:'<path class="w" d="M32 19V52" style="stroke-width:2"/><g class="pg"><path class="w" d="M38 24Q44 21 50 23M38 31Q44 28 50 30M38 38Q44 35 50 37" style="stroke-width:2.2"/></g><path class="w" d="M14 24Q20 21 26 23M14 31Q20 28 26 30" style="stroke-width:2.2"/>'},
+ cal:{c:['#0ea5e9','#7dd3fc'],b:'<circle cx="46" cy="18" r="16"/>',f:'M10 16Q10 10 16 10H48Q54 10 54 16V50Q54 56 48 56H16Q10 56 10 50Z',
+  d:'<path class="w" d="M22 5V14M42 5V14M10 24H54" style="stroke-width:2.6"/><path class="w ck" d="M23 39L29 45L41 33"/>'},
+ light:{c:['#16a34a','#6ee7a0'],b:'<circle cx="44" cy="44" r="16"/>',f:'M28 4H40Q50 4 50 14V50Q50 60 40 60H28Q18 60 18 50V14Q18 4 28 4Z',
+  d:'<circle class="w" cx="34" cy="16" r="5" style="stroke-width:2.4"/><circle class="w" cx="34" cy="32" r="5" style="stroke-width:2.4"/><circle class="wf glow" cx="34" cy="48" r="5.5"/>'},
+ fire:{c:['#f97316','#fdba74'],b:'<circle cx="40" cy="42" r="18"/>',f:'M32 4C36 14 48 20 48 37A16 16 0 0 1 16 37C16 28 20 24 24 19C24 28 28 31 31 31C27 21 28 11 32 4Z',
+  d:'<path class="w" d="M32 53A7 7 0 0 1 25 46C25 41 30 39 32 35C34 39 39 42 39 46A7 7 0 0 1 32 53Z" style="stroke-width:2.4"/>'},
+ trophy:{c:['#f59e0b','#fde68a'],b:'<circle cx="22" cy="22" r="18"/><rect x="20" y="48" width="24" height="10" rx="3"/>',f:'M16 6H48V22Q48 38 32 40Q16 38 16 22Z',
+  d:'<path class="kc" d="M16 12H9Q8 26 19 30M48 12H55Q56 26 45 30M32 40V50"/><path class="wf" d="M32 13L34.4 18L39.8 18.6L35.8 22.2L36.9 27.6L32 24.9L27.1 27.6L28.2 22.2L24.2 18.6L29.6 18Z"/>'},
+ flag:{c:['#64748b','#cbd5e1'],b:'<circle cx="44" cy="22" r="16"/>',f:'M16 8Q26 2 36 8T56 8V34Q46 40 36 34T16 34Z',
+  d:'<path class="kc" d="M14 5V60" style="stroke-width:4"/><path class="wf" opacity=".9" d="M16 10H26V21H16ZM36 10H46V21H36ZM26 21H36V32H26ZM46 21H56V32H46Z" clip-path="none"/>'},
+};
+let gid=0;
+const GMAP={automobile:'car',stopwatch:'exam',warning:'warn',bullseye:'tgt',bookmark:'sav',open_book:'bk',vertical_traffic_light:'light',fire:'fire',trophy:'trophy',chequered_flag:'flag'};
+function img(k,cls){
+  const key=GMAP[k]||k,p=P[key],i='g'+(gid++);
+  return `<span class="gi ${key} ${cls||'i3d'}" style="--c1:${p.c[0]};--c2:${p.c[1]}" aria-hidden="true"><svg viewBox="0 0 64 64">
+  <defs>
+   <linearGradient id="${i}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.c[1]}"/><stop offset="1" stop-color="${p.c[0]}"/></linearGradient>
+   <linearGradient id="${i}g" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".6" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+   <filter id="${i}f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter>
+   <filter id="${i}s" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="${p.c[0]}" flood-opacity=".35"/></filter>
+   <clipPath id="${i}c"><path d="${p.f}"/></clipPath>
+  </defs>
+  <g class="b"><g fill="url(#${i}a)">${p.b}</g></g>
+  <g class="f" filter="url(#${i}s)"><path d="${p.f}" fill="${p.c[0]}" fill-opacity=".22"/>
+   <g clip-path="url(#${i}c)"><g class="b2" filter="url(#${i}f)" fill="url(#${i}a)">${p.b}</g><path d="${p.f}" fill="url(#${i}g)"/></g>
+   <path class="o" d="${p.f}"/></g>
+  <g class="d">${p.d}</g></svg></span>`;
+}
+document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient></defs></svg>');
+const IMAP={cal:'cal',wheel:'automobile',clip:'stopwatch',redo:'warning',bolt:'bullseye',bm:'bookmark',eye:'open_book'};
+function icon(n){
+  if(IMAP[n])return img(IMAP[n]);
+  /* duotone illustrated icons, 48x48: soft fill + crisp white lines */
+  const F='fill="#fff" fill-opacity=".28"',W='fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
+  const p={
+  road:`<path d="M17 6h14l9 36H8z" ${F}/><path d="M17 6 8 42M31 6l9 36" ${W}/><path d="M24 9v5M24 20v6M24 32v7" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="0"/>`,
+  clip:`<rect x="10" y="8" width="28" height="34" rx="5" ${F}/><rect x="10" y="8" width="28" height="34" rx="5" ${W}/><rect x="17" y="4" width="14" height="8" rx="3" fill="#fff"/><path d="m16 23 4 4 8-8" ${W}/><path d="M17 34h14" ${W}/><circle cx="36" cy="36" r="9" fill="#fff"/><path d="M36 31v5l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>`,
+  redo:`<path d="M24 5 44 40H4z" ${F}/><path d="M24 5 44 40H4z" ${W}/><path d="M24 17v11" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="34" r="2.3" fill="#fff"/>`,
+  bolt:`<circle cx="24" cy="24" r="18" ${F}/><circle cx="24" cy="24" r="11" ${W}/><circle cx="24" cy="24" r="4" fill="#fff"/><path d="M24 2v8M24 38v8M2 24h8M38 24h8" ${W}/>`,
+  bm:`<path d="M13 5h22a2 2 0 0 1 2 2v36l-13-8-13 8V7a2 2 0 0 1 2-2z" ${F}/><path d="M13 5h22a2 2 0 0 1 2 2v36l-13-8-13 8V7a2 2 0 0 1 2-2z" ${W}/><path d="m24 12 2.4 4.8 5.3.8-3.8 3.7.9 5.2-4.8-2.5-4.8 2.5.9-5.2-3.8-3.7 5.3-.8z" fill="#fff"/>`,
+  eye:`<path d="M4 11c7 0 14 2 20 6 6-4 13-6 20-6v26c-7 0-14 2-20 6-6-4-13-6-20-6z" ${F}/><path d="M4 11c7 0 14 2 20 6 6-4 13-6 20-6v26c-7 0-14 2-20 6-6-4-13-6-20-6zM24 17v26" ${W}/><path d="M10 19c3 0 6 .7 9 2M10 26c3 0 6 .7 9 2M29 21c3-1.3 6-2 9-2M29 28c3-1.3 6-2 9-2" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`,
+  wheel:`<circle cx="24" cy="24" r="19" ${F}/><circle cx="24" cy="24" r="19" ${W}/><circle cx="24" cy="24" r="5" fill="#fff"/><path d="M5.5 21h13M29.5 21h13M24 29v14" ${W}/>`,
+  book:`<path d="M10 7h26v34H14a4 4 0 0 1-4-4z" ${F}/><path d="M10 7h26v34H14a4 4 0 0 1-4-4zM10 37a4 4 0 0 1 4-4h22" ${W}/>`}[n];
+  return `<svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`;
+}
+
+function start(m){
+  let ids,type='practice',title;
+  if(m==='practice'){ids=Q.map(q=>q.id);title='מצב תרגול'}
+  else if(m==='wrong'){ids=shuffle(Object.keys(S.wrong).map(Number));title='חזרה על שגויות'}
+  else if(m==='shaky'){ids=shuffle(shaky());title='שאלות לחיזוק'}
+  else if(m==='markedq'){ids=shuffle(Object.keys(S.marked).map(Number));title='תרגול שמורות'}
+  else if(m==='study'){return go('study')}
+  else if(m==='plan'){return go('plan')}
+  else {type='exam';title='מבחן';
+    const mk=shuffle(Object.keys(S.marked).map(Number)).slice(0,MARK_IN_EXAM);
+    const wr=shuffle([...new Set(Object.keys(S.wrong).map(Number).concat(shaky()))].filter(i=>!mk.includes(i))).slice(0,12);
+    const rest=shuffle(Q.map(q=>q.id).filter(i=>!mk.includes(i)&&!wr.includes(i)));
+    ids=shuffle(mk.concat(wr,rest).slice(0,EXAM_N));}
+  sess={type,mode:m,title,items:ids.map(id=>({id,ord:order(Q[id-1]),ans:null})),i:m==='practice'?Math.min(S.pos,ids.length-1):0,done:false,filter:'all',end:m==='exam'?Date.now()+EXAM_MIN*6e4:0};
+  go('quiz');
+}
+
+function optHTML(q,it,reveal){
+  return it.ord.map((oi,k)=>{
+    let c='';
+    if(reveal){if(oi===0)c='ok';else if(it.ans===oi)c='bad'}
+    else if(it.ans===oi)c='sel';
+    const mk=c==='ok'?V:c==='bad'?X:'';
+    return `<button class="opt ${c}" data-k="${k}" data-o="${oi}" ${reveal?'disabled':''}><span class="l">${L[k]}</span><span class="t">${esc(q.o[oi])}</span><span class="m">${mk}</span></button>`;
+  }).join('');
+}
+function markBtn(id){return `<button class="mark ${isM(id)?'on':''}" data-mark="${id}" aria-pressed="${isM(id)}">${isM(id)?STAR:STARO}<span>${isM(id)?'שמורה לחזרה':'שמור לחזרה'}</span></button>`}
+function bindMarks(root){root.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{const id=+b.dataset.mark;toggleMark(id);b.outerHTML=markBtn(id);bindMarks(root)})}
+
+function renderQuiz(){
+  const s=sess,it=s.items[s.i],q=Q[it.id-1],n=s.items.length,exam=s.type==='exam';
+  it.v=1;
+  const answered=s.items.filter(x=>x.ans!==null).length,left=n-answered;
+  const skipped=s.items.map((x,k)=>k).filter(k=>k!==s.i&&s.items[k].v&&s.items[k].ans===null);
+  const atEnd=s.i===n-1||s.showSkip;
+  const okc=s.items.filter(x=>x.ans===0).length,badc=answered-okc;
+  const reveal=!exam&&it.ans!==null;
+  const correct=it.ans===0;
+  const nextOpen=s.items.findIndex((x,k)=>k>s.i&&x.ans===null),firstOpen=s.items.findIndex(x=>x.ans===null);
+  const jumpTo=nextOpen>=0?nextOpen:firstOpen;
+  app.innerHTML=`
+  <section class="qhead">
+    <div class="qh1">
+      <div><span class="kick">${esc(s.title)}</span><div class="qbig">שאלה <b>${s.i+1}</b><small> מתוך ${n}</small></div></div>
+      <div class="qside">
+        ${exam?`<div class="tmr" id="tmr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><b id="tmrv">--:--</b></div>`
+        :`<div class="streak ${s.streak>=3?'hot':''}" id="streak" title="רצף תשובות נכונות">${img('fire','sm')}<b>${s.streak||0}</b><span>ברצף</span></div>
+          <div class="pts" id="pts"><b>${s.pts||0}</b><span>נקודות</span></div>`}
+      </div>
+    </div>
+    <div class="qbar"><i style="width:${answered/n*100}%"></i>${exam?'':`<em style="width:${okc/n*100}%"></em>`}</div>
+    <div class="qstats">
+      <span><b>${answered}</b> נענו</span>
+      <span class="${left?'lft':''}"><b>${left}</b> נשארו</span>
+      ${skipped.length?`<span class="skq"><b>${skipped.length}</b> דילגת</span>`:''}
+      ${exam?'':`<span class="okq"><b>${okc}</b> ${V} נכונות</span><span class="badq"><b>${badc}</b> ${X} שגויות</span><span><b>${answered?Math.round(okc/answered*100):0}%</b> דיוק</span>
+      <label class="auto"><input type="checkbox" id="auto" ${S.auto!==false?'checked':''}> מעבר אוטומטי אחרי תשובה נכונה</label>`}
+    </div>
+  </section>
+  <div class="card qcard ${reveal?(correct?'glow':'shk'):''}" id="qcard">
+    <div class="qnum"><span>שאלה ${s.i+1} מתוך ${n}${exam?'':` · מספר ${q.id} בבנק`}${it.ans===null?'':exam?' · נענתה':''}${S.h[q.id]&&S.h[q.id].sh&&!reveal?` <span class="shb">בחיזוק ${S.h[q.id].st}/${NEED}</span>`:''}</span>${markBtn(q.id)}</div>
+    <div class="qtext">${esc(q.q)}</div>
+    <div class="opts">${optHTML(q,it,reveal)}</div>
+    ${reveal?`<div class="fb ${correct?'ok':'bad'}">${correct?V+' תשובה נכונה!':X+' תשובה שגויה. התשובה הנכונה מסומנת בירוק.'}</div>${it.note?`<div class="fb info">${esc(it.note)}</div>`:''}`:''}
+    <div class="nav">
+      <button class="btn" id="prev" ${s.i===0?'disabled':''}>→ הקודמת</button>
+      <span class="sp"></span>
+      ${left&&jumpTo>=0&&jumpTo!==s.i+1&&jumpTo!==s.i?`<button class="btn" id="skip">לשאלה ${jumpTo+1} (לא נענתה)</button>`:''}
+      ${s.i<n-1?`<button class="btn p" id="next">הבאה ←</button>`:exam?'':`<button class="btn g" id="end">סיום</button>`}
+      ${exam&&(s.i===n-1||!left)?`<button class="btn g" id="finish">${left?`הגשה (${left} ללא מענה)`:'סיום והגשה'}</button>`:''}
+    </div>
+  </div>
+  ${atEnd&&skipped.length?`<div class="skipbox"><b>דילגת על ${skipped.length} שאלות שעדיין לא ענית עליהן</b><span>לחץ על מספר כדי לחזור אליה:</span><div class="skl">${skipped.map(k=>`<button data-j="${k}">${k+1}</button>`).join('')}</div></div>`:''}
+  <div class="jumpbar"><div class="leg">${exam?`<span><i style="background:var(--pri)"></i>נוכחית</span><span><i style="background:var(--pri2);border:1px solid var(--pri)"></i>נענתה</span>`:`<span><i style="background:var(--ok)"></i>נכונה</span><span><i style="background:var(--bad)"></i>שגויה</span>`}<span><i style="background:var(--skip);border:1px solid var(--skipb)"></i>דילגת</span><span><i style="background:var(--card);border:1px solid var(--line)"></i>לא נענתה</span><span><i style="background:var(--c2)"></i>שמורה</span></div>${exam?`<button class="btn" id="finish2">הגשת המבחן</button>`:''}</div>
+  <div class="jump"><button class="arr" id="sl" aria-label="גלול אחורה">›</button><div class="strip" id="strip">${s.items.map((x,k)=>{let c='';if(x.ans!==null)c=exam?'a':(x.ans===0?'ok':'bad');else if(x.v&&k!==s.i)c='skip';return `<button class="${c} ${k===s.i?'c':''} ${isM(x.id)?'f':''}" data-j="${k}" aria-label="שאלה ${k+1}">${k+1}</button>`}).join('')}</div><button class="arr" id="sr" aria-label="גלול קדימה">‹</button></div>`;
+  app.querySelectorAll('.opt:not([disabled])').forEach(b=>b.onclick=()=>{
+    it.ans=+b.dataset.o;
+    if(!exam){it.note=record(it.id,it.ans===0);
+      if(it.ans===0){s.streak=(s.streak||0)+1;const g=10+Math.min(s.streak,10);s.pts=(s.pts||0)+g;S.best=Math.max(S.best||0,s.streak);save();s.fx={ok:1,g,k:+b.dataset.k}}
+      else{s.streak=0;s.fx={ok:0};if(s.mode==='plan'&&!it.rq){it.rq=1;s.items.push({id:it.id,ord:order(Q[it.id-1]),ans:null,rq:1})}}
+      if(s.mode==='plan'&&s.items.every(x=>x.ans!==null))planDayDone();}
+    renderQuiz();fx();
+  });
+  bindMarks(app);
+  const $=id=>document.getElementById(id);
+  if($('prev'))$('prev').onclick=()=>move(-1);
+  if($('next'))$('next').onclick=()=>move(1);
+  if($('skip'))$('skip').onclick=()=>{s.i=jumpTo;afterMove()};
+  if($('end'))$('end').onclick=()=>{if(s.mode==='practice'){S.pos=0;save()}if(s.mode==='plan'){if(s.items.every(x=>x.ans!==null))planDayDone();sess=null;return go('plan')}sess=null;go('home')};
+  ['finish','finish2'].forEach(f=>{if($(f))$(f).onclick=finish});
+  app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{s.i=+b.dataset.j;afterMove()});
+  runTimer();
+  const au=$('auto');if(au)au.onchange=()=>{S.auto=au.checked;save()};
+  const st=$('strip');
+  const cur=st.querySelector('.c');if(cur)st.scrollLeft=cur.offsetLeft-st.clientWidth/2+cur.offsetWidth/2;
+  $('sl').onclick=()=>st.scrollBy({left:st.clientWidth*.8,behavior:'smooth'});
+  $('sr').onclick=()=>st.scrollBy({left:-st.clientWidth*.8,behavior:'smooth'});
+}
+let tick=null;
+function fmt(ms){ms=Math.max(0,ms);const t=Math.ceil(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0')}
+function runTimer(){
+  clearInterval(tick);if(!sess||sess.type!=='exam'||sess.done)return;
+  const upd=()=>{const el=document.getElementById('tmrv');if(!sess||sess.done||view!=='quiz'){clearInterval(tick);return}
+    const left=sess.end-Date.now();if(el){el.textContent=fmt(left);const box=document.getElementById('tmr');box.classList.toggle('low',left<10*6e4)}
+    if(left<=0){clearInterval(tick);finish(true)}};
+  upd();tick=setInterval(upd,1000);
+}
+const MS={3:'3 ברצף! ממשיכים',5:'5 ברצף – מצוין!',10:'10 ברצף – אתה בשליטה!',15:'15 ברצף – מרשים מאוד',20:'20 ברצף – מוכן למבחן!',30:'30 ברצף – אלוף!'};
+function toast(t,cls){const d=document.createElement('div');d.className='toast '+(cls||'');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+let autoT=null;
+function fx(){
+  const s=sess;if(!s||!s.fx)return;const f=s.fx;s.fx=null;clearTimeout(autoT);
+  if(f.ok){
+    const o=app.querySelector('.opt.ok');if(o){const r=o.getBoundingClientRect(),d=document.createElement('div');d.className='plus';d.textContent='+'+f.g;d.style.left=(r.left+40)+'px';d.style.top=(r.top+window.scrollY)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
+    const st=document.getElementById('streak');if(st){st.classList.remove('bump');void st.offsetWidth;st.classList.add('bump')}
+    if(MS[s.streak])toast(MS[s.streak],'ok');
+    if(S.auto!==false&&s.i<s.items.length-1){const i0=s.i;autoT=setTimeout(()=>{if(sess===s&&s.i===i0&&view==='quiz')move(1)},1300)}
+  }
+}
+function move(d){clearTimeout(autoT);sess.i=Math.max(0,Math.min(sess.items.length-1,sess.i+d));afterMove()}
+function afterMove(){if(sess.mode==='practice'){S.pos=sess.i;save()}renderQuiz();app.querySelector('.qcard').scrollIntoView({block:'nearest'})}
+
+let finArmed=false;
+function finish(force){
+  const s=sess,left=s.items.filter(x=>x.ans===null).length;
+  if(left&&!finArmed&&force!==true){finArmed=true;if(s.items.some(x=>x.v&&x.ans===null)&&!s.showSkip){s.showSkip=1;renderQuiz();finArmed=true;const bx=document.querySelector('.skipbox');if(bx)bx.scrollIntoView({block:'center',behavior:'smooth'})}const b=document.getElementById('finish')||document.getElementById('finish2');b.textContent=`יש ${left} ללא מענה – לחץ שוב להגשה`;setTimeout(()=>finArmed=false,4000);return}
+  finArmed=false;
+  s.done=true;clearInterval(tick);s.timeUp=force===true;s.used=Math.min(EXAM_MIN*6e4,Date.now()-(s.end-EXAM_MIN*6e4));
+  s.items.forEach(x=>record(x.id,x.ans===0));
+  const sc=s.items.filter(x=>x.ans===0).length;
+  const d=new Date();
+  S.hist.push({d:d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}),s:sc});
+  S.hist=S.hist.slice(-30);save();
+  go('result');
+}
+
+function reviewCard(it,k){
+  const q=Q[it.id-1],ok=it.ans===0,none=it.ans===null;
+  return `<div class="card rv"><div class="qnum"><span>שאלה ${k+1} · <b style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?V+' נכון':none?X+' לא נענתה':X+' שגוי'}</b></span>${markBtn(q.id)}</div>
+  <div class="qtext">${esc(q.q)}</div><div class="opts">${optHTML(q,it,true)}</div></div>`;
+}
+function renderResult(){
+  const s=sess,n=s.items.length,sc=s.items.filter(x=>x.ans===0).length,bad=n-sc,pass=sc>=PASS;
+  const list=s.items.map((x,k)=>[x,k]).filter(([x])=>s.filter==='all'||(s.filter==='bad'&&x.ans!==0)||(s.filter==='ok'&&x.ans===0)||(s.filter==='mark'&&isM(x.id)));
+  app.innerHTML=`
+  <section class="res">
+    <div class="verdict ${pass?'pass':'fail'}">${pass?img('trophy','big3'):img('chequered_flag','big3')}<svg class="ring" viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" id="ringfg" cx="75" cy="75" r="62" transform="rotate(-90 75 75)" stroke-dasharray="389.6" stroke-dashoffset="389.6"/><text x="75" y="82" text-anchor="middle" fill="#fff" font-size="34" font-weight="800" font-family="Heebo,Arial">${sc}/${n}</text></svg><div><p style="font-size:24px;font-weight:800;margin:0 0 4px">${pass?'עברת את המבחן!':'נכשלת במבחן'}</p><p>${pass?'כל הכבוד, ממשיכים ככה.':`חסרו ${PASS-sc} תשובות נכונות למעבר (נדרש ${PASS}).`}</p><p style="font-size:15px;opacity:.9;margin-top:6px">${s.timeUp?'הזמן נגמר והמבחן הוגש אוטומטית.':`זמן: ${fmt(s.used)} מתוך ${EXAM_MIN} דקות`}</p></div></div>
+    <div class="card"><div class="stats">
+      <div class="stat"><b style="color:var(--ok)">${sc}</b><span>${V} נכונות</span></div>
+      <div class="stat"><b style="color:var(--bad)">${bad}</b><span>${X} לא נכונות</span></div>
+      <div class="stat"><b>${Math.round(sc/n*100)}%</b><span>ציון</span></div></div>
+      <div class="nav"><button class="btn p" id="again">מבחן חדש</button>${bad?`<button class="btn" id="wr">לתרגל את השגויות</button>`:''}</div>
+    </div>
+  </section>
+  <div class="tabs" role="tablist">${[['all','הכול',n],['bad','לא נכונות',bad],['ok','נכונות',sc],['mark','שמורות',s.items.filter(x=>isM(x.id)).length]].map(([f,t,c])=>`<button class="tab ${s.filter===f?'on':''}" data-f="${f}" role="tab" aria-selected="${s.filter===f}">${t} (${c})</button>`).join('')}</div>
+  <div id="rlist">${list.length?list.map(([x,k])=>reviewCard(x,k)).join(''):'<div class="empty">אין שאלות בסינון הזה.</div>'}</div>`;
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{s.filter=b.dataset.f;renderResult()});
+  bindMarks(app);
+  document.getElementById('again').onclick=()=>start('exam');
+  const w=document.getElementById('wr');if(w)w.onclick=()=>start('wrong');
+  const rf=document.getElementById('ringfg');requestAnimationFrame(()=>requestAnimationFrame(()=>rf.style.strokeDashoffset=389.6*(1-sc/n)));
+  if(pass&&!s.cheered){s.cheered=1;confetti()}
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cs=['#2f6bff','#7a4dff','#10b3a3','#ffc93c','#ff5a5f','#3ddc84'];
+  for(let i=0;i<90;i++){const d=document.createElement('i');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%cs.length];d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}
+}
+
+function renderStudy(){
+  const ids=Object.keys(S.marked).map(Number).sort((a,b)=>a-b);
+  app.innerHTML=`<div class="top"><h2>למידת שאלות שמורות</h2><span class="pill">${ids.length}</span>${ids.length?`<button class="btn p" id="pq">לתרגל אותן</button>`:''}</div>
+  ${ids.length?ids.map(id=>{const q=Q[id-1];return `<div class="card rv"><div class="qnum"><span>מספר ${id} בבנק</span>${markBtn(id)}</div><div class="qtext">${esc(q.q)}</div><div class="opts">${q.o.map((o,i)=>`<div class="opt ${i===0?'ok':''}"><span class="t">${esc(o)}</span><span class="m">${i===0?V:''}</span></div>`).join('')}</div></div>`}).join(''):'<div class="empty">אין שאלות שמורות.</div>'}`;
+  bindMarks(app);
+  const p=document.getElementById('pq');if(p)p.onclick=()=>start('markedq');
+}
+
+document.addEventListener('keydown',e=>{
+  if(view!=='quiz'||!sess)return;
+  if(e.key==='ArrowLeft'&&sess.i<sess.items.length-1)move(1);
+  if(/^[1-6]$/.test(e.key)){const b=app.querySelector(`.opt[data-k="${+e.key-1}"]:not([disabled])`);if(b)b.click()}
+  if(e.key==='Enter'&&document.activeElement.tagName!=='BUTTON'){const nb=document.getElementById('next');if(nb)nb.click()}
+  if(e.key==='ArrowRight'&&sess.i>0)move(-1);
+});
+
+document.getElementById('logo').innerHTML=img('vertical_traffic_light','lg');
+render();
+
+/* cloud sync: per-person private doc, falls back to local storage */
+(async()=>{
+  try{
+    if(!window.claude||!claude.use)return;
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    const ref=db.doc('data/users/'+id+'/state');
+    const snap=await ref.get();
+    if(snap.exists){const d=snap.data();const r=JSON.parse(d.s||'{}');
+      S.marked=Object.assign({},r.marked,S.marked);S.wrong=Object.assign({},r.wrong,S.wrong);S.seen=Object.assign({},r.seen,S.seen);for(const k in (r.h||{})){const a=r.h[k],b=S.h[k];if(!b||(a.c+a.w)>(b.c+b.w))S.h[k]=a}
+      if((r.hist||[]).length>S.hist.length)S.hist=r.hist;if(!S.pos&&r.pos)S.pos=r.pos;}
+    cloud=ref;save();if(view==='home')render();
+  }catch(e){}
+})();
+}
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>
