@@ -494,6 +494,7 @@ header{background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid #
 .pcal .y i{background:#10b981}.pcal .n i{background:#fca5a5}.pcal .o{opacity:.35}
 .pcal .c{background:#0f172a}.pcal .c b,.pcal .c span{color:#fff}.pcal .c i{background:#38bdf8}
 .pfoot{text-align:center;margin:0}
+.pw:empty{display:none}.pw{color:#b45309!important;font-size:13px;margin:-6px 0 14px}
 .pbar{display:block;height:4px;border-radius:99px;background:#eef2f7;margin:6px 0 2px;overflow:hidden}.pbar i{display:block;height:100%;background:#0ea5e9;border-radius:inherit}.pnote{display:block;font-size:11px!important}
 @media(max-width:720px){
  .plan-setup,.plan-top,.today{padding:16px;border-radius:20px}
@@ -575,30 +576,32 @@ function lbRecord(id,ok){
   else{e.b=0;e.d=t+1}
   e.l=t;e.n=(e.n||0)+1;
 }
-function mission(){
+function mission(fresh){
   const P=planInfo();if(!P)return null;const {p,today}=P,lb=LB();
   const log=(p.log||{})[today];
+  if(!fresh&&p.cur&&p.cur.d===today){const ids=p.cur.ids,rev=p.cur.rev;return {P,ids,rev,mock:p.cur.mock,done:!!(log&&log.done),log,mins:Math.max(3,Math.round((ids.length+rev.length)*.5))}}
   const unseen=Q.map(q=>q.id).filter(id=>!lb[id]);
   let nNew=0;
   if(P.phase<2&&unseen.length){const until=today<P.introEnd?P.introEnd:P.prepStart;nNew=Math.ceil(unseen.length/Math.max(1,until-today))}
   else if(P.phase===2&&unseen.length)nNew=Math.ceil(unseen.length/Math.max(1,p.end-1-today));
   nNew=Math.min(nNew,unseen.length);
   let due=Object.keys(lb).map(Number).filter(id=>lb[id].d<=today).sort((a,b)=>lb[a].b-lb[b].b||lb[a].d-lb[b].d);
-  if(P.phase===2.5)due=due.slice(0,25);
+  if(P.phase===2.5&&!unseen.length)due=due.slice(0,25);
   else{ /* guarantee at least PASSES passes over every question before the exam */
     const daysLeft=Math.max(1,p.end-1-today),seenIds=Object.keys(lb).map(Number);
     const deficit=seenIds.reduce((a,id)=>a+Math.max(0,PASSES-(lb[id].n||0)),0);
     const want=Math.ceil(deficit/daysLeft),have=due.filter(id=>(lb[id].n||0)<PASSES).length;
     if(want>have){const extra=seenIds.filter(id=>!due.includes(id)&&(lb[id].n||0)<PASSES&&lb[id].l!==today).sort((a,b)=>(lb[a].n||0)-(lb[b].n||0)||lb[a].d-lb[b].d).slice(0,want-have);due=due.concat(extra)}
   }
-  if(P.phase===2.5)nNew=0;
+  if(P.phase===2.5)nNew=unseen.length; /* short plans: still cover everything */
   const nRev=due.length;
   const mock=P.phase===2&&((p.end-today)%2===0);
   const ids=unseen.slice(0,nNew),rev=due;
+  if(!fresh){p.cur={d:today,ids,rev,mock};save()}
   return {P,ids,rev,mock,done:!!(log&&log.done),log,mins:Math.max(3,Math.round((ids.length+rev.length)*.5))};
 }
 function startPlan(kind){
-  const m=mission();if(!m)return;
+  let m=mission();if(!m)return;if(m.done&&kind!=='mock')m=mission(true);
   if(kind==='mock'){start('exam');sess.plan=1;sess.title='מבחן הדמיה מהמסלול';return}
   const ids=shuffle(m.ids.concat(m.rev));
   if(!ids.length){toast('אין משימות להיום. נתראה מחר!','ok');return}
@@ -615,18 +618,21 @@ function renderPlan(){
   const P=planInfo();
   if(!P){
     const t=dnum();
-    const opt=[[14,'שבועיים'],[30,'חודש'],[60,'חודשיים'],[90,'3 חודשים']];
+    const opt=[[7,'שבוע'],[14,'שבועיים'],[30,'חודש'],[60,'חודשיים'],[90,'3 חודשים']];
     app.innerHTML=`<section class="plan-setup">
       <div class="ph">${img('cal','pl')}<div><span class="kick">מסלול למידה</span><h2>מתי מסתיים הקורס?</h2><p>לפי התאריך נבנה לך מסלול יומי שמבוסס על מחקרי למידה: כל 207 השאלות בהדרגה, לפחות 3 סבבים על כל החומר, חזרות בדיוק בזמן הנכון ומבחני הדמיה לקראת הסוף.</p></div></div>
-      <div class="pchips" id="pq">${opt.map(([d,l],i)=>`<button class="chip ${i===1?'on':''}" data-d="${d}">${l}</button>`).join('')}</div>
-      <label class="pdate">או בחר תאריך מדויק <input type="date" id="pdate" min="${new Date((t+14)*DAY).toISOString().slice(0,10)}" max="${new Date((t+90)*DAY).toISOString().slice(0,10)}" value="${new Date((t+30)*DAY).toISOString().slice(0,10)}"></label>
+      <div class="pchips" id="pq">${opt.map(([d,l],i)=>`<button class="chip ${d===30?'on':''}" data-d="${d}">${l}</button>`).join('')}</div>
+      <label class="pdate">או בחר תאריך מדויק <input type="date" id="pdate" min="${new Date((t+1)*DAY).toISOString().slice(0,10)}" value="${new Date((t+30)*DAY).toISOString().slice(0,10)}"></label>
+      <p class="mut pw" id="pwarn"></p>
       <button class="btn p big" id="pgo">בנה לי מסלול</button>
       <ul class="why"><li><b>חזרה מרווחת.</b> כל שאלה חוזרת אחרי יום, יומיים, ארבעה ימים ויותר, והמרווחים מותאמים לזמן שנשאר עד המבחן.</li><li><b>תרגול שליפה.</b> לומדים דרך ניסיון לענות ולא דרך קריאה, וזו הדרך שהכי מחזקת את הזיכרון.</li><li><b>למידה חוזרת עד שליטה.</b> שאלה נחשבת נלמדת רק אחרי 3 תשובות נכונות בימים שונים. טעות מחזירה אותה להתחלה.</li><li><b>ערבוב.</b> שאלות מנושאים שונים מעורבבות בכל יום, כמו במבחן האמיתי.</li></ul>
     </section>`;
     const $=id=>document.getElementById(id);
     app.querySelectorAll('#pq .chip').forEach(b=>b.onclick=()=>{app.querySelectorAll('#pq .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('pdate').value=new Date((t+ +b.dataset.d)*DAY).toISOString().slice(0,10)});
-        $('pdate').onchange=()=>app.querySelectorAll('#pq .chip').forEach(x=>x.classList.remove('on'));
-    $('pgo').onclick=()=>{const v=$('pdate').value;if(!v)return;let e=dnum(new Date(v+'T12:00:00'));e=Math.min(t+90,Math.max(t+14,e));
+        const warn=()=>{const v=$('pdate').value,dd=v?dnum(new Date(v+'T12:00:00'))-t:30;$('pwarn').textContent=dd<7?`עד הסיום נשארו ${Math.max(dd,1)} ימים. זה מספיק לעבור על כל השאלות, אבל לא ל־3 סבבים מלאים. מומלץ שבוע לפחות.`:''};
+    $('pdate').onchange=()=>{app.querySelectorAll('#pq .chip').forEach(x=>x.classList.remove('on'));warn()};
+    app.querySelectorAll('#pq .chip').forEach(b=>b.addEventListener('click',warn));
+    $('pgo').onclick=()=>{const v=$('pdate').value;if(!v)return;let e=dnum(new Date(v+'T12:00:00'));e=Math.max(t+1,e);
       const mins=0;
       S.plan={start:t,end:e,mins,log:{}};const lb=LB();
       Object.keys(S.h).forEach(id=>{if(!lb[id]){const h=S.h[id];lb[id]={b:h.last&&!h.sh?1:0,d:t,l:-1}}});
