@@ -14,7 +14,7 @@
 <title>נהיגה נכונה – תרגול ומבחן</title>
 <meta name="claude:search" content="אפליקציית לימוד לבנק השאלות של קורס נהיגה נכונה בסיסי. אפשר לתרגל את כל השאלות לפי הסדר עם משוב מיידי, לגשת למבחן של 50 שאלות אקראיות עם ציון עובר 70 מתוך 100, ולחזור על שאלות שגויות ושמורות. עיצוב נקי בעברית מימין לשמאל, בדומה לאפליקציית תיאוריה או שאלון אמריקאי.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f6f9,#0f141b);--card:light-dark(#fff,#18202a);--ink:light-dark(#16202c,#e8edf3);--mut:light-dark(#5d6b7c,#93a1b2);
@@ -815,11 +815,6 @@ body:has(.practiceDialog[open]){overflow:hidden}
 .reviewSheet .reviewInside .opt .m{animation:none}
 .backToScore{display:flex;align-items:center;gap:8px;min-height:44px;color:#325693;font-size:15px;font-weight:500;margin:16px auto}
 .backToScore svg{width:19px;height:19px}
-.histc .hist .examHistory{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;padding:12px 0}
-.examHistory .scoreValue{font-size:19px;color:#1a3051}
-.examHistory time{font-size:13px;color:#65758b;display:block;text-align:right;white-space:nowrap}
-.examHistory .historyCount{font-size:14px;color:#344e70}
-.examHistory .outcome{font-size:13px;color:var(--tone);background:var(--wash);border-radius:9px;text-align:center;padding:5px 8px;min-width:65px;font-weight:500}
 @media(max-width:720px){
  .scoreHero.hero3{grid-template-columns:minmax(0,1fr) minmax(104px,40%)!important;padding:17px 16px 0!important;gap:0 5px!important}
  .scoreHero .gauge{max-width:156px!important}
@@ -846,7 +841,7 @@ body:has(.practiceDialog[open]){overflow:hidden}
  .reviewSheet .prompt{font-size:16px}
  .reviewSheet .reviewInside{padding:12px}
  .reviewSheet .driveTools button{font-size:13px;padding:6px 9px}
- .histc .hist .examHistory{gap:8px}
+
 }
 @media(max-width:360px){
  .scoreHero.hero3{padding:14px 12px 0!important}
@@ -855,15 +850,166 @@ body:has(.practiceDialog[open]){overflow:hidden}
  .resultChoices .mode{padding:10px!important}
  .reviewSheet summary{padding:12px 10px}
 }
-@media(max-width:480px){
- .histc{padding:16px}
- .histc .hist .examHistory{grid-template-columns:1fr auto;gap:3px 8px}
- .examHistory time{display:inline-block;font-size:12px}
- .examHistory .scoreValue{font-size:17px;margin-inline-end:8px}
- .examHistory .historyCount{grid-column:1}
- .examHistory .outcome{grid-column:2;grid-row:1/3}
-}
+/* Exam archive */
+.archiveHero .gauge .gcap{font-size:21px}
+.records{display:grid;gap:12px}
 
+.examRecord,.learnBox{background:#fff;border:1px solid #e1e9f4;border-radius:20px;box-shadow:0 2px 3px #162b4503,0 12px 30px -18px #1a305528}
+.recArrow svg,.historyNav svg,#retryOpen svg{width:18px;height:18px;flex:none}
+.recHeading,.recWhen,.recFollow,.historyNav,.learnHeading,.learnLegend,.historyNav button,#retryOpen{display:flex;align-items:center}
+.historyNav,.learnLegend{justify-content:space-between}
+
+.learnBox h3{margin:0;font-size:18px;color:#192d49}
+.historyNav button,#retryOpen{gap:6px;color:#2359bc;font-size:14px;font-weight:500;min-height:44px;padding:0}
+.historyNav{margin:0 3px 8px;gap:8px}
+.historyNav time{color:#576c89;font-size:14px}
+.examRecord{width:100%;text-align:start;padding:17px 20px;color:#1d3353;transition:border-color .18s,box-shadow .18s}
+.examRecord:hover{border-color:#b8cced;box-shadow:0 7px 22px -12px #22468844}
+.recHeading{gap:11px}
+.recScore{font-size:29px;font-weight:700;line-height:1.15;direction:ltr;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.recScore small{font-size:15px;color:#6c7d95;font-weight:400;letter-spacing:0}
+.recVerdict{color:var(--tone);background:var(--wash);padding:3px 11px;border-radius:10px;font-size:14px;font-weight:600}
+.recArrow{display:grid;place-items:center;margin-inline-start:auto;color:#456797}
+.recWhen{color:#60748f;gap:10px;font-size:13px;margin:5px 0 8px;flex-wrap:wrap}
+.recWhen>span{border-inline-start:1px solid #dce4f0;padding-inline-start:10px;line-height:1.1}
+.recCounts{display:block;font-size:15px;font-weight:500}
+.recFollow,.allClear,.oldRecord{margin-top:12px;border-top:1px solid #edf1f7;padding-top:11px;font-size:13px;color:#506785}
+.recFollow{gap:14px}
+.allClear,.oldRecord{display:block}
+.allClear{color:#087d59}
+.recTrack{height:6px;display:block;background:#e7eef7;border-radius:10px;overflow:hidden;flex:1}
+.recTrack i{display:block;background:linear-gradient(90deg,#0dae97,#32cda1);height:100%;border-radius:inherit}
+.learnBox{padding:17px 20px;margin-bottom:14px}
+.learnHeading{gap:8px;flex-wrap:wrap}
+.learnHeading b{margin-inline-start:auto;color:#176e5a;font-size:15px;font-weight:600}
+.learnBox .recTrack{margin:13px 0 10px}
+.learnBox p{margin:7px 0 0;font-size:14px;color:#536884;line-height:1.5}
+.learnBox .comparison{font-size:15px;color:#304968;margin:0}
+.learnBox p+.comparison,#retryOpen{border-top:1px solid #edf1f7;margin-top:10px;padding-top:10px}
+#retryOpen{justify-content:space-between;width:100%}
+.learnLegend{gap:5px;flex-wrap:wrap}
+.learnLegend span{display:inline-flex;align-items:center;gap:5px;font-size:14px}
+.learnLegend span:before{content:"";background:var(--tone,#93a4bb);width:7px;height:7px;border-radius:50%}
+.follow{display:block;font-size:13px;font-weight:500;color:#5b6f89;margin-top:5px}
+.follow.fixed{color:#087d59}.follow.again{color:#b63948}
+#olderExams[hidden]{display:none}
+#firstExam{margin-top:15px}
+@media(min-width:750px){.examRecord{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px}.recWhen{grid-row:2;margin:2px 0}.recCounts{grid-column:2;grid-row:2}.recHeading,.recFollow,.allClear,.oldRecord{grid-column:1/-1}}
+@media(max-width:580px){
+ .examRecord,.learnBox{padding:15px 16px;border-radius:18px}
+ .recScore{font-size:26px}
+ .learnBox h3{font-size:17px}
+ .learnBox p{font-size:13px}
+ .learnHeading b,.recCounts{font-size:14px}
+ .learnLegend span{font-size:13px}
+ .historyNav{margin-top:-6px}
+ .historyNav time{font-size:13px}
+}
+@media(max-width:355px){
+ .examRecord,.learnBox{padding:13px}
+ .recCounts,.learnLegend span,.recWhen{font-size:12px}
+ .learnHeading{gap:5px}
+ .learnHeading b{font-size:13px}
+ .reviewHead h3{font-size:16px}
+ .reviewFilter select{font-size:13px;padding-right:9px}
+}
+.homeModes .mode .modeHint{display:block!important;white-space:nowrap;font:400 14px/1.45 Heebo,Arial,sans-serif;color:#586b85;position:relative;z-index:1;margin:1px 0 0}
+.homeModes .mode:disabled{opacity:1;background:#fafbfd}
+.homeModes .mode:disabled .mtop,.homeModes .mode:disabled h3{opacity:.62}
+.homeModes .mode:disabled:after{opacity:.035}
+@media(max-width:720px){.homeModes .mode .modeHint{font-size:clamp(11.5px,3.25vw,13px)}.homeModes .mode h3{line-height:1.32}}
+@media(max-width:360px){.homeModes .mode{padding:10px 9px 12px!important}.homeModes .mode .mtop{gap:4px}.homeModes .mode h3{font-size:14px!important}.homeModes .mode .mmeta b{font-size:11px}}
+
+
+.recScore small{margin-left:2px}
+
+.examGlass{position:relative;isolation:isolate;margin:17px 0 0;padding:14px 14px 15px;background:radial-gradient(ellipse 75% 80% at 100% 22%,#faf7ff,transparent 90%),radial-gradient(ellipse 64% 65% at 12% 33%,#ebfbff,transparent 94%),linear-gradient(150deg,#fff 38%,#f2f6ff);border:1px solid #fff;box-shadow:0 1px 3px #1824450c,0 12px 32px -15px #253c6f33,inset 0 0 0 1px #ebeff8;border-radius:24px;overflow:hidden;color:#101d35}
+.examGlass::before{content:'';position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 48% 70% at 90% 90%,#9affec26,transparent 95%),radial-gradient(ellipse 40% 50% at 0 85%,#c7c5ff35,transparent 90%);pointer-events:none}
+.examAnchor,.examAnchor>span,.dialArea,.dialStats>div,.snapResult,.snapWhen{display:flex;align-items:center}
+.examAnchor{width:100%;gap:9px;padding:0;text-align:start;min-height:44px}
+.examAnchor strong{font-size:18px;letter-spacing:-.28px}
+.chartEmblem{width:39px;height:39px;filter:drop-shadow(0 5px 6px #5463db30);transition:transform .32s}
+.examAnchor:hover .chartEmblem{transform:rotate(-6deg) translateY(-2px)}
+.examAnchor>span{margin-inline-start:auto;gap:5px;color:#4466c2;font-size:12px;font-weight:500}
+.examAnchor i{font:400 21px/1 Arial}
+.dialArea{justify-content:space-between;gap:6px;margin:5px 0 10px}
+.dialStats{flex:1;display:grid;gap:9px;padding-inline:4px 10px}
+.dialStats>div{gap:7px;font-size:14px;color:#40516f}
+.dialStats .gi{width:29px;height:29px}
+.dialStats b{margin-inline-start:auto;font-size:21px;font-weight:600;color:var(--tone,#1d2945);font-variant-numeric:tabular-nums}
+.passDial{width:53%;max-width:220px;height:auto;overflow:visible}
+.snapExams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.snapExam{background:linear-gradient(130deg,#fffd,#ffffffa6);border:1px solid #fff;box-shadow:0 3px 14px #253c6f0b,0 1px 3px #4d688509;padding:10px 13px 11px;border-radius:16px;text-align:start;position:relative;overflow:hidden;isolation:isolate}
+.snapExam:after{content:"";position:absolute;inset:-40px -36px auto auto;width:108px;height:108px;border-radius:100%;background:var(--wash);opacity:.7;z-index:-1}
+.snapExam:only-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}
+.snapExam:only-child .snapWhen svg{display:none}
+.snapWhen{justify-content:space-between;color:#596c89;font-size:12px}
+.snapWhen svg{width:17px;height:17px;color:#6581b8}
+.snapResult{gap:9px}
+.snapResult b{font-size:28px;line-height:1.35;letter-spacing:-.7px}
+.snapResult span{font-size:14px;font-weight:600;color:var(--tone)}
+.snapHint,.emptyGlass small{display:block;font-size:12px;color:#526687;font-weight:400}
+@media(max-width:365px){
+ .examGlass{padding:11px}
+ .examAnchor{gap:6px}.examAnchor strong{font-size:16px}
+ .examAnchor>span{font-size:11px;gap:3px}.chartEmblem{width:33px;height:33px}
+ .dialStats{gap:7px;padding:0}
+ .dialStats>div{gap:5px;font-size:13px}.dialStats b{font-size:18px}
+ .withTrend .dialStats>div{gap:3px;font-size:12px}.withTrend .dialStats b{font-size:15px}.withTrend .dialStats .gi{width:20px;height:20px}
+ .snapExam{padding:9px 10px}.snapResult{gap:6px}.snapResult b{font-size:25px}.snapResult span{font-size:13px}
+}
+@media(min-width:640px){
+ .examGlass:not(.emptyGlass){display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-items:center;padding:19px 24px}
+ .examAnchor{grid-column:1/-1}
+ .snapExam{padding:18px}.snapHint{font-size:14px}
+ .passDial{max-width:183px}
+}
+.withDial .dialStats{gap:6px;padding-inline:0 6px}
+.withDial .dialStats>div{line-height:1.3;gap:5px}
+.withDial .dialStats small{display:block;color:#63728a;font-size:11px}
+.withDial .dialStats>div:last-child b{font-size:18px}
+.readyGauge{width:50%;max-width:217px;text-align:center}
+.readyGauge .passDial{display:block;width:100%}
+.readyGauge strong{display:flex;align-items:center;gap:6px;justify-content:center;color:var(--level);font-size:14px;line-height:1.5;margin-top:-7px}
+.readyGauge strong:before{content:"";background:var(--marker);width:7px;height:7px;flex:none;border-radius:50%}
+.early,.firstLine{font-size:13px;text-align:center;color:#506487;margin:6px 0}
+.firstLine{margin:10px 0 0;border-top:1px solid #e1e9f4;padding-top:9px}
+#readyTip{display:flex;align-items:center;text-align:start;color:#294777;font-size:14px;gap:8px;min-height:44px;width:100%;padding:6px 5px;margin-bottom:8px}
+#readyTip .gi{width:26px;height:26px}
+#readyTip svg,.readyDetails summary svg{width:17px;height:17px;flex:none}
+#readyTip>svg{margin-inline-start:auto;color:#5378b9}
+.readyWarning,.readyDetails{color:#526783;font-size:13px;line-height:1.55}
+.examGlass .readyWarning{text-align:center;margin:14px auto 0;text-wrap:balance}
+.readyDetails summary{display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;list-style:none;color:#335cb5;font-size:13px;font-weight:500;min-height:40px}
+.readyDetails summary::-webkit-details-marker{display:none}
+.readyDetails[open] summary svg{transform:rotate(180deg)}
+.readyText{background:#fffc;border-radius:16px;padding:14px;color:#354e70}
+.readyText p{margin:0 0 10px;font-size:14px}
+.readyText p:last-child{margin-bottom:0}
+.readyRow{display:grid;grid-template-columns:1.5fr 1fr .75fr;gap:6px;padding:5px 0;border-bottom:1px solid #edf1f7}
+.readyRow:last-of-type{margin-bottom:10px}
+.readyRow>:nth-child(n+2){text-align:center}
+.withDial{padding-bottom:5px}
+@media(max-width:365px){
+ .withDial .dialStats{padding:0}
+ .withDial .dialStats>div{gap:3px;font-size:12px}
+ .withDial .dialStats .gi{width:23px;height:23px}
+ .withDial .dialStats small{font-size:10px}
+ .withDial .dialStats>div:last-child b{font-size:16px}
+ .readyGauge{width:48%}
+ .readyGauge strong,.early{font-size:12px}
+ #readyTip{font-size:13px}
+ .emptyGlass small{font-size:11px}
+}
+@media(min-width:640px){
+ .withDial .dialArea{grid-column:1;grid-row:2/5}
+ .withDial .early,.withDial #readyTip,.withDial .snapExams{grid-column:2}
+ .withDial .readyWarning,.withDial .readyDetails{grid-column:1/-1}
+ .withDial .dialStats .gi{width:25px;height:25px}
+ .withDial .dialStats>div{font-size:13px}
+ .withDial .snapExam{padding:10px}
+ .withDial .snapHint{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -946,14 +1092,18 @@ upgradeDrive(S);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 let cloud=null,saveT=null;
 function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!save.warned){save.warned=true;toast('לא ניתן לשמור את ההתקדמות במכשיר')}}
   if(cloud){clearTimeout(saveT);saveT=setTimeout(()=>{cloud.set({s:JSON.stringify(S),t:Date.now()}).catch(()=>{})},800)}
 }
 const isM=id=>!!S.marked[id];
 function toggleMark(id){if(S.marked[id])delete S.marked[id];else S.marked[id]=1;save()}
 const DAY=864e5,NEED=4;
 /* h[id]: c=correct count, w=wrong count, last=1/0 last answer, sh=in strengthening list, st=counted correct streak, t=time of last counted, g=graduated */
-function record(id,ok){
+function record(id,ok,examAt=0,blank=false){
+  if(!blank){
+    S.attempts=S.attempts||{};
+    S.attempts[questionKeys[id]]={at:examAt||nextActivity(),ok,exam:!!examAt};
+  }
   S.seen[id]=1;lbRecord(id,ok);if(ok)delete S.wrong[id];else S.wrong[id]=1;
   const h=S.h[id]||(S.h[id]={c:0,w:0,last:0,sh:0,st:0,t:0});const now=Date.now();let note='';
   if(ok)h.c++;else h.w++;
@@ -966,7 +1116,7 @@ function record(id,ok){
       else note=`התקדמות בחיזוק: ${h.st}/${NEED}. הפעם הבאה תיספר בעוד יום לפחות.`}
     else{const hr=Math.ceil((DAY-(now-h.t))/36e5);note=`נכון! בחיזוק נספרת תשובה נכונה אחת ביום – הבאה תיספר בעוד כ-${hr} שעות (${h.st}/${NEED}).`}
   }
-  save();return note;
+  if(!examAt)save();return note;
 }
 
 /* ---------- study plan (spaced retrieval + successive relearning) ---------- */
@@ -1095,6 +1245,8 @@ function order(q){
 
 /* ---------- views ---------- */
 let view='home',sess=null;
+const historyUI={top:0,filter:'all',limit:10};
+const questionKeys=[null,...Q.map(questionKey)],questionIds=new Map(Q.map(q=>[questionKeys[q.id],q.id]));
 /* bank switch (shown on the home screen only) */
 function go(v){view=v;homeBtn.hidden=v==='home';render();window.scrollTo(0,0)}
 homeBtn.onclick=()=>{if(sess&&sess.type==='exam'&&!sess.done&&!confirmLeave())return;sess=null;go('home')};
@@ -1107,7 +1259,8 @@ function render(){
     const id=view==='quiz'?sess?.items[sess.i]?.id:null;
     openFeedback(id?'q':'bug',id);
   };
-  document.body.classList.toggle("training",["quiz","result","retryResult"].includes(view));document.body.classList.toggle("examMode",view==="quiz"&&sess?.type==="exam");
+  document.body.classList.toggle("training",["quiz","result","retryResult","history","summary"].includes(view));document.body.classList.toggle("examMode",view==="quiz"&&sess?.type==="exam");
+  if(view==='history')return renderHistory();if(view==='summary')return renderSummary();
   if(view==='topics')return showTopics();if(view==='home')return renderHome();
   if(view==='quiz')return renderQuiz();
   if(view==='result')return renderResult();
@@ -1180,22 +1333,21 @@ function showTopics(){
 }
 function renderHome(){
   const seen=cnt(S.seen),w=cnt(S.wrong),m=cnt(S.marked),sk=shaky().length,ms=mastered(),pct=Math.round(ms/Q.length*100);
-  const pm=mission(),kq=known().length;
   const modes=[
-    ['plan','t7','cal','מסלול למידה',pm?(pm.P.left>0?`עוד ${pm.P.left} ימים לסיום. היום: ${pm.ids.length} חדשות ו־${pm.rev.length} חזרות${pm.done?' (הושלם)':''}.`:'היום המבחן. בהצלחה!'):'בחר מתי מסתיים הקורס ונבנה לך תוכנית יומית מבוססת מחקר.',pm?(pm.done?'לצפייה במסלול':'למשימה של היום'):'לבנות מסלול',true],
-    ['practice','t1','wheel','מצב תרגול','כל השאלות לפי הסדר, עם וי ירוק או איקס אדום אחרי כל תשובה.',S.pos>0?`להמשיך משאלה ${S.pos+1}`:'להתחיל לתרגל',true],
-    ['exam','t2','clip','מצב מבחן',`${EXAM_N} שאלות · ${EXAM_MIN} דקות · ציון עובר ${PASS_SCORE}/100 (${PASS} נכונות ומעלה). שאלות שמורות נכנסות בעדיפות.`,'להתחיל מבחן',true],
-    ['wrong','t3','redo','חזרה על שגויות',w?`${w} שאלות שטעית בהן. תשובה נכונה מוציאה שאלה מהרשימה.`:'אין כרגע שאלות שגויות. כל הכבוד!','לתרגל שגויות',!!w],
-    ['markedq','t4','bm','תרגול שמורות',m?`${m} שאלות ששמרת לחזרה, עם משוב מיידי.`:'עוד לא שמרת שאלות. לחץ על "שמור לחזרה" בכל שאלה.','לתרגל שמורות',!!m],
-    ['shaky','t6','bolt','שאלות לחיזוק',sk?`${sk} שאלות שענית עליהן פעם נכון ופעם לא. יוצאות אחרי ${NEED} תשובות נכונות בימים שונים.`:'שאלה שתענה עליה פעם נכון ופעם לא נכון תופיע כאן עד שתשלוט בה.','לחזק',!!sk],
-    ['known','t8','okc','חזרה על שאלות שעניתי נכון',kq?`${kq} שאלות שכבר ענית עליהן נכון. עוברים עליהן שוב כדי לוודא שזה לא היה ניחוש.`:'כאן יופיעו שאלות שענית עליהן נכון, כדי לוודא שזה לא היה ניחוש.','לחזור עליהן',!!kq],
-    ['study','t5','eye','למידת שמורות','כל השאלות ששמרת, עם התשובה הנכונה, לקריאה ולמידה.','לפתוח',!!m]];
+    ['plan','t7','cal','מסלול למידה','משימות לכל יום',true],
+    ['practice','t1','wheel','מצב תרגול','משוב אחרי כל תשובה',true],
+    ['exam','t2','clip','מצב מבחן',EXAM_N+' שאלות · '+EXAM_MIN+' דקות',true],
+    ['wrong','t3','redo','חזרה על שגויות','עד שעונים נכון',!!w],
+    ['markedq','t4','bm','תרגול שמורות','עונים ומקבלים משוב',!!m],
+    ['shaky','t6','bolt','שאלות לחיזוק','חזרה בימים שונים',!!sk],
+    ['known','t8','okc','חזרה על נכונות','בודקים שעדיין זוכרים',!!known().length],
+    ['study','t5','eye','למידת שמורות','התשובה מוצגת מיד',!!m]];
   app.innerHTML=`
   <section class="hero3"><div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="h3t">
       <span class="kick">${(()=>{const h=new Date().getHours();return h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב'})()} · ${Q.length} שאלות בבנק</span>
-      <h2>המוכנות שלך למבחן</h2>
-      <p>המד מראה על כמה שאלות אתה כבר עונה נכון ובביטחון. שאלות שגויות ושאלות לחיזוק מורידות אותו עד שתשלוט בהן.</p>
+      <h2>השליטה שלך בחומר</h2>
+      <p>המד מציג את החלק במאגר שענית עליו נכון בפעם האחרונה, בלי השאלות שעדיין ברשימת החיזוק.</p>
       ${S.hist.length?`<div class="lvl">`:''}${(()=>{const L=S.hist[S.hist.length-1];if(!L)return '';const ok=examPassed(L.s,L.n||EXAM_N);return `<span class="dot" style="background:${ok?'#10b981':'#ef4444'}"></span>מבחן אחרון: <b style="font-weight:700;margin-inline-start:4px;color:${ok?'#059669':'#dc2626'}">${examScore(L.s,L.n||EXAM_N)}/100 · ${ok?'עברת':'לא עברת'}</b>`})()}${S.hist.length?'</div>':''}
     </div>
     <div class="gwrap">${gauge(pct,ms)}</div>
@@ -1213,12 +1365,10 @@ function renderHome(){
 <defs><linearGradient id="ts1" x2="1" y2="1"><stop stop-color="#c4aaff"/><stop offset="1" stop-color="#6466e6"/></linearGradient><linearGradient id="ts2" x2=".85" y2="1"><stop stop-color="#86efff"/><stop offset="1" stop-color="#4782ff"/></linearGradient><linearGradient id="ts3" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cadfff" stop-opacity=".76"/></linearGradient></defs>
 <g stroke="white" stroke-opacity=".8" stroke-width="1.15" stroke-linejoin="round"><rect x="8" y="8" width="33" height="38" rx="8" fill="url(#ts1)" transform="rotate(-16 25 27)"/><rect x="15" y="5" width="33" height="38" rx="8" fill="url(#ts2)" transform="rotate(12 31 24)"/><rect x="12" y="14" width="34" height="35" rx="8" fill="url(#ts3)"/></g>
 <g fill="url(#ts2)"><rect x="19" y="21" width="8" height="8" rx="2.5"/><rect x="31" y="21" width="8" height="8" rx="2.5"/><rect x="19" y="33" width="8" height="8" rx="2.5"/></g><rect x="31" y="33" width="8" height="8" rx="2.5" fill="url(#ts1)"/></svg><span>לימוד לפי נושאים<small>בחירת נושא ומעקב התקדמות</small></span></button></div>
-  <section class="modes">${modes.map(([k,t,ic,h,p,go,on])=>`<button class="mode ${t}" data-m="${k}" ${on?'':'disabled'}><span class="mtop"><span class="ic">${icon(ic)}</span>${meta(k)}</span><h3>${h}</h3><p>${esc(p)}</p>${on?`<span class="go">${go} <span aria-hidden="true">←</span></span>`:''}</button>`).join('')}</section>
-  <section class="card histc">
-    <h3 style="margin:0 0 4px">מבחנים אחרונים</h3>
-    ${S.hist.length?`<div class="hist">${S.hist.slice(-5).reverse().map(historyRow).join('')}</div>`:`<p class="mut" style="margin:0">עוד לא נבחנת. ציון המעבר הוא ${PASS_SCORE}/100, כלומר ${PASS} מתוך ${EXAM_N} תשובות נכונות.</p>`}
-  </section>
+  <section class="modes homeModes">${modes.map(([k,t,ic,h,p,on])=>`<button class="mode ${t}" data-m="${k}" ${on?'':'disabled'}><span class="mtop"><span class="ic">${icon(ic)}</span>${meta(k)}</span><h3>${h}</h3><p class="modeHint">${esc(p)}</p></button>`).join('')}</section>
+  ${homeExams()}
   <p class="note">ההתקדמות, השמורות והשגויות נשמרות אוטומטית. סדר התשובות מתערבב בכל פעם.</p>`;
+  bindExamLinks();
   byId('topics').onclick=()=>go('topics');
   app.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(b.dataset.m));
   app.querySelectorAll('[data-go=plan]').forEach(b=>b.onclick=()=>go('plan'));
@@ -1691,11 +1841,7 @@ function finish(force){
   }
   document.querySelectorAll('dialog.practiceDialog[open]').forEach(d=>d.close());
   s.done=true;clearInterval(tick);s.timeUp=force===true;s.used=Math.min(EXAM_MIN*6e4,Date.now()-(s.end-EXAM_MIN*6e4));
-  s.items.forEach(x=>record(x.id,x.ans===0));
-  const stats=examStats(s.items);
-  const d=new Date();
-  S.hist.push({d:d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}),s:stats.correct,n:stats.total,w:stats.wrong,u:stats.unanswered,score:stats.score});
-  S.hist=S.hist.slice(-30);save();
+  archiveExam(s);
   go('result');
 }
 
@@ -1719,7 +1865,7 @@ function reviewCard(it,k){
   const q=Q[it.id-1],ok=it.ans===0,none=it.ans===null;
   return `<details class="rvItem ${ok?'isRight':none?'isBlank':'isWrong'}" data-review="${k}">
     <summary><span class="answerState" aria-hidden="true">${none?'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round"><path d="M5 12h14"/></svg>':pic(ok?'ok':'no')}</span>
-    <span><span class="qStatus">שאלה ${k+1} · <b>${ok?'נכונה':none?'ללא מענה':'שגויה'}</b></span><span class="prompt">${esc(q.q)}</span></span>
+    <span><span class="qStatus">שאלה ${k+1} · <b>${ok?'נכונה':none?'ללא מענה':'שגויה'}</b></span><span class="prompt">${esc(q.q)}</span>${followUp(it)}</span>
     <span class="expandIcon" aria-hidden="true">${pic('down')}</span></summary>
     <div class="reviewInside"><div class="driveTools">${xplBtn(q.id)}${markBtn(q.id)}</div><div class="opts">${optHTML(q,it,true)}</div></div>
   </details>`;
@@ -1730,8 +1876,8 @@ function renderResult(){
   const detail=`ציון מעבר <b>${PASS_SCORE}</b> מתוך 100`;
   const extra=pass?'':gap===1?'חסרה תשובה נכונה אחת למעבר':`חסרו ${gap} תשובות נכונות למעבר`;
   const label=s.timeUp?'הזמן הסתיים':'משך המבחן <bdi dir="ltr">'+fmt(s.used)+'</bdi>';
-  app.innerHTML=resultHeader({score,passed:pass,title:pass?'עברת את המבחן!':'לא עברת את המבחן',label,detail,extra,
-    metrics:[['isRight',correct,'נכונות'],['isWrong',wrong,'שגויות'],['isBlank',unanswered,'ללא מענה']]})+`
+  app.innerHTML=historyNav(s.entry)+resultHeader({score,passed:pass,title:pass?'עברת את המבחן!':'לא עברת את המבחן',label,detail,extra,
+    metrics:[['isRight',correct,'נכונות'],['isWrong',wrong,'שגויות'],['isBlank',unanswered,'ללא מענה']]})+learningPanel(s.entry)+`
     <div class="resultChoices">
       ${missed?resultChoice('wr','חזרה על טעויות',repeatLabel(missed)):''}
       ${resultChoice('newExam','מבחן חדש',`${EXAM_N} שאלות · ${EXAM_MIN} דקות`,true)}
@@ -1740,15 +1886,21 @@ function renderResult(){
       <label class="reviewFilter"><select id="reviewFilter" aria-label="סינון שאלות המבחן"></select>${pic('down')}</label>
     </div>
     <div id="rlist" class="reviewSheet"></div>`;
+  bindExamLinks();
+  const remaining=s.items.filter(x=>x.ans!==0&&progressState(questionKeys[x.id],s.entry.at)!=='fixed').map(x=>x.id);
+  if(byId('retryOpen'))byId('retryOpen').onclick=()=>startExamRetry(s,remaining);
   const filter=byId('reviewFilter'),list=byId('rlist');
   const choices=[['all','הכול',total],['bad','שגויות',wrong],['unanswered','ללא מענה',unanswered],['ok','נכונות',correct],['mark','שמורות',0]];
+  if(missed)choices.splice(1,0,['missed','כל הטעויות',missed]);
+  if(remaining.length&&remaining.length<missed)choices.push(['open','נותרו לחזרה',remaining.length]);
+  if(!choices.some(([k])=>k===s.filter))s.filter='all';
   function updateOptions(){
-    choices[4][2]=s.items.filter(x=>isM(x.id)).length;
+    choices.find(([k])=>k==='mark')[2]=s.items.filter(x=>isM(x.id)).length;
     filter.innerHTML=choices.map(([f,t,c])=>`<option value="${f}">${t} (${c})</option>`).join('');
     filter.value=s.filter;
   }
   function showQuestions(){
-    const matches=x=>s.filter==='all'||(s.filter==='bad'&&x.ans!==null&&x.ans!==0)||(s.filter==='unanswered'&&x.ans===null)||(s.filter==='ok'&&x.ans===0)||(s.filter==='mark'&&isM(x.id));
+    const matches=x=>s.filter==='all'||(s.filter==='missed'&&x.ans!==0)||(s.filter==='open'&&remaining.includes(x.id))||(s.filter==='bad'&&x.ans!==null&&x.ans!==0)||(s.filter==='unanswered'&&x.ans===null)||(s.filter==='ok'&&x.ans===0)||(s.filter==='mark'&&isM(x.id));
     list.innerHTML=s.items.map((x,k)=>matches(x)?reviewCard(x,k):'').join('')||'<div class="empty">אין שאלות בסינון הזה.</div>';
     bindMarks(list);
   }
@@ -1790,11 +1942,304 @@ function renderRetryResult(){
   byId('retryNewExam').onclick=()=>start('exam');
   byId('retryBack').onclick=()=>{sess=s.sourceExam;go('result')};
 }
-function historyRow(h){
-  const n=h.n||EXAM_N,ok=examPassed(h.s,n);
-  return `<div class="examHistory ${ok?'isRight':'isWrong'}"><span><b class="scoreValue"><bdi dir="ltr">${examScore(h.s,n)}/100</bdi></b><time dir="ltr">${esc(h.d)}</time></span><span class="historyCount">${h.s} נכונות · ${n-h.s} טעויות</span><span class="outcome">${ok?'עברת':'לא עברת'}</span></div>`;
+function questionKey(q){
+  // Keep tracking tied to the original wording and answer key after a re-order.
+  let hash=2166136261;
+  for(const c of JSON.stringify([q.q,...q.o]))hash=Math.imul(hash^c.charCodeAt(0),16777619);
+  return (hash>>>0).toString(36);
 }
-
+function nextActivity(){
+  S.activity=Math.max((S.activity||0)+1,Date.now());
+  return S.activity;
+}
+function archiveExam(s){
+  const st=examStats(s.items),at=nextActivity(),date=new Date();
+  const entry={at,uid:at.toString(36)+'-'+Math.random().toString(36).slice(2,10),
+    d:date.toLocaleDateString('he-IL')+' '+date.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}),
+    s:st.correct,n:st.total,w:st.wrong,u:st.unanswered,score:st.score,used:s.used,timeUp:s.timeUp,
+    rows:s.items.map(it=>[questionKeys[it.id],it.ans,it.ord.join('')])};
+  for(const it of s.items)record(it.id,it.ans===0,at,it.ans===null);
+  S.hist.push(entry);
+  s.entry=entry;
+  save();
+}
+function mergeExams(remote){
+  // Legacy summaries have no stable ID. Keep the more complete legacy list.
+  const incoming=remote.hist||[],legacy=S.hist.filter(h=>!h.uid),older=incoming.filter(h=>!h.uid);
+  const exams=new Map();
+  for(const h of [...incoming,...S.hist])if(h.uid)exams.set(h.uid,h);
+  S.hist=(older.length>legacy.length?older:legacy).concat([...exams.values()].sort((a,b)=>a.at-b.at));
+  S.activity=Math.max(S.activity||0,remote.activity||0);
+  S.attempts=S.attempts||{};
+  for(const [k,v] of Object.entries(remote.attempts||{}))if(v.at>(S.attempts[k]?.at||0))S.attempts[k]=v;
+}
+function progressState(key,at){
+  const a=S.attempts?.[key];
+  if(!a||a.at<=at)return 'waiting';
+  return a.ok?'fixed':'again';
+}
+function mistakeSummary(h){
+  const stats={fixed:0,again:0,waiting:0,total:0};
+  for(const [key,ans] of h.rows||[])if(ans!==0){
+    stats[progressState(key,h.at)]++;
+    stats.total++;
+  }
+  return stats;
+}
+function earlierMistakes(h){
+  const past=new Set();
+  for(const e of S.hist){
+    if(e.uid===h.uid)break;
+    for(const [key,ans] of e.rows||[])if(ans!==0)past.add(key);
+  }
+  return past;
+}
+function historyTotals(){
+  const total=S.hist.length,passed=S.hist.filter(h=>examPassed(h.s,h.n||EXAM_N)).length;
+  return {total,passed,failed:total-passed};
+}
+function historyRow(h,index){
+  const n=h.n||EXAM_N,ok=examPassed(h.s,n),p=mistakeSummary(h),known=Number.isInteger(h.u);
+  const split=known?`${h.s} נכונות · ${h.w} שגויות · ${h.u} ללא מענה`:`${h.s} נכונות · ${n-h.s} טעויות`;
+  const time=Number.isFinite(h.used)?`<span>משך המבחן <bdi dir="ltr">${fmt(h.used)}</bdi></span>`:'';
+  return `<button class="examRecord ${ok?'isRight':'isWrong'}" data-exam-index="${index}">
+    <span class="recHeading"><span class="recScore">${examScore(h.s,n)}<small dir="ltr">/100</small></span><span class="recVerdict">${ok?'עברת':'לא עברת'}</span><span class="recArrow">${pic('left')}</span></span>
+    <span class="recWhen"><time dir="ltr">${esc(h.d)}</time>${time}</span>
+    <span class="recCounts">${split}</span>
+    ${!h.rows?'<span class="oldRecord">נשמר סיכום בלבד</span>':p.total?`<span class="recFollow"><span class="recTrack"><i style="width:${100*p.fixed/p.total}%"></i></span><span>${p.fixed===p.total?'כל הטעויות תוקנו':p.fixed?`תיקנת ${p.fixed} מתוך ${p.total}`:p.again?`טעית שוב ב־${p.again} שאלות`:'טרם חזרת על הטעויות'}</span></span>`:'<span class="allClear">ללא טעויות</span>'}
+  </button>`;
+}
+function chartIcon(){
+  return `<svg class="chartEmblem" viewBox="0 0 48 48" aria-hidden="true">
+    <defs>
+    <linearGradient id="plum" x2=".9" y2="1"><stop stop-color="#a58bff"/><stop offset="1" stop-color="#6045ee"/></linearGradient>
+    <linearGradient id="ice" x2=".65" y2="1"><stop stop-color="#77edff"/><stop offset="1" stop-color="#3478fa"/></linearGradient>
+    <linearGradient id="pane" x2=".8" y2="1"><stop stop-color="white" stop-opacity=".88"/><stop offset="1" stop-color="#dce7ff" stop-opacity=".65"/></linearGradient>
+    </defs>
+    <rect x="12" y="4" width="31" height="32" rx="9" fill="url(#plum)" transform="rotate(13 28 20)"/>
+    <rect x="4" y="9" width="32" height="31" rx="9" fill="url(#ice)" transform="rotate(-12 20 24)"/>
+    <rect x="8" y="12" width="33" height="32" rx="9" fill="url(#pane)" stroke="white"/>
+    <rect x="15" y="28" width="4.5" height="8.5" rx="2.25" fill="url(#ice)"/>
+    <rect x="22.5" y="23" width="4.5" height="13.5" rx="2.25" fill="url(#ice)"/>
+    <rect x="30" y="18" width="4.5" height="18.5" rx="2.25" fill="url(#plum)"/></svg>`;
+}
+function readinessDial(rate){
+  const point=(v,r)=>[103+r*Math.cos((140+260*v)*Math.PI/180),99+r*Math.sin((140+260*v)*Math.PI/180)];
+  const line=r=>'M'+point(0,r)+' A'+r+' '+r+' 0 1 1 '+point(1,r);
+  const ticks=Array.from({length:51},(_,i)=>`<path d="M${point(i/50,92)} L${point(i/50,i%5?88:84)}" stroke-width="${i%5?1.25:2.2}" stroke="${i/50>rate/100?'#cedbec':i<14?'#9d97fc':i<27?'#6bbdff':'#69ddcf'}"/>`).join('');
+  return `<svg viewBox="0 0 206 171" class="passDial" role="img" aria-label="מוכנות למבחן ${rate}%">
+   <defs>
+   <linearGradient id="meterInk" x1="0" y1=".72" x2="1" y2=".17"><stop stop-color="#7952f2"/><stop offset=".38" stop-color="#407aff"/><stop offset=".7" stop-color="#21bdfc"/><stop offset="1" stop-color="#12d6ae"/></linearGradient>
+   <linearGradient id="meterBase" x2=".1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e5efff" stop-opacity=".1"/></linearGradient>
+   <linearGradient id="meterType" x2="1" y2=".3"><stop stop-color="#182142"/><stop offset="1" stop-color="#23427d"/></linearGradient>
+   <filter id="lightWell" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+   <circle cx="103" cy="99" r="68" fill="url(#meterBase)"/>
+   <g fill="none" stroke-linecap="round">${ticks}
+   <path d="${line(76)}" stroke="#e1eaf7" stroke-width="9"/>
+   <path d="${line(76)}" stroke="#fff" stroke-width="2" opacity=".72"/>
+   <path d="${line(76)}" stroke="url(#meterInk)" stroke-width="13" stroke-dasharray="${344.88*rate/100} 360" filter="url(#lightWell)" opacity=".33"/>
+   <path d="${line(76)}" stroke="url(#meterInk)" stroke-width="9" stroke-dasharray="${344.88*rate/100} 360"/>
+   <path d="${line(78)}" stroke="#fff" stroke-width="1.3" opacity=".42" stroke-dasharray="${353.95*rate/100} 380"/>
+   </g>
+   <g transform="translate(${point(rate/100,76)})"><circle r="13" fill="var(--marker)" filter="url(#lightWell)" opacity=".48"/><circle r="8.5" fill="white"/><circle r="5" fill="var(--marker)"/></g>
+   <text text-anchor="middle" x="103" y="104" fill="url(#meterType)" direction="ltr" font-size="45" letter-spacing="-1.5" font-weight="700">${rate}<tspan font-size="24" dx="1">%</tspan></text>
+   <text text-anchor="middle" x="103" y="127" font-size="15" fill="#536784">מוכנות למבחן</text>
+  </svg>`;
+}
+function examStamp(h){
+  const [day,time='']=String(h.d).trim().split(/\s+/);
+  const date=day.split(/[.\/\-]/);
+  return {day,time,short:date.slice(0,2).join('.')};
+}
+function resultTile(h,i){
+  const n=h.n||EXAM_N,ok=examPassed(h.s,n),p=mistakeSummary(h),score=examScore(h.s,n);
+  const hint=!h.rows?'לסיכום המבחן':!p.total?'ללא טעויות':p.fixed===p.total?'כל הטעויות תוקנו':p.fixed?`תיקנת ${p.fixed} מתוך ${p.total}`:`${p.total} לחזרה`;
+  const stamp=examStamp(h);
+  const sameDay=S.hist.length>1&&examStamp(S.hist[S.hist.length-1]).day===examStamp(S.hist[S.hist.length-2]).day;
+  return `<button class="snapExam ${ok?'isRight':'isWrong'}" data-exam-index="${i}">
+    <span class="snapWhen"><bdi dir="ltr">${esc(sameDay&&stamp.time?stamp.short+' · '+stamp.time:stamp.day)}</bdi>${pic('left')}</span>
+    <span class="snapResult"><b>${score}</b><span>${ok?'עברת':'לא עברת'}</span></span>
+    <span class="snapHint">${hint}</span></button>`;
+}
+// Use recorded exam outcomes, never the result of a retry in place of an exam.
+function trackedMistakes(){
+  const latest=new Map();
+  for(const h of S.hist)for(const [key,ans] of h.rows||[]){
+    if(ans!==0&&questionIds.has(key))latest.set(key,h.at);
+  }
+  const open=[];
+  for(const [key,at] of latest)if(progressState(key,at)!=='fixed')open.push(questionIds.get(key));
+  return {total:latest.size,fixed:latest.size-open.length,open};
+}
+function readinessBand(value){
+  if(value>=95)return ['מוכנות מצוינת','#047555','#0bcb97'];
+  if(value>=85)return ['מוכנות גבוהה','#097654','#16bd84'];
+  if(value>=75)return ['כמעט מוכן','#875d06','#edb519'];
+  if(value>=60)return ['בכיוון הנכון','#ac510c','#ff913f'];
+  return ['נדרש עוד תרגול','#b7354a','#f05c73'];
+}
+function readiness(){
+  const recent=S.hist.slice(-5),count=recent.length;
+  if(!count)return null;
+  const average=recent.reduce((sum,h)=>sum+examScore(h.s,h.n||EXAM_N),0)/count;
+  const passed=recent.filter(h=>examPassed(h.s,h.n||EXAM_N)).length;
+  const mastery=mastered(),missed=trackedMistakes();
+  // No correction data means no positive or negative assumption about retries.
+  const parts=[
+    ['ממוצע ציונים',40,average],
+    ['אחוז מעבר',25,100*passed/count],
+    ['שליטה במאגר',20,100*mastery/Q.length],
+    ['תיקון טעויות',15,missed.total?100*missed.fixed/missed.total:null]
+  ];
+  let sum=0,weight=0;
+  for(const [,w,p] of parts)if(p!==null){sum+=w*p;weight+=w}
+  const raw=Math.round(sum/weight);
+  const value=count<5?Math.min(raw,84):raw;
+  return {value,raw,count,parts,average,passed,mastery,missed,band:readinessBand(value)};
+}
+function readinessTip(r){
+  const groups=topicNames.map(()=>[]);
+  for(const id of r.missed.open)groups[topicIds[id-1]].push(id);
+  const ids=groups.reduce((a,b)=>a.length>=b.length?a:b);
+  if(ids.length){
+    const title=topicNames[groups.indexOf(ids)];
+    const label=ids.length===1?'שאלה אחת לחזרה':ids.length+' שאלות לחזרה';
+    return {label:label+' בנושא '+title,ids,title};
+  }
+  if(r.count<5)return {label:'כדאי להשלים עוד מבחן כדי לדייק את ההערכה',mode:'exam'};
+  if(shaky().length)return {label:'כדאי לחזור על השאלות שסומנו לחיזוק',mode:'shaky'};
+  const unseen=Q.filter(q=>!S.seen[q.id]).map(q=>q.id);
+  if(unseen.length)return {label:'כדאי לתרגל שאלות שעדיין לא ענית עליהן',ids:shuffle(unseen).slice(0,10),title:'שאלות חדשות'};
+  if(cnt(S.wrong))return {label:'כדאי לחזור על הטעויות מהתרגול',mode:'wrong'};
+  return {label:'מבחן נוסף יעזור לבדוק את העקביות שלך',mode:'exam'};
+}
+function practiceTip(){
+  const tip=readinessTip(readiness());
+  if(tip.mode)return start(tip.mode);
+  sess={type:'practice',mode:'topic',title:tip.title,items:shuffle(tip.ids).map(id=>({id,ord:order(Q[id-1]),ans:null})),i:0,done:false,filter:'all'};
+  Object.assign(browse,{filter:'all',search:'',top:0});
+  go('quiz');
+}
+function readinessDetails(r){
+  const range=r.count===1?'המבחן הראשון':r.count+' המבחנים האחרונים';
+  return `<details class="readyDetails">
+    <summary>איך מחושב המדד? ${pic('down')}</summary>
+    <div class="readyText">
+      <p>המדד מסכם את הביצועים שלך באפליקציה. האחוז שמופיע במד אינו הסיכוי שלך לעבור את המבחן הרשמי.</p>
+      <div class="readyRow"><span>רכיב</span><span>תוצאה</span><span>משקל</span></div>
+      ${r.parts.map(([label,weight,pct],i)=>`<div class="readyRow"><span>${label}</span><b>${pct===null?'אין נתונים':+(pct.toFixed(1))+(i?'%':'')}</b><span>${weight}%</span></div>`).join('')}
+      <p>הממוצע ואחוז המעבר מבוססים על ${range}. עברת ${r.passed} מתוך ${r.count}. תרגול חוזר לא משנה את ציוני המבחנים.</p>
+      <p>שליטה במאגר נמדדת לפי מספר השאלות שענית עליהן נכון בפעם האחרונה ואינן ברשימת החיזוק. כרגע יש לך ${r.mastery} מתוך ${Q.length}.</p>
+      <p>${r.missed.total?`תיקנת ${r.missed.fixed} מתוך ${r.missed.total} שאלות שטעית בהן או דילגת עליהן במבחנים עם פירוט. כל שאלה נספרת פעם אחת לפי התשובה האחרונה בתרגול או במבחן נוסף.`:'אין כרגע טעויות מתועדות לחזרה. שלושת הרכיבים האחרים מקבלים את מלוא המשקל, באותו יחס.'}</p>
+      ${r.count<5?'<p>עד להשלמת 5 מבחנים ההערכה ראשונית ומוגבלת ל־84%. מוכנות גבוהה מתחילה ב־85%.</p>':''}
+    </div>
+  </details>`;
+}
+function homeExams(){
+  const {total,passed,failed}=historyTotals(),r=readiness();
+  if(!r)return `<section class="recentExams examGlass emptyGlass"><button class="examAnchor" id="showHistory">${chartIcon()}<strong>המבחנים שלי<small>מד המוכנות יופיע אחרי המבחן הראשון</small></strong><span><i>←</i></span></button><div class="firstLine">ציון עובר ${PASS_SCORE} · ${PASS} תשובות נכונות מתוך ${EXAM_N}</div></section>`;
+  const [level,tone,accent]=r.band;
+  const avgLabel=r.count===1?'ממוצע':r.count===5?'ממוצע 5 אחרונים':'ממוצע '+r.count+' אחרונים';
+  return `<section class="recentExams examGlass withDial" style="--level:${tone};--marker:${accent}">
+    <button id="showHistory" class="examAnchor">${chartIcon()}<strong>המבחנים שלי</strong><span>לכל המבחנים <i>←</i></span></button>
+    <div class="dialArea">
+      <div class="dialStats">
+        <div>${img('exam','sm')}<span>מבחנים</span><b>${total}</b></div>
+        <div class="isRight">${img('okc','sm')}<span>עברת</span><b>${passed}</b></div>
+        <div class="isWrong">${img('warn','sm')}<span>נכשלת</span><b>${failed}</b></div>
+        <div>${img('tgt','sm')}<span>ממוצע${r.count>1?`<small>${r.count} אחרונים</small>`:''}</span><b aria-label="${avgLabel} ${+r.average.toFixed(1)}">${+r.average.toFixed(1)}</b></div>
+      </div>
+      <div class="readyGauge">${readinessDial(r.value)}<strong>${level}</strong></div>
+    </div>
+    ${r.count<5?`<div class="early">הערכה ראשונית · ${r.count} מתוך 5 מבחנים${r.raw>84?' · תקרה של 84%':''}</div>`:''}
+    <button id="readyTip">${img('bk','sm')}<span>${esc(readinessTip(r).label)}</span>${pic('left')}</button>
+    <div class="snapExams">${S.hist.slice(-2).reverse().map((h,i)=>resultTile(h,total-i-1)).join('')}</div>
+    <p class="readyWarning">הערכה סטטיסטית בלבד. אין בה הבטחה למעבר במבחן.</p>
+    ${readinessDetails(r)}
+  </section>`;
+}
+function bindExamLinks(){
+  if(byId('readyTip'))byId('readyTip').onclick=practiceTip;
+  for(const b of app.querySelectorAll('[data-exam-index]')){
+    const entry=S.hist[+b.dataset.examIndex];
+    b.onclick=()=>openExam(S.hist.indexOf(entry));
+  }
+  for(const b of app.querySelectorAll('#showHistory,#toHistory'))b.onclick=()=>{
+    if(view==='home'||!sess?.fromHistory){historyUI.filter='all';historyUI.limit=10;historyUI.top=0}
+    sess=null;go('history');window.scrollTo(0,historyUI.top);
+  };
+}
+function renderHistory(){
+  const {total,passed,failed}=historyTotals(),rate=examScore(passed,total);
+  const {total:tracked,fixed}=trackedMistakes();
+  const average=total?Math.round(S.hist.reduce((v,h)=>v+examScore(h.s,h.n||EXAM_N),0)/total):0;
+  app.innerHTML=`<section class="hero3 scoreHero archiveHero"><div class="h3t">
+    <div class="scoreLabel">${img('exam','sm')}היסטוריית מבחנים</div>
+    <h2>המבחנים שלי</h2>
+    <div class="scoreLine">${total?`ממוצע כל המבחנים <b>${average}</b>`:'עוד לא נבחנת'}</div></div>
+    <div class="gwrap">${gauge(rate,0,'אחוז מעבר')}</div>
+    <div class="hstats"><div><b>${total}</b><span>מבחנים</span></div><div class="isRight"><b>${passed}</b><span>עברת</span></div><div class="isWrong"><b>${failed}</b><span>נכשלת</span></div></div></section>
+    ${tracked?`<section class="learnBox">
+      <div class="learnHeading">${img('tgt','sm')}<h3>למידה מטעויות</h3><b>${fixed} מתוך ${tracked}</b></div>
+      <div class="recTrack"><i style="width:${100*fixed/tracked}%"></i></div>
+      <p>כל שאלה שטעית בה או דילגת עליה נספרת פעם אחת, לפי התשובה האחרונה שלך.</p></section>`:''}
+    ${total?`<div class="reviewHead"><h3>כל המבחנים</h3><label class="reviewFilter"><select id="historyFilter" aria-label="סינון מבחנים"><option value="all">הכול (${total})</option><option value="passed">עברתי (${passed})</option><option value="failed">נכשלתי (${failed})</option></select>${pic('down')}</label></div>
+    <div class="records" id="examList"></div><button class="backToScore" id="olderExams">עוד מבחנים ${pic('down')}</button>`:`<section class="learnBox"><p>כאן יישמרו התוצאות שלך ותוכל לבדוק אילו טעויות תיקנת.</p><button id="firstExam" class="btn p">להתחיל מבחן</button></section>`}`;
+  if(!total){byId('firstExam').onclick=()=>start('exam');return}
+  const select=byId('historyFilter'),more=byId('olderExams');
+  select.value=historyUI.filter;
+  function refresh(){
+    const rows=S.hist.map((h,i)=>({h,i})).reverse().filter(({h})=>select.value==='all'||examPassed(h.s,h.n||EXAM_N)===(select.value==='passed'));
+    byId('examList').innerHTML=rows.slice(0,historyUI.limit).map(({h,i})=>historyRow(h,i)).join('')||'<div class="empty">אין מבחנים בסינון הזה</div>';
+    more.hidden=rows.length<=historyUI.limit;
+    bindExamLinks();
+  }
+  select.onchange=()=>{historyUI.filter=select.value;historyUI.limit=10;refresh()};
+  more.onclick=()=>{historyUI.limit+=10;refresh()};
+  refresh();
+}
+function openExam(index){
+  const h=S.hist[index];
+  if(!h)return;
+  if(view==='history')historyUI.top=window.scrollY;
+  else Object.assign(historyUI,{filter:'all',limit:10,top:0});
+  const items=h.rows?.map(([key,ans,ord])=>({id:questionIds.get(key),ans,ord:[...ord].map(Number)}));
+  sess={type:'exam',done:true,entry:h,fromHistory:true,used:h.used,timeUp:h.timeUp,items,filter:h.s<(h.n||EXAM_N)?'missed':'all'};
+  if(!items||items.some(it=>!it.id))return go('summary');
+  go('result');
+}
+function historyNav(h){
+  return `<div class="historyNav"><button id="toHistory">${pic('right')}כל המבחנים</button><time dir="ltr">${esc(h.d)}</time></div>`;
+}
+function renderSummary(){
+  const h=sess.entry,n=h.n||EXAM_N,pass=examPassed(h.s,n);
+  const metrics=Number.isInteger(h.u)?[['isRight',h.s,'נכונות'],['isWrong',h.w,'שגויות'],['isBlank',h.u,'ללא מענה']]:[['isRight',h.s,'נכונות'],['isWrong',n-h.s,'טעויות']];
+  app.innerHTML=historyNav(h)+resultHeader({score:examScore(h.s,n),passed:pass,title:pass?'עברת את המבחן':'לא עברת את המבחן',label:'סיכום מבחן',detail:n+' שאלות',metrics})+
+    `<section class="learnBox"><h3>סיכום בלבד</h3><p>${h.rows?'מאגר השאלות השתנה ולא ניתן לשחזר את המבחן במדויק.':'במבחן הזה נשמרו נתוני הסיכום בלבד. פירוט השאלות זמין במבחנים חדשים.'}</p></section>`;
+  bindExamLinks();
+}
+function learningPanel(h){
+  const p=mistakeSummary(h),past=earlierMistakes(h),repeated=h.rows.filter(([key])=>past.has(key));
+  const improved=repeated.filter(([,ans])=>ans===0).length;
+  const compared=repeated.length?`<p class="comparison">ענית נכון על <b>${improved} מתוך ${repeated.length}</b> שאלות שפספסת במבחנים קודמים.</p>`:'';
+  if(!p.total||(!sess.fromHistory&&!p.fixed&&!p.again))return compared?`<section class="learnBox">${compared}</section>`:'';
+  return `<section class="learnBox">
+    <div class="learnHeading">${img('tgt','sm')}<h3>מאז המבחן</h3><b>${p.fixed} מתוך ${p.total} תוקנו</b></div>
+    <div class="recTrack"><i style="width:${100*p.fixed/p.total}%"></i></div>
+    <div class="learnLegend"><span class="isRight">תיקנת ${p.fixed}</span><span class="isWrong">טעית שוב ${p.again}</span><span>טרם ניסית ${p.waiting}</span></div>
+    <p>לפי התשובה האחרונה בתרגול או במבחן נוסף.</p>
+    ${compared}
+    ${p.fixed+p.again&&p.total>p.fixed?`<button id="retryOpen">תרגול השאלות שנותרו (${p.total-p.fixed}) ${pic('left')}</button>`:''}
+  </section>`;
+}
+function followUp(it){
+  const h=sess.entry,key=questionKeys[it.id];
+  if(!h||it.ans===0)return '';
+  const state=progressState(key,h.at),a=S.attempts?.[key];
+  if(state==='waiting'&&!sess.fromHistory)return '';
+  const text=state==='waiting'?'טרם ניסית שוב':(state==='fixed'?'תיקנת':'טעית שוב')+(a.exam?' במבחן נוסף':' בתרגול');
+  return `<span class="follow ${state}">${text}</span>`;
+}
 function renderStudy(){
   const ids=Object.keys(S.marked).map(Number).sort((a,b)=>a-b);
   app.innerHTML=`<div class="top"><h2>למידת שאלות שמורות</h2><span class="pill">${ids.length}</span>${ids.length?`<button class="btn p" id="pq">לתרגל אותן</button>`:''}</div>
@@ -1825,7 +2270,7 @@ render();
     const snap=await ref.get();
     if(snap.exists){const d=snap.data();const r=upgradeDrive(JSON.parse(d.s||'{}'));
       S.marked=Object.assign({},r.marked,S.marked);S.wrong=Object.assign({},r.wrong,S.wrong);S.seen=Object.assign({},r.seen,S.seen);for(const k in (r.h||{})){const a=r.h[k],b=S.h[k];if(!b||(a.c+a.w)>(b.c+b.w))S.h[k]=a}
-      if((r.hist||[]).length>S.hist.length)S.hist=r.hist;if(!S.pos&&r.pos)S.pos=r.pos;
+      mergeExams(r);if(!S.pos&&r.pos)S.pos=r.pos;
       for(const k in r){if(S[k]===undefined||S[k]===null)S[k]=r[k]}if(r.lb){S.lb=S.lb||{};for(const k in r.lb){const a=r.lb[k],b=S.lb[k];if(!b||((a.n||0)>(b.n||0)))S.lb[k]=a}}}
     cloud=ref;save();if(view==='home')render();
   }catch(e){}
