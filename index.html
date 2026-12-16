@@ -731,8 +731,9 @@ body:has(.practiceDialog[open]){overflow:hidden}
 .helpLinks button{display:flex;align-items:center;justify-content:center;gap:7px;color:#50627e;font-size:14px;font-weight:500;border-radius:13px;padding:0 11px;min-height:42px;min-width:42px}
 .helpLinks button:hover,.helpLinks button:focus-visible{background:#eef4ff;color:#2859ae}
 .helpLinks svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
-.helpLinks button+button svg{color:#526ed1}
-@media(max-width:620px){.helpLinks span{display:none}.helpLinks{gap:2px!important}.helpLinks button{padding:0}.helpLinks svg{width:21px;height:21px}.bar:has(.helpLinks:not([hidden])){gap:6px}.bar:has(.helpLinks:not([hidden])) small{display:none}}
+.helpLinks button{background:#f4f7fd;color:#345787;border:1px solid #dce6f5;white-space:nowrap}
+@media(max-width:620px){.bar:has(.helpLinks:not([hidden])){gap:6px}.bar:has(.helpLinks:not([hidden])) small{display:none}.helpLinks button{font-size:13px;padding:0 9px;gap:5px}}
+@media(max-width:355px){.helpLinks svg{display:none}.bar:has(.helpLinks:not([hidden])){padding-inline:10px}}
 #topics{position:relative;isolation:isolate;overflow:hidden;border-color:#e6edf7;background:linear-gradient(105deg,#f5f9ff,#fff 42%);box-shadow:0 1px 2px #0f1b2d09,0 10px 30px -12px #1a2a4a22;color:#101f38}
 #topics:before{content:"";position:absolute;inset-inline-end:-27px;bottom:-71px;width:146px;height:146px;background:linear-gradient(125deg,#e8e9ff88,#dceeffbb);border-radius:50%;z-index:-1}
 #topics:after{content:"←";margin-inline-start:auto;color:#346de0;font:400 23px/1 Arial}
@@ -748,10 +749,7 @@ body:has(.practiceDialog[open]){overflow:hidden}
 <div class="logo" aria-hidden="true" id="logo"></div>
 <div><h1 id="btitle">נהיגה נכונה</h1><small>תרגול ומבחן על בנק השאלות</small></div>
 <div class="sp"></div>
-<nav class="helpLinks" aria-label="משוב">
-<button data-fb="bug" aria-label="דיווח על באג" title="דיווח על באג"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="7" width="12" height="14" rx="6"/><path d="M9 7a3 3 0 0 1 6 0M8 3l2 2m6-2-2 2M3 7l3 3m15-3-3 3M2 14h4m12 0h4M3 21l4-4m10 0 4 4M12 15v6"/></svg><span>דיווח על באג</span></button>
-<button data-fb="idea" aria-label="רעיון לשיפור" title="רעיון לשיפור"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 20h4m-3 2h2M9 8a3 3 0 0 1 3-3"/></svg><span>רעיון לשיפור</span></button>
-</nav>
+<div class="helpLinks"><button type="button" data-fb="bug"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6l-5 3v-3a4 4 0 0 1-3-4V8a4 4 0 0 1 4-4Z"/><path d="M8 9h8m-8 4h5"/></svg><span>דיווח או הצעה</span></button></div>
 <button class="hbtn" id="home" hidden>לתפריט הראשי</button>
 </div></header>
 <main id="app"><p class="mut">טוען…</p></main>
