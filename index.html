@@ -1029,7 +1029,7 @@ body:has(.practiceDialog[open]){overflow:hidden}
 /* two question banks in one app: "drive" (נהיגה נכונה) and "pub" (רכב ציבורי), each with its own progress */
 const RAW=JSON.parse(document.getElementById('qdata').textContent);
 const Q=RAW.map((r,i)=>({id:i+1,q:r[0],o:r.slice(1)}));
-const EXAM_N=50,PASS_SCORE=70,PASS=Math.ceil(EXAM_N*PASS_SCORE/100),MARK_IN_EXAM=15,EXAM_MIN=90;
+const EXAM_N=50,PASS_SCORE=70,PASS=Math.ceil(EXAM_N*PASS_SCORE/100),EXAM_REVIEW_MAX=15,EXAM_WEAK_TARGET=10,EXAM_MIN=90;
 const examScore=(correct,total=EXAM_N)=>total?Math.round(100*correct/total):0;
 const examPassed=(correct,total=EXAM_N)=>total>0&&correct*100>=PASS_SCORE*total;
 function examStats(items){
@@ -1165,7 +1165,7 @@ function mission(fresh){
 }
 function startPlan(kind){
   let m=mission();if(!m)return;if(m.done&&kind!=='mock')m=mission(true);
-  if(kind==='mock'){start('exam');sess.plan=1;sess.title='מבחן הדמיה מהמסלול';return}
+  if(kind==='mock'){if(!start('exam'))return;sess.plan=1;sess.title='מבחן הדמיה מהמסלול';return}
   const ids=shuffle(m.ids.concat(m.rev));
   if(!ids.length){toast('אין משימות להיום. נתראה מחר!','ok');return}
   sess={type:'practice',mode:'plan',plan:1,title:'המשימה של היום',items:ids.map(id=>({id,ord:order(Q[id-1]),ans:null})),i:0,done:false,filter:'all',end:0};
@@ -1505,6 +1505,109 @@ function icon(n){
 }
 
 document.getElementById('logo').innerHTML=img('vertical_traffic_light','lg');
+// Exam identity is separate from the ID used for saving progress and reviewing answers.
+function examText(text){
+  return text.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+}
+// Reviewed paraphrases in the question bank. Match by wording so reordering the bank is safe.
+const examAliases=new Map();
+for(const variants of [
+  ["מהו הרווח המומלץ בנסיעה מהרכב שלפנים?", "מהו הרווח שמומלץ לשמור מהרכב שלפנים לנסיעה בטוחה?", "מהו המרווח שיש לשמור מהרכב שלפניך?"],
+  ["באיזה מצב רווח של שתי שניות מהרכב שלפנים לא יספיק?", "באיזה מצב רווח של שתי שניות לא יספיק?"],
+  ["מהי ״מהירות סבירה״?", "איזו מהירות מהמתוארות בתשובות היא ״מהירות סבירה״?"],
+  ["מהי ראיית ״מנהרה״?", "מהי ״ראיית מנהרה״, בהקשר של מהירות הנסיעה?", "מהי \"ראיית מנהרה\" בהקשר של מהירות נסיעה?"],
+  ["מהו המשפט הנכון?", "מהו המשפט הנכון המעיד על צריכת הדלק והבלאי ברכב?", "מהו המשפט הנכון על צריכת הדלק והבלאי ברכב?", "סמן את המשפט הנכון:", "בחר את המשפט הנכון:", "איזה משפט נכון?", "איזה משפט נכון מבין המשפטים הבאים?"],
+  ["באיזו מהירות מופרזת רשאי קצין משטרה לפסול רישיון נהיגה מייד, הנהג יוזמן לבית-המשפט ולאחר הרשעה יירשמו לחובתו 10 נקודות?", "באיזו מהירות מופרזת ייפסל מייד רישיונו של נהג על-ידי קצין משטרה, הוא יוזמן לבית-המשפט ולאחר הרשעה יירשמו לחובתו 10 נקודות?"],
+  ["כיצד משפיעה מהירות מופרזת על צריכת הדלק ברכב?", "כיצד משפיעה מהירות הנסיעה על צריכת הדלק ברכב?"],
+  ["מהו ״מרחק תגובה״ בנהיגה?", "מהו מרחק התגובה בנהיגה?", "מהו מרחק תגובה?"],
+  ["מהו מרחק הבלימה של הרכב?", "מרחק הבלימה של רכב הוא המרחק שהוא עובר:", "מהו מרחק הבלימה שהרכב עובר?"],
+  ["מהן הפעולות שבאמצעותן נהג שולט ברכבו?", "מהן הפעולות העיקריות שבאמצעותן שולט הנהג ברכב?"],
+  ["אילו גורמים משפיעים על מרחק העצירה של הרכב?", "מהן הסיבות שיכולות לגרום להתארכות או התקצרות מרחק העצירה של הרכב?"],
+  ["מהו ״מרחק עצירה״?", "מהו ״מרחק עצירה״ של רכב?", "מהו \"מרחק העצירה\" של רכב?", "מהו \"מרחק העצירה\" של הרכב?"],
+  ["מה גורם להסחת דעת מיותרת ומסוכנת בנהיגה?", "מהן הסחות דעת מיותרות ומסוכנות בנהיגה?"],
+  ["האם מותר לעצור או לחנות בשולי דרך בינעירונית שאינה מהירה?", "באיזה מקרה מותר לעצור רכב על שולי דרך בינעירונית שאינה מהירה?"],
+  ["מתי על הנוהג ברכב להציץ באחת ממראות הרכב?", "מתי על נהג הרכב להביט באחת ממראות הרכב?"],
+  ["לאיזה מרחק מאיר בחשכה האור הנמוך ברכב?", "עד כמה מאיר אור הרכב הנמוך בחושך?"],
+  ["לאיזה מרחק מאיר בחשכה האור הגבוה ברכב?", "עד כמה מאיר אור הרכב הגבוה בחושך?"],
+  ["האם נהיגה בחשכה מעייפת יותר?", "האם נהיגה בחושך מעייפת יותר?"],
+  ["מהי מהירות סבירה בחשכה?", "מהי המהירות הסבירה בחושך?"],
+  ["באיזה מקרה עלולה שיחת טלפון ברכב להסיח את דעתו של הנוהג מהנהיגה?", "באיזה מצב שיחת טלפון ברכב עלולה להסיח את דעתו של הנהג מהנהיגה?"],
+  ["כיצד משפיעה מהירות הנסיעה על מרחק הבלימה של רכב?", "כיצד משפיעה המהירות על מרחק הבלימה?", "כיצד משפיעה מהירות על מרחק הבלימה?"],
+  ["מתי יש ללבוש את האפוד הזוהר?", "מתי יש ללבוש אפוד זוהר?"],
+  ["מבין פעולות אלו, איזו היא היעילה ביותר למניעת מתח בנהיגה?", "מבין הפעולות הבאות, איזו פעולה יעילה יותר למניעת מתח בנהיגה?"],
+  ["מהו הקשר בין רווח מהרכב שלפנים לצריכת דלק?", "מהי ההשפעה של שמירת מרווח תקין מהרכב שלפניך בזמן נהיגה על צריכת הדלק ובלאי הרכב?", "מה הקשר בין שמירה על מרווח בטוח מהרכב שלפנינו לבין צריכת הדלק?", "כיצד משפיעה שמירה מרווח בטוח מהרכב שלפנינו במהלך הנהיגה על צריכת הדלק ועל בלאי הרכב?", "כיצד משפיעה שמירה על מרווח בטוח מלפנים במהלך הנהיגה על צריכת הדלק ובלאי הרכב?"],
+  ["מה משפיע על מרחק הבלימה של הרכב?", "אילו גורמים משפיעים על מרחק הבלימה?"],
+  ["שסתום ארבעה-מעגלים במערכת בלמים פנאומטית:", "שסתום הגנה 4 מעגלים במערכת בלמי אוויר:"],
+  ["מהם היתרונות של נהיגה בצד ימין של הכביש?", "מהי החשיבות של נהיגה בצד ימין של הכביש?", "מה היתרון של נהיגה בצד ימין של הכביש?"],
+  ["מהו כוח צנטריפוגלי?", "מהו כוח הצנטריפוגלי?"],
+  ["איזה מהגורמים הבאים עלול לגרום לרכב להחליק?", "איזה מהגורמים הבאים יכול לגרום לרכב להחלקה?"],
+  ["איך נכנסים בצורה נכונה לכביש ללא מוצא?", "כיצד נכון להיכנס לדרך ללא מוצא?"],
+  ["מהי ההשפעה של שמירת מרווח על שדה הראייה של הנהג?", "מה השפעת שמירת מרווח בטוח על שדה הראייה של הנהג?"],
+  ["מדוע יש צורך בקימרון כביש הפוך בפנייה חדה?", "מדוע יש צורך בשיפוע צידי הדרך במהלך פנייה חדה?"],
+  ["מתי על נהג רכב מסחרי שמשקלו עולה על 6,000 ק\"ג לנוח חצי שעה?", "מתי על נהג רכב שמשקלו הכולל עולה על 6,000 ק\"ג לנוח חצי שעה?"],
+  ["על מנת להשלים עקיפה בבטחה, על הנהג העוקף:", "כיצד על נהג הרכב העוקף להתנהג כדי שיוכל להשלים את העקיפה בבטחה?"],
+  ["מהן הסכנות הפוטנציאליות בנהיגה בכביש הררי?", "מהן הסכנות הצפויות בנהיגה בדרך הררית?"],
+  ["מהם הדברים הראשונים שנהג צריך לעשות לאחר הכניסה לרכב ולפני תחילת הנסיעה?", "מהן הפעולות הראשוניות שעל הנהג לבצע לאחר כניסתו לרכב, ולפני תחילת הנסיעה?"],
+  ["הצעד הראשון לפני ביצוע עקיפה הוא:", "מהן הפעולות שיש לבצע לפני ביצוע העקיפה?"],
+  ["מה עליך לעשות כדי לקרר מנוע שהתחמם במהלך הנסיעה?", "מה עליך לעשות כדי לקרר מנוע שהתחמם במהלך נסיעה בדרך הררית?"],
+  ["מה תפקיד מערכת מניעת נעילת גלגלים (ABS) ברכב?", "מה תפקיד מערכת מניעת נעילת גלגלים (ABS)?"]
+]){
+  const canonical=examText(variants[0]);
+  for(const prompt of variants)examAliases.set(examText(prompt),canonical);
+}
+const examGroups=new Map();
+for(const q of Q){
+  const prompt=examText(q.q),key=examAliases.get(prompt)||prompt;
+  if(!examGroups.has(key))examGroups.set(key,[]);
+  examGroups.get(key).push(q.id);
+}
+
+function selectExamIds(){
+  // Rotate across submitted exams, including after a reload. Legacy summaries have no rows.
+  const lastSeen=new Map();
+  let round=0;
+  for(const entry of S.hist){
+    if(!entry.rows)continue;
+    round++;
+    for(const [key] of entry.rows)lastSeen.set(key,round);
+  }
+  const last=id=>lastSeen.get(questionKeys[id])||0;
+  const focus=[],general=[];
+  for(const ids of examGroups.values()){
+    const weak=ids.filter(id=>S.wrong[id]||S.h[id]?.sh);
+    const saved=ids.filter(id=>S.marked[id]);
+    const preferred=weak.length?weak:saved;
+    const options=preferred.length?preferred:ids;
+    const id=options.length===1?options[0]:shuffle(options).sort((a,b)=>last(a)-last(b))[0];
+    const seen=Math.max(...ids.map(last));
+    (preferred.length?focus:general).push({id,seen,weak:weak.length>0});
+  }
+  // Randomize ties, then give unseen and least recently tested questions priority.
+  const rotate=list=>shuffle(list).sort((a,b)=>a.seen-b.seen);
+  const pool=rotate(focus),others=rotate(general);
+  const fresh=pool.filter(x=>!round||x.seen!==round);
+  // The first mistakes may all come from the latest exam. Still practice a subset.
+  const weak=pool.filter(x=>x.weak),dueWeak=fresh.filter(x=>x.weak);
+  const candidates=dueWeak.length||weak.length<2?dueWeak:weak;
+  const saved=fresh.filter(x=>!x.weak);
+  const limit=Math.min(EXAM_REVIEW_MAX,Math.ceil(pool.length/2));
+  const picked=new Set();
+  function add(list,until){
+    for(const item of list){
+      if(picked.size>=until)break;
+      picked.add(item.id);
+    }
+  }
+  const weakLimit=Math.min(EXAM_WEAK_TARGET,Math.ceil(weak.length/2));
+  add(candidates,Math.min(limit,weakLimit));
+  add(saved,Math.min(limit,picked.size+(EXAM_REVIEW_MAX-EXAM_WEAK_TARGET)));
+  add(fresh,limit);
+  add(others,EXAM_N);
+  // If almost the whole bank is bookmarked or needs review, fill only from unused groups.
+  add(pool,EXAM_N);
+  return picked.size===EXAM_N?shuffle([...picked]):null;
+}
+
 function start(m,retain=false){
   if(!retain)Object.assign(browse,{filter:m==='markedq'?'marks':'all',search:'',top:0});
   let ids,type='practice',title;
@@ -1516,13 +1619,13 @@ function start(m,retain=false){
   else if(m==='plan'){return go('plan')}
   else if(m==='known'){ids=shuffle(known());title='חזרה על שאלות שעניתי נכון'}
   else {type='exam';title='מבחן';
-    const mk=shuffle(Object.keys(S.marked).map(Number)).slice(0,MARK_IN_EXAM);
-    const wr=shuffle([...new Set(Object.keys(S.wrong).map(Number).concat(shaky()))].filter(i=>!mk.includes(i))).slice(0,12);
-    const pool=Q.map(q=>q.id).filter(i=>!mk.includes(i)&&!wr.includes(i));let rest=shuffle(pool);
-    ids=shuffle(mk.concat(wr,rest).slice(0,EXAM_N));}
+    ids=selectExamIds();
+    if(!ids){toast('אין מספיק שאלות שונות ליצירת מבחן מלא');return false}
+  }
   const pa=m==='practice'?(S.pa||{}):{};
   sess={type,mode:m,title,items:ids.map(id=>({id,ord:order(Q[id-1]),ans:pa[id]!==undefined?pa[id]:null})),i:m==='practice'?Math.min(S.pos,ids.length-1):0,done:false,filter:'all',end:m==='exam'?Date.now()+EXAM_MIN*6e4:0};
   go('quiz');
+  return true;
 }
 
 function optHTML(q,it,reveal){
