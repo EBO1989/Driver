@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="נהיגה נכונה">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>נהיגה נכונה – תרגול ומבחן</title>
-<meta name="claude:search" content="אפליקציית לימוד לבנק השאלות של קורס נהיגה נכונה בסיסי. אפשר לתרגל את כל השאלות לפי הסדר עם משוב מיידי, לגשת למבחן של 50 שאלות אקראיות עם ציון עובר 30, ולחזור על שאלות שגויות ושמורות. עיצוב נקי בעברית מימין לשמאל, בדומה לאפליקציית תיאוריה או שאלון אמריקאי.">
+<meta name="claude:search" content="אפליקציית לימוד לבנק השאלות של קורס נהיגה נכונה בסיסי. אפשר לתרגל את כל השאלות לפי הסדר עם משוב מיידי, לגשת למבחן של 50 שאלות אקראיות עם ציון עובר 70 מתוך 100, ולחזור על שאלות שגויות ושמורות. עיצוב נקי בעברית מימין לשמאל, בדומה לאפליקציית תיאוריה או שאלון אמריקאי.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -280,6 +280,19 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:44px;border:1px
 .leg{display:flex;gap:12px;flex-wrap:wrap}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:4px;vertical-align:middle}
 /* results */
 .ring{width:150px;height:150px;flex:none}
+.result-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.result-stats .stat{min-width:0}
+.result-stats .stat b{font-size:clamp(24px,6vw,34px)}
+.result-stats .stat span{display:block;margin-top:5px}
+.result-note{font-size:13px;color:var(--mut);margin:12px 0 0;line-height:1.55}
+.result-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:18px}
+.result-actions .btn{width:100%;text-align:center}
+.result-actions .btn.p{background:var(--pri);color:#fff;border-color:var(--pri)}
+.result-summary{flex:1;min-width:145px}
+.result-summary .result-heading{font-size:25px;font-weight:800;margin:0 0 6px}
+.result-summary .result-time{font-size:14px;opacity:.95;margin-top:8px}
+.retry-result{max-width:620px;margin:0 auto}
+.retry-result h2{margin-top:0}
 .ring circle{fill:none;stroke-width:12}
 .ring .bg{stroke:#ffffff40}.ring .fg{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset 1.2s ease}
 .verdict{display:flex;align-items:center;gap:20px;flex-wrap:wrap;animation:up .5s both}
@@ -781,7 +794,14 @@ body:has(.practiceDialog[open]){overflow:hidden}
 /* two question banks in one app: "drive" (נהיגה נכונה) and "pub" (רכב ציבורי), each with its own progress */
 const RAW=JSON.parse(document.getElementById('qdata').textContent);
 const Q=RAW.map((r,i)=>({id:i+1,q:r[0],o:r.slice(1)}));
-const EXAM_N=50,PASS=30,MARK_IN_EXAM=15,EXAM_MIN=90;
+const EXAM_N=50,PASS_SCORE=70,PASS=Math.ceil(EXAM_N*PASS_SCORE/100),MARK_IN_EXAM=15,EXAM_MIN=90;
+const examScore=(correct,total=EXAM_N)=>total?Math.round(100*correct/total):0;
+const examPassed=(correct,total=EXAM_N)=>total>0&&correct*100>=PASS_SCORE*total;
+function examStats(items){
+  const total=items.length,correct=items.filter(x=>x.ans===0).length,unanswered=items.filter(x=>x.ans===null).length;
+  return {total,correct,unanswered,wrong:total-correct-unanswered,missed:total-correct,score:examScore(correct,total),pass:examPassed(correct,total),required:Math.ceil(total*PASS_SCORE/100)};
+}
+const missedIds=items=>items.filter(x=>x.ans!==0).map(x=>x.id);
 const L='אבגדהו';
 const app=document.getElementById('app'),homeBtn=document.getElementById('home');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1002,6 +1022,7 @@ function render(){
   if(view==='topics')return showTopics();if(view==='home')return renderHome();
   if(view==='quiz')return renderQuiz();
   if(view==='result')return renderResult();
+  if(view==='retryResult')return renderRetryResult();
   if(view==='study')return renderStudy();
   if(view==='plan')return renderPlan();
 }
@@ -1073,7 +1094,7 @@ function renderHome(){
   const modes=[
     ['plan','t7','cal','מסלול למידה',pm?(pm.P.left>0?`עוד ${pm.P.left} ימים לסיום. היום: ${pm.ids.length} חדשות ו־${pm.rev.length} חזרות${pm.done?' (הושלם)':''}.`:'היום המבחן. בהצלחה!'):'בחר מתי מסתיים הקורס ונבנה לך תוכנית יומית מבוססת מחקר.',pm?(pm.done?'לצפייה במסלול':'למשימה של היום'):'לבנות מסלול',true],
     ['practice','t1','wheel','מצב תרגול','כל השאלות לפי הסדר, עם וי ירוק או איקס אדום אחרי כל תשובה.',S.pos>0?`להמשיך משאלה ${S.pos+1}`:'להתחיל לתרגל',true],
-    ['exam','t2','clip','מצב מבחן',`${EXAM_N} שאלות אקראיות. ${PASS} נכונות ומעלה – עברת. שאלות שמורות נכנסות בעדיפות.`,'להתחיל מבחן',true],
+    ['exam','t2','clip','מצב מבחן',`${EXAM_N} שאלות · ${EXAM_MIN} דקות · ציון עובר ${PASS_SCORE}/100 (${PASS} נכונות ומעלה). שאלות שמורות נכנסות בעדיפות.`,'להתחיל מבחן',true],
     ['wrong','t3','redo','חזרה על שגויות',w?`${w} שאלות שטעית בהן. תשובה נכונה מוציאה שאלה מהרשימה.`:'אין כרגע שאלות שגויות. כל הכבוד!','לתרגל שגויות',!!w],
     ['markedq','t4','bm','תרגול שמורות',m?`${m} שאלות ששמרת לחזרה, עם משוב מיידי.`:'עוד לא שמרת שאלות. לחץ על "שמור לחזרה" בכל שאלה.','לתרגל שמורות',!!m],
     ['shaky','t6','bolt','שאלות לחיזוק',sk?`${sk} שאלות שענית עליהן פעם נכון ופעם לא. יוצאות אחרי ${NEED} תשובות נכונות בימים שונים.`:'שאלה שתענה עליה פעם נכון ופעם לא נכון תופיע כאן עד שתשלוט בה.','לחזק',!!sk],
@@ -1085,7 +1106,7 @@ function renderHome(){
       <span class="kick">${(()=>{const h=new Date().getHours();return h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב'})()} · ${Q.length} שאלות בבנק</span>
       <h2>המוכנות שלך למבחן</h2>
       <p>המד מראה על כמה שאלות אתה כבר עונה נכון ובביטחון. שאלות שגויות ושאלות לחיזוק מורידות אותו עד שתשלוט בהן.</p>
-      ${S.hist.length?`<div class="lvl">`:''}${(()=>{const L=S.hist[S.hist.length-1];if(!L)return '';const ok=L.s>=PASS;return `<span class="dot" style="background:${ok?'#10b981':'#ef4444'}"></span>מבחן אחרון: <b style="font-weight:700;margin-inline-start:4px;color:${ok?'#059669':'#dc2626'}">${L.s}/${EXAM_N} ${ok?'עברת':'לא עברת'}</b>`})()}${S.hist.length?'</div>':''}
+      ${S.hist.length?`<div class="lvl">`:''}${(()=>{const L=S.hist[S.hist.length-1];if(!L)return '';const ok=examPassed(L.s,L.n||EXAM_N);return `<span class="dot" style="background:${ok?'#10b981':'#ef4444'}"></span>מבחן אחרון: <b style="font-weight:700;margin-inline-start:4px;color:${ok?'#059669':'#dc2626'}">${examScore(L.s,L.n||EXAM_N)}/100 · ${ok?'עברת':'לא עברת'}</b>`})()}${S.hist.length?'</div>':''}
     </div>
     <div class="gwrap">${gauge(pct,ms)}</div>
     ${(()=>{const M=mission();if(!M)return `<button class="pstrip" data-go="plan"><span class="pl1">${img('cal','sm')}<b>מסלול למידה</b><em>עוד לא הגדרת תאריך סיום לקורס</em></span><span class="pgo">להגדרה ←</span></button>`;
@@ -1105,7 +1126,7 @@ function renderHome(){
   <section class="modes">${modes.map(([k,t,ic,h,p,go,on])=>`<button class="mode ${t}" data-m="${k}" ${on?'':'disabled'}><span class="mtop"><span class="ic">${icon(ic)}</span>${meta(k)}</span><h3>${h}</h3><p>${esc(p)}</p>${on?`<span class="go">${go} <span aria-hidden="true">←</span></span>`:''}</button>`).join('')}</section>
   <section class="card histc">
     <h3 style="margin:0 0 4px">מבחנים אחרונים</h3>
-    ${S.hist.length?`<div class="hist">${S.hist.slice(-5).reverse().map(h=>`<div><span>${esc(h.d)}</span><b style="color:${h.s>=PASS?'var(--ok)':'var(--bad)'}">${h.s}/${EXAM_N} · ${h.s>=PASS?'עבר':'נכשל'}</b></div>`).join('')}</div>`:`<p class="mut" style="margin:0">עוד לא נבחנת. כדי לעבור צריך ${PASS} תשובות נכונות מתוך ${EXAM_N}.</p>`}
+    ${S.hist.length?`<div class="hist">${S.hist.slice(-5).reverse().map(h=>`<div><span>${esc(h.d)}</span><b style="color:${examPassed(h.s,h.n||EXAM_N)?'var(--ok)':'var(--bad)'}">${examScore(h.s,h.n||EXAM_N)}/100 · ${h.s}/${h.n||EXAM_N} נכונות · ${examPassed(h.s,h.n||EXAM_N)?'עבר':'לא עבר'}</b></div>`).join('')}</div>`:`<p class="mut" style="margin:0">עוד לא נבחנת. ציון המעבר הוא ${PASS_SCORE}/100, כלומר ${PASS} מתוך ${EXAM_N} תשובות נכונות.</p>`}
   </section>
   <p class="note">ההתקדמות, השמורות והשגויות נשמרות אוטומטית. סדר התשובות מתערבב בכל פעם.</p>`;
   byId('topics').onclick=()=>go('topics');
@@ -1151,7 +1172,7 @@ function confetti(el){
 }
 function meta(k){
   const last=S.hist[S.hist.length-1],best=S.hist.reduce((a,h)=>Math.max(a,h.s),0);
-  const P7=planInfo();const v={plan:[P7?(P7.left>0?`עוד ${P7.left} ימים`:'יום המבחן'):'חדש',P7?Math.min(1,(P7.today-P7.p.start)/P7.T):null],practice:[`${S.pos}/${Q.length}`,S.pos/Q.length],exam:[S.hist.length?`שיא ${best}/${EXAM_N}`:'עוד לא נבחנת',S.hist.length?best/EXAM_N:0],
+  const P7=planInfo();const v={plan:[P7?(P7.left>0?`עוד ${P7.left} ימים`:'יום המבחן'):'חדש',P7?Math.min(1,(P7.today-P7.p.start)/P7.T):null],practice:[`${S.pos}/${Q.length}`,S.pos/Q.length],exam:[S.hist.length?`שיא ${examScore(best)}/100`:'עוד לא נבחנת',S.hist.length?best/EXAM_N:0],
     wrong:[`${cnt(S.wrong)} שאלות`,null],shaky:[`${shaky().length} שאלות`,null],markedq:[`${cnt(S.marked)} שאלות`,null],known:[`${known().length} שאלות`,null],study:[`${cnt(S.marked)} שאלות`,null]}[k];
   return `<span class="mmeta"><b>${v[0]}</b>${v[1]!==null?`<span class="mbar3"><i style="width:${Math.round(v[1]*100)}%"></i></span>`:''}</span>`;
 }
@@ -1430,7 +1451,7 @@ function practiceHTML(s,it,q,reveal,correct,answered,okc,skipped){
  <strong>שאלה ${s.i+1}</strong><span> מתוך ${n}</span>
  <div class="driveMeter"><div style="width:${(s.i+1)*100/n}%"></div></div></div>
  <article>
- ${!full?'<div class="subset">מספר '+q.id+' במאגר '+(s.mode!=='plan'?'<button id="fullList">לכל השאלות</button>':'')+'</div>':''}
+ ${!full?'<div class="subset">מספר '+q.id+' במאגר '+(!['plan','examRetry'].includes(s.mode)?'<button id="fullList">לכל השאלות</button>':'')+'</div>':''}
  <div class="driveTools"><button id="explain" aria-expanded="false" aria-controls="inlineLesson">${pic('book')}במילים פשוטות</button>${markBtn(q.id)}</div>
  <div class="qtext">${esc(q.q)}</div><div id="inlineLesson" hidden></div>
  <div class="opts">${optHTML(q,it,reveal)}</div>
@@ -1438,11 +1459,11 @@ function practiceHTML(s,it,q,reveal,correct,answered,okc,skipped){
  <div class="reason">${esc(XD[q.id-1][1])}</div>${it.note?'<div class="fb info">'+esc(it.note)+'</div>':''}
  ${s.mode!=='plan'?'<button id="again">לנסות שוב ↻</button>':''}`:''}
  <nav><button id="prev" ${s.i===0?'disabled':''}>${pic('right')}הקודמת</button>
- <button id="map">${pic('grid')}${s.mode==='topic'?'לנושאים':marked?'לרשימה':s.mode==='plan'?'שאלות היום':'כל השאלות'}</button>
+ <button id="map">${pic('grid')}${s.mode==='topic'?'לנושאים':marked?'לרשימה':s.mode==='plan'?'שאלות היום':s.mode==='examRetry'?'שאלות החזרה':'כל השאלות'}</button>
  <button id="${last?'end':'next'}">${last?'סיום':'הבאה'}${pic('left')}</button></nav>
  </article></div>
  <div class="driveFoot"><label><input type="checkbox" id="auto" ${S.auto!==false?'checked':''}>מעבר אוטומטי</label>
- ${s.mode==='plan'?'':`<button id="saved">${STAR} שמורות (${cnt(S.marked)})</button>`}</div>
+ ${['plan','examRetry'].includes(s.mode)?'':`<button id="saved">${STAR} שמורות (${cnt(S.marked)})</button>`}</div>
  ${last&&skipped.length?`<div class="skipbox"><b>דילגת על ${skipped.length} שאלות</b><div class="skl">${skipped.map(k=>'<button data-j="'+k+'">'+(k+1)+'</button>').join('')}</div></div>`:''}`
 }
 function bindPractice(s,it,q,answered,okc,reveal){
@@ -1454,8 +1475,8 @@ function bindPractice(s,it,q,answered,okc,reveal){
  }
  $('map').onclick=()=>{
  if(s.mode==='topic'){sess=null;return go('topics')}
- if(s.mode!=='plan')return openDirectory(s.mode==='markedq'&&browse.filter!=='marks'?'marks':null)
- const d=practiceDialog('שאלות היום')
+ if(!['plan','examRetry'].includes(s.mode))return openDirectory(s.mode==='markedq'&&browse.filter!=='marks'?'marks':null)
+ const d=practiceDialog(s.mode==='examRetry'?'שאלות החזרה':'שאלות היום')
  d.querySelector('.contents').innerHTML=s.items.map((item,i)=>'<button class="question" data-day="'+i+'">'+(i+1)+'. '+esc(Q[item.id-1].q)+'</button>').join('')
  d.querySelectorAll('[data-day]').forEach(t=>t.onclick=()=>{s.i=+t.dataset.day;d.close();afterMove()})
  }
@@ -1520,7 +1541,7 @@ function renderQuiz(){
   if($('prev'))$('prev').onclick=()=>move(-1);
   if($('next'))$('next').onclick=()=>move(1);
   if($('skip'))$('skip').onclick=()=>{s.i=jumpTo;afterMove()};
-  if($('end'))$('end').onclick=()=>{clearTimeout(autoT);if(s.mode==='topic'){sess=null;return go('topics')}if(s.mode==='practice'){S.pos=0;S.pa={};save()}if(s.mode==='plan'){if(s.items.every(x=>x.ans!==null))planDayDone();sess=null;return go('plan')}sess=null;go('home')};
+  if($('end'))$('end').onclick=()=>{clearTimeout(autoT);if(s.mode==='examRetry'){return finishRetry()}if(s.mode==='topic'){sess=null;return go('topics')}if(s.mode==='practice'){S.pos=0;S.pa={};save()}if(s.mode==='plan'){if(s.items.every(x=>x.ans!==null))planDayDone();sess=null;return go('plan')}sess=null;go('home')};
   ['finish','finish2'].forEach(f=>{if($(f))$(f).onclick=finish});
   app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{s.i=+b.dataset.j;afterMove()});
   requestAnimationFrame(()=>app.style.minHeight='');
@@ -1581,9 +1602,9 @@ function finish(force){
   document.querySelectorAll('dialog.practiceDialog[open]').forEach(d=>d.close());
   s.done=true;clearInterval(tick);s.timeUp=force===true;s.used=Math.min(EXAM_MIN*6e4,Date.now()-(s.end-EXAM_MIN*6e4));
   s.items.forEach(x=>record(x.id,x.ans===0));
-  const sc=s.items.filter(x=>x.ans===0).length;
+  const stats=examStats(s.items);
   const d=new Date();
-  S.hist.push({d:d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}),s:sc});
+  S.hist.push({d:d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}),s:stats.correct,n:stats.total,w:stats.wrong,u:stats.unanswered,score:stats.score});
   S.hist=S.hist.slice(-30);save();
   go('result');
 }
@@ -1594,26 +1615,61 @@ function reviewCard(it,k){
   <div class="qtext">${esc(q.q)}</div>${xplBtn(q.id)}<div class="opts">${optHTML(q,it,true)}</div></div>`;
 }
 function renderResult(){
-  const s=sess,n=s.items.length,sc=s.items.filter(x=>x.ans===0).length,bad=n-sc,pass=sc>=PASS;
-  const list=s.items.map((x,k)=>[x,k]).filter(([x])=>s.filter==='all'||(s.filter==='bad'&&x.ans!==0)||(s.filter==='ok'&&x.ans===0)||(s.filter==='mark'&&isM(x.id)));
+  const s=sess,{total:n,correct:sc,wrong,unanswered,missed,score,pass,required}=examStats(s.items);
+  const list=s.items.map((x,k)=>[x,k]).filter(([x])=>s.filter==='all'||(s.filter==='bad'&&x.ans!==null&&x.ans!==0)||(s.filter==='unanswered'&&x.ans===null)||(s.filter==='ok'&&x.ans===0)||(s.filter==='mark'&&isM(x.id)));
   app.innerHTML=`
   <section class="res">
-    <div class="verdict ${pass?'pass':'fail'}">${pass?img('trophy','big3'):img('chequered_flag','big3')}<svg class="ring" viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" id="ringfg" cx="75" cy="75" r="62" transform="rotate(-90 75 75)" stroke-dasharray="389.6" stroke-dashoffset="389.6"/><text x="75" y="82" text-anchor="middle" fill="#fff" font-size="34" font-weight="800" font-family="Heebo,Arial">${sc}/${n}</text></svg><div><p style="font-size:24px;font-weight:800;margin:0 0 4px">${pass?'עברת את המבחן!':'נכשלת במבחן'}</p><p>${pass?'כל הכבוד, ממשיכים ככה.':`חסרו ${PASS-sc} תשובות נכונות למעבר (נדרש ${PASS}).`}</p><p style="font-size:15px;opacity:.9;margin-top:6px">${s.timeUp?'הזמן נגמר והמבחן הוגש אוטומטית.':`זמן: ${fmt(s.used)} מתוך ${EXAM_MIN} דקות`}</p></div></div>
-    <div class="card"><div class="stats">
-      <div class="stat"><b style="color:var(--ok)">${sc}</b><span>${V} נכונות</span></div>
-      <div class="stat"><b style="color:var(--bad)">${bad}</b><span>${X} לא נכונות</span></div>
-      <div class="stat"><b>${Math.round(sc/n*100)}%</b><span>ציון</span></div></div>
-      <div class="nav"><button class="btn p" id="again">מבחן חדש</button>${bad?`<button class="btn" id="wr">לתרגל את השגויות</button>`:''}</div>
+    <div class="verdict ${pass?'pass':'fail'}">
+      <svg class="ring" viewBox="0 0 150 150" role="img" aria-label="ציון ${score} מתוך 100"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" id="ringfg" cx="75" cy="75" r="62" transform="rotate(-90 75 75)" stroke-dasharray="389.6" stroke-dashoffset="389.6"/><text x="75" y="81" text-anchor="middle" fill="#fff" font-size="38" font-weight="800" font-family="Heebo,Arial">${score}</text><text x="75" y="102" text-anchor="middle" fill="#fff" font-size="13" font-family="Heebo,Arial">מתוך 100</text></svg>
+      <div class="result-summary"><p class="result-heading">${pass?V+' עברת את המבחן!':X+' לא עברת את המבחן'}</p><p>ציון מעבר: ${PASS_SCORE}/100</p><p>${pass?'כל הכבוד! ענית נכון על לפחות '+required+' שאלות.':'חסרו '+(required-sc)+' תשובות נכונות למעבר.'}</p><p class="result-time">${s.timeUp?'הזמן נגמר והמבחן הוגש אוטומטית.':`זמן: ${fmt(s.used)} מתוך ${EXAM_MIN} דקות`}</p></div>
+    </div>
+    <div class="card"><div class="stats result-stats">
+      <div class="stat"><b style="color:var(--ok)">${sc}<small> / ${n}</small></b><span>${V} תשובות נכונות</span></div>
+      <div class="stat"><b style="color:var(--bad)">${wrong}</b><span>${X} תשובות שגויות</span></div>
+      <div class="stat"><b>${unanswered}</b><span>לא נענו</span></div>
+      <div class="stat"><b style="color:var(--bad)">${missed}</b><span>סה״כ טעויות (כולל ללא מענה)</span></div></div>
+      <p class="result-note">כל שאלה שווה ${100/n} נקודות. שאלה ללא תשובה נחשבת לטעות.</p>
+      <div class="result-actions">${missed?`<button class="btn p" id="wr">תרגול חוזר של ${missed} השאלות מהמבחן</button>`:''}<button class="btn ${missed?'':'p'}" id="again">מבחן חדש</button></div>
     </div>
   </section>
-  <div class="tabs" role="tablist">${[['all','הכול',n],['bad','לא נכונות',bad],['ok','נכונות',sc],['mark','שמורות',s.items.filter(x=>isM(x.id)).length]].map(([f,t,c])=>`<button class="tab ${s.filter===f?'on':''}" data-f="${f}" role="tab" aria-selected="${s.filter===f}">${t} (${c})</button>`).join('')}</div>
+  <div class="tabs" role="tablist">${[['all','הכול',n],['bad','שגויות',wrong],['unanswered','לא נענו',unanswered],['ok','נכונות',sc],['mark','שמורות',s.items.filter(x=>isM(x.id)).length]].map(([f,t,c])=>`<button class="tab ${s.filter===f?'on':''}" data-f="${f}" role="tab" aria-selected="${s.filter===f}">${t} (${c})</button>`).join('')}</div>
   <div id="rlist">${list.length?list.map(([x,k])=>reviewCard(x,k)).join(''):'<div class="empty">אין שאלות בסינון הזה.</div>'}</div>`;
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{s.filter=b.dataset.f;renderResult()});
   bindMarks(app);
   document.getElementById('again').onclick=()=>start('exam');
-  const w=document.getElementById('wr');if(w)w.onclick=()=>start('wrong');
+  const w=document.getElementById('wr');if(w)w.onclick=()=>startExamRetry(s,missedIds(s.items));
   const rf=document.getElementById('ringfg');requestAnimationFrame(()=>requestAnimationFrame(()=>rf.style.strokeDashoffset=389.6*(1-sc/n)));
   if(pass&&!s.cheered){s.cheered=1;confetti()}
+}
+function startExamRetry(sourceExam,ids){
+  clearTimeout(autoT);clearInterval(tick);
+  const unique=[...new Set(ids)].filter(id=>Q[id-1]);
+  if(!unique.length)return;
+  sess={type:'practice',mode:'examRetry',title:'חזרה על טעויות מהמבחן',items:shuffle(unique).map(id=>({id,ord:order(Q[id-1]),ans:null})),i:0,done:false,sourceExam};
+  go('quiz');
+}
+function finishRetry(){
+  const s=sess,pending=s.items.findIndex(x=>x.ans===null);
+  if(pending>=0){s.i=pending;return afterMove()}
+  s.done=true;go('retryResult');
+}
+function renderRetryResult(){
+  const s=sess,remaining=missedIds(s.items),correct=s.items.length-remaining.length;
+  app.innerHTML=`<section class="card retry-result">
+    <h2>${remaining.length?'סיימת את סבב החזרה':'כל הכבוד! תיקנת את כל הטעויות'}</h2>
+    <p class="mut">זהו תרגול חוזר, וציון המבחן המקורי נשאר ללא שינוי.</p>
+    <div class="stats result-stats">
+      <div class="stat"><b style="color:var(--ok)">${correct}</b><span>תשובות נכונות בסבב</span></div>
+      <div class="stat"><b style="color:var(--bad)">${remaining.length}</b><span>שאלות שנותרו לחזרה</span></div>
+    </div>
+    <div class="result-actions">${remaining.length?`<button class="btn p" id="retryRemaining">לתרגל שוב את ${remaining.length} השאלות</button>`:''}
+      <button class="btn ${remaining.length?'':'p'}" id="retryNewExam">למבחן חדש</button>
+      <button class="btn" id="retryBack">חזרה לתוצאות המבחן</button>
+    </div>
+  </section>`;
+  const again=byId('retryRemaining');if(again)again.onclick=()=>startExamRetry(s.sourceExam,remaining);
+  byId('retryNewExam').onclick=()=>start('exam');
+  byId('retryBack').onclick=()=>{sess=s.sourceExam;go('result')};
 }
 function confetti(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
