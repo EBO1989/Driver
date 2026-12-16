@@ -724,6 +724,7 @@ body:has(.practiceDialog[open]){overflow:hidden}
 .tileMeter i{background:var(--accent)}
 @media(max-width:620px){.topicEntry,.tileGrid{gap:10px}.topicEntry button,.tileGrid button{flex-direction:column;align-items:stretch;padding:13px;font-size:16px;border-radius:17px;gap:10px}.topicEntry small{font-size:12px}.tileArt{width:43px;height:43px;border-radius:14px}.tileGrid button{min-height:162px}.tileGrid span{font-size:12px}}
 .topicEntry{grid-template-columns:minmax(0,1fr)!important}.topicEntry button{flex-direction:row!important;align-items:center!important}
+.tophead{background:#fff;border:1px solid #edf1f7;border-radius:22px;padding:20px 20px 16px;margin:4px 0 16px;box-shadow:0 1px 2px #0f1b2d08,0 18px 40px -26px #1e2a4a30}.tophead h2{margin:0 0 6px;font-size:24px;font-weight:700;color:#0f172a}.tophead p{margin:0 0 14px;color:#64748b;font-size:14px;line-height:1.6}.tophead small{display:block;margin-top:8px;color:#94a3b8;font-size:12.5px}.tpbar{height:6px;border-radius:99px;background:#edf1f7;overflow:hidden}.tpbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2f6bff,#22d3ee)}
 </style>
 </head>
 <body>
@@ -1012,14 +1013,17 @@ function startTopic(k){
  Object.assign(browse,{filter:'all',search:'',top:0});go('quiz')
 }
 function showTopics(){
- const arts=[0,1,2,3,4,5,6,7,8];
- app.innerHTML='<section class="subjects"><h2>לימוד לפי נושאים</h2><p>האחוז מציין על כמה שאלות ענית בכל נושא. בכל נושא מתחילים בשאלות שעדיין לא ענית עליהן.</p><div class="tileGrid">'+[-1,...topicNames.map((_,i)=>i)].map(k=>{
- const ids=topicPool(k),done=ids.filter(id=>S.seen[id]).length,pct=Math.round(1000*done/ids.length)/10;
- return '<button data-topic="'+k+'" style="--accent:'+['#285eda','#7a48cd','#137e79','#bc562b','#4267b3','#a33a72'][(k+1)%6]+'">'+tileIcon(k<0?13:arts[k])+'<strong>'+(k<0?'כל החומר בערבוב':topicNames[k])+'</strong><span><b>'+pct+'%</b>'+done+' מתוך '+ids.length+'</span><i class="tileMeter"><i style="width:'+pct+'%"></i></i></button>'
- }).join('')+'</div></section>';
- app.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>startTopic(+b.dataset.topic))
+ const ic=['tacho','bus','eye','lanes','sign','gauge','car','view','shield'],tc=['t2','t4','t6','t1','t3','t7','t2','t8','t6'];
+ const desc=['שעות נהיגה ומנוחה וטכוגרף','אוטובוס, נוסעים ונהיגה ברכב ציבורי','עייפות, אלכוהול והסחות דעת','עקיפה, נתיבים ושינוי נתיב','תמרורים, זכות קדימה וחוקי התנועה','מרחקי תגובה, בלימה ועצירה','מערכות הרכב, בלמים וצמיגים','אורות, לילה, גשם ודרכים קשות','הרגלים, חגורות ומניעת תאונות'];
+ const all=Q.length,seenAll=Q.filter(x=>S.seen[x.id]).length;
+ const card=(k)=>{const ids=topicPool(k),done=ids.filter(id=>S.seen[id]).length,f=ids.length?done/ids.length:0;
+  const t=k<0?'t1':tc[k],name=k<0?'כל החומר בערבוב':topicNames[k],p=k<0?'כל המאגר בסדר אקראי, מכל הנושאים.':desc[k];
+  return `<button class="mode ${t}" data-topic="${k}"><span class="mtop"><span class="ic">${img(k<0?'mix':ic[k])}</span><span class="mmeta"><b>${done}/${ids.length}</b><span class="mbar3"><i style="width:${Math.round(f*100)}%"></i></span></span></span><h3>${name}</h3><p>${p}</p><span class="go">${done?'להמשיך':'להתחיל'} <span aria-hidden="true">←</span></span></button>`};
+ app.innerHTML=`<section class="tophead"><h2>לימוד לפי נושאים</h2><p>בוחרים נושא ומתרגלים רק אותו. בכל נושא מתחילים בשאלות שעוד לא ענית עליהן.</p><div class="tpbar"><i style="width:${Math.round(seenAll/all*100)}%"></i></div><small>ענית על ${seenAll} מתוך ${all} שאלות</small></section>
+ <section class="modes">${[-1,...topicNames.map((_,i)=>i)].map(card).join('')}</section>`;
+ app.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>startTopic(+b.dataset.topic));
+ app.querySelectorAll('.mode').forEach((b,i)=>setTimeout(()=>{b.classList.add('play');setTimeout(()=>b.classList.remove('play'),1600)},300+i*120));
 }
-
 function renderHome(){
   const seen=cnt(S.seen),w=cnt(S.wrong),m=cnt(S.marked),sk=shaky().length,ms=mastered(),pct=Math.round(ms/Q.length*100);
   const pm=mission(),kq=known().length;
@@ -1137,6 +1141,24 @@ const P={
   d:'<path class="kc" d="M16 12H9Q8 26 19 30M48 12H55Q56 26 45 30M32 40V50"/><path class="wf" d="M32 13L34.4 18L39.8 18.6L35.8 22.2L36.9 27.6L32 24.9L27.1 27.6L28.2 22.2L24.2 18.6L29.6 18Z"/>'},
  flag:{c:['#64748b','#cbd5e1'],b:'<circle cx="44" cy="22" r="16"/>',f:'M16 8Q26 2 36 8T56 8V34Q46 40 36 34T16 34Z',
   d:'<path class="kc" d="M14 5V60" style="stroke-width:4"/><path class="wf" opacity=".9" d="M16 10H26V21H16ZM36 10H46V21H36ZM26 21H36V32H26ZM46 21H56V32H46Z" clip-path="none"/>'},
+ mix:{c:['#2f6bff','#7aa7ff'],b:'<circle cx="46" cy="18" r="15"/>',f:'M8 18Q8 8 18 8H46Q56 8 56 18V46Q56 56 46 56H18Q8 56 8 46Z',
+  d:'<path class="w" d="M18 24H24Q30 24 34 32T44 40H48M18 40H24Q28 40 30 37M36 27Q39 24 44 24H48" style="stroke-width:3"/><path class="w" d="M44 19L49 24L44 29M44 35L49 40L44 45" style="stroke-width:3"/>'},
+ tacho:{c:['#7c4dff','#b69bff'],b:'<rect x="34" y="4" width="26" height="26" rx="8"/>',f:'M32 8A24 24 0 1 1 31.99 8Z',
+  d:'<path class="w" d="M32 14V18M50 32H46M32 50V46M14 32H18" style="stroke-width:2.6"/><g class="hand"><path class="w" d="M32 32L41 23" style="stroke-width:3.2"/></g><circle class="wf" cx="32" cy="32" r="3.4"/>'},
+ bus:{c:['#0ea5a0','#5ee0d3'],b:'<circle cx="46" cy="16" r="14"/>',f:'M10 14Q10 6 18 6H46Q54 6 54 14V48H10Z',
+  d:'<path class="w" d="M15 14H49V28H15ZM32 14V28M16 38H21M43 38H48" style="stroke-width:2.4"/><circle class="k" cx="20" cy="51" r="6"/><circle class="k" cx="44" cy="51" r="6"/><circle class="w" cx="20" cy="51" r="2.6" style="stroke-width:2"/><circle class="w" cx="44" cy="51" r="2.6" style="stroke-width:2"/>'},
+ eye:{c:['#f97316','#fdba74'],b:'<circle cx="46" cy="18" r="15"/>',f:'M4 34Q32 4 60 34Q32 62 4 34Z',
+  d:'<circle class="w" cx="32" cy="34" r="9" style="stroke-width:3"/><circle class="wf" cx="32" cy="34" r="3.6"/>'},
+ lanes:{c:['#2f6bff','#7aa7ff'],b:'<circle cx="16" cy="16" r="14"/>',f:'M22 4H42L58 60H6Z',
+  d:'<path class="w" d="M32 10V16M32 24V30M32 38V44M32 52V56" style="stroke-width:3"/><path class="w" d="M44 46V30L38 36M44 30L50 36" style="stroke-width:2.8"/>'},
+ sign:{c:['#e11d74','#f9a8d4'],b:'<rect x="36" y="36" width="24" height="24" rx="7"/>',f:'M32 4L60 32L32 60L4 32Z',
+  d:'<path class="w" d="M32 20V36" style="stroke-width:4.4"/><circle class="wf" cx="32" cy="44" r="3"/>'},
+ gauge:{c:['#2563eb','#93c5fd'],b:'<circle cx="48" cy="16" r="13"/>',f:'M6 46A26 26 0 0 1 58 46Q58 52 52 52H12Q6 52 6 46Z',
+  d:'<path class="w" d="M14 42H17M32 24V27M47 42H50M20 30L22 32M44 30L42 32" style="stroke-width:2.6"/><g class="hand"><path class="w" d="M32 44L42 30" style="stroke-width:3.4"/></g><circle class="wf" cx="32" cy="44" r="3.4"/>'},
+ view:{c:['#0d9488','#5eead4'],b:'<circle cx="16" cy="18" r="14"/>',f:'M30 10Q48 10 52 32Q48 54 30 54Q24 54 24 48V16Q24 10 30 10Z',
+  d:'<path class="w" d="M18 20H6M18 32H4M18 44H6" style="stroke-width:3"/><path class="w" d="M34 22Q42 24 44 32" style="stroke-width:2.6"/>'},
+ shield:{c:['#ea580c','#fdba74'],b:'<circle cx="48" cy="18" r="14"/>',f:'M32 4L56 12V30Q56 50 32 60Q8 50 8 30V12Z',
+  d:'<path class="w ck" d="M21 32L29 40L43 26" style="stroke-width:3.6"/>'},
 };
 let gid=0;
 const GMAP={automobile:'car',stopwatch:'exam',warning:'warn',bullseye:'tgt',bookmark:'sav',open_book:'bk',vertical_traffic_light:'light',fire:'fire',trophy:'trophy',chequered_flag:'flag'};
