@@ -589,6 +589,92 @@ header{background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid #
 .lesson p,.lesson .xb p{font-size:17px;line-height:1.65;margin:0 0 12px;overflow-wrap:anywhere}
 .lesson .xb p{margin:0}.lesson .answer{background:var(--pri2);border:none}
 .lesson .answer p{padding-bottom:12px}.lesson-note{margin:8px 0 16px;padding:8px 12px;border-inline-start:4px solid #df9421;font-size:15px}.lesson p.notice{font-size:15px;border-inline-start:4px solid #df9421;padding-inline-start:10px}
+dialog:has(#rows){width:min(94%,680px);max-height:92dvh;border-radius:24px;overflow:auto;padding:24px}
+dialog:has(#rows) .flex{margin-bottom:0;font-size:18px}
+.practiceDialog .small{color:#637791;font-size:14px;margin-bottom:15px}
+#find{appearance:auto;display:block;width:100%;height:48px;border-radius:13px;padding:0 15px;border:1px solid #dce5f2;background:#f6f8fc;font:inherit;color:inherit;cursor:text}
+#find:before{display:none}
+#filters{display:flex;gap:6px;margin:15px 0}
+#filters button{border-radius:11px;background:#f1f5fb;color:#475e80;font-size:15px;font-weight:530;flex:1;min-height:39px;white-space:nowrap}
+#filters button:nth-child(2){flex:1.42}
+#filters [aria-pressed=true]{background:#265ed4;color:white}
+#rows{overflow:auto;max-height:53dvh;overscroll-behavior:contain;min-height:26dvh}
+.practiceDialog .item{display:flex;align-items:center;border-bottom:1px solid #e6ebf3;padding:3px 8px;gap:10px}
+.practiceDialog .item.current{background:#f2f7ff;border-radius:12px}
+.practiceDialog .question{flex:1;display:block;text-align:right;font-size:17px;font-weight:500;padding:12px 5px;line-height:1.5}
+.practiceDialog .question small{display:block;font-size:13px;color:#587399;margin-bottom:4px}
+.practiceDialog .current small{color:#2459c4}
+.practiceDialog .item [data-save]{width:42px;height:44px;color:#8192ac}
+.practiceDialog .item [aria-pressed=true]{color:#7544ca}.practiceDialog .item [aria-pressed=true] svg{fill:#7544ca}
+.practiceDialog .empty{padding:24px;color:#506680}
+@media(max-width:550px){dialog.practiceDialog:has(#rows){padding:14px}#filters{gap:4px}#filters button{font-size:13px}#find{font-size:14px}.practiceDialog .question{font-size:16px}.practiceDialog .item{gap:0;padding:0 2px}}:root{--star:#7544ca;--starbg:#f1eaff}
+.mark.on,.mark.on:hover,.driveFoot button,.subset,.practiceDialog [data-save][aria-pressed=true]{color:var(--star);background:var(--starbg);border-radius:12px}
+.strip button.f::after{background:var(--star)}
+.mode.t4,.mode.t5{--g:linear-gradient(135deg,#673ac6,#9d75ea);--sh:#7445ca33}
+.mode.t4 .ic svg{color:#7845ce;width:36px;height:36px}
+body.training{background:#f2f5fa;color:#192d49}
+.training header{background:#13294a;color:white;border:0}
+.training .bar{max-width:832px;height:72px}
+.training .bar small,.training .bar .logo{display:none}
+.training .hbtn{background:#ffffff0a;color:white;border-color:#ffffff32;font-size:14px;min-height:38px}
+.training .bar h1{display:flex;gap:10px;align-items:center;font-size:21px;color:white}
+.training .bar h1:before{content:"";width:32px;height:32px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22none%22%20stroke%3D%22%23a8caff%22%20stroke-width%3D%222.7%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2217%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2221%22%20r%3D%223%22/%3E%3Cpath%20d%3D%22M4%2017Q20%2011%2036%2017M4%2019Q17%2019%2017%2036M36%2019Q23%2019%2023%2036%22/%3E%3C/svg%3E") center/contain no-repeat}
+.training main{max-width:800px;width:92%;padding:25px 0}
+.driveCard{border:1px solid #dfe6f1;background:white;border-radius:24px;box-shadow:0 7px 24px #27467508;overflow:hidden}
+.driveCard button,.driveFoot button,.driveFoot label,.practiceDialog button{display:flex;align-items:center;justify-content:center;gap:8px;padding:0}
+.driveCard button:disabled:not(.opt){opacity:.42;cursor:default}
+.driveCard button svg,.driveFoot svg,.practiceDialog svg{width:21px;height:21px;flex:none}
+.driveHero{background:linear-gradient(112deg,#d9e8ff,#f2f7ff 76%);position:relative;padding:22px 30px 24px;isolation:isolate;overflow:hidden}
+.driveHero .land{position:absolute;left:0;bottom:0;width:auto;height:100%;z-index:-1}
+.driveHero button{font-size:14px;color:#31527f;font-weight:500;gap:6px}
+.driveHero button svg{width:17px}
+.driveHero strong{font-size:27px;font-weight:700}.driveHero span{font-size:17px;color:#536a89}
+.driveMeter{height:6px;border-radius:20px;background:#d7e4fa;width:49%;margin-top:10px;overflow:hidden}
+.driveMeter div{height:100%;background:#356cec;border-radius:inherit;min-width:5px}
+.driveCard article{padding:23px 30px 24px}
+.driveTools,.driveFoot,.subset,.practiceDialog .flex{display:flex;align-items:center;justify-content:space-between}
+.driveTools button{font-size:15px;font-weight:500;color:#526784;min-height:39px;padding:7px 12px}
+.driveTools #explain{border-radius:12px;background:#edf4ff;color:#2157bd}
+.driveCard .qtext{font-size:25px;line-height:1.43;font-weight:700;letter-spacing:-.35px;margin:18px 0 21px;text-wrap:pretty}
+.driveCard .opts{display:grid;gap:11px}
+.driveCard .opt{justify-content:flex-start;gap:15px;border-width:1.4px;padding:14px 17px;min-height:70px;border-radius:16px;font-size:18px;line-height:1.48;font-weight:400}
+.driveCard .opt .l{border:0;width:37px;height:37px;font-size:17px}
+.driveCard nav{border-top:1px solid #e7edf6;margin-top:23px;padding-top:20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.driveCard nav button{font-size:16px;font-weight:500;border-radius:14px;height:49px}
+.driveCard #next,.driveCard #end{justify-self:end;background:#285fd6;color:white;width:135px;box-shadow:0 4px 10px #225bd421}
+.driveCard #prev{justify-self:start;padding:0 15px;color:#405877;border:1px solid #dfe6ef}
+.driveCard #map{color:#526887;font-size:15px}
+.driveFoot{margin:18px 4px;color:#5d728e;font-size:14px}
+.driveFoot button{padding:7px 12px}.driveFoot label{cursor:pointer}
+.driveFoot input{appearance:none;background:#cbd5e4;width:37px;height:22px;padding:3px;border-radius:20px;margin:0;cursor:pointer}
+.driveFoot input:before{content:'';display:block;width:16px;height:16px;border-radius:50%;background:white;box-shadow:0 1px 3px #10295428}
+.driveFoot input:checked{background:#3169db}.driveFoot input:checked:before{transform:translateX(-15px)}
+.subset{margin-bottom:12px;padding:8px 12px;font-size:14px}
+#inlineLesson{margin-bottom:18px}#inlineLesson .xs{font-size:16px}
+.reason{line-height:1.65;margin:10px 0;font-size:17px}
+#again{font-weight:500;color:#2157bd;padding:9px 0}
+.practiceDialog{width:min(94%,520px);max-height:90dvh;padding:24px;border:0;border-radius:22px;color:#192d49}
+.practiceDialog::backdrop{background:#10274668;backdrop-filter:blur(3px)}
+body:has(.practiceDialog[open]){overflow:hidden}
+.practiceDialog h3{font-size:21px;margin:0}
+.practiceDialog .flex button{width:38px;height:38px}
+.practiceDialog .metric{padding:10px;border-top:1px solid #edf1f8}
+.practiceDialog .question{display:block;width:100%;text-align:start}
+.practiceDialog #filters [data-filter=marks][aria-pressed=true]{background:var(--star);color:white}
+.practiceDialog #filters [data-filter=marks][aria-pressed=false]{background:var(--starbg);color:var(--star)}
+.practiceDialog .item:has([data-save][aria-pressed=true]) small{color:var(--star)}
+.practiceDialog .item [data-save][aria-pressed=true] svg{fill:var(--star)}
+@media(max-width:580px){
+.training main{width:95%;padding:13px 0}.training .bar{height:60px;padding:9px 12px}.training .bar h1{font-size:18px}
+.driveHero .land{height:auto;width:54%}.driveHero{padding:14px 17px 18px}.driveHero strong{font-size:22px}.driveHero span{font-size:15px}.driveMeter{width:45%;height:5px;margin-top:6px}
+.driveCard article{padding:14px}.driveTools button{font-size:14px;padding:6px 8px;gap:5px}
+.driveCard .qtext{font-size:21px;margin:13px 0 16px}
+.driveCard .opt{font-size:16px;padding:12px 10px;gap:10px;min-height:58px;border-radius:13px}.driveCard .opt .l{width:31px;height:31px}
+.driveCard .opts{gap:9px}.driveCard nav{padding-top:14px;margin-top:17px}
+.driveCard nav button,.driveCard #map{font-size:14px;gap:4px}.driveCard #next,.driveCard #end{width:92px}
+.driveCard #prev{padding:0 7px}.driveCard nav button svg{width:16px}.driveCard{border-radius:19px}.driveFoot{font-size:13px}
+}
+@media(max-width:360px){.driveTools button,.driveCard nav button,.driveCard #map{font-size:13px;padding:5px}.driveCard #next,.driveCard #end{width:75px}.driveCard #map svg{display:none}.training .bar h1:before{display:none}}
 </style>
 </head>
 <body>
@@ -791,6 +877,7 @@ let leaveArmed=false;
 function confirmLeave(){if(leaveArmed){leaveArmed=false;return true}leaveArmed=true;homeBtn.textContent='לחץ שוב ליציאה מהמבחן';setTimeout(()=>{leaveArmed=false;homeBtn.textContent='לתפריט הראשי'},3000);return false}
 
 function render(){
+  document.body.classList.toggle("training",view==="quiz"&&sess?.type==="practice");
   if(view==='home')return renderHome();
   if(view==='quiz')return renderQuiz();
   if(view==='result')return renderResult();
@@ -957,6 +1044,7 @@ function img(k,cls){
 document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient></defs></svg>');
 const IMAP={okc:'okc',cal:'cal',wheel:'automobile',clip:'stopwatch',redo:'warning',bolt:'bullseye',bm:'bookmark',eye:'open_book'};
 function icon(n){
+  if(n==="bm")return STAR;
   if(IMAP[n])return img(IMAP[n]);
   /* duotone illustrated icons, 48x48: soft fill + crisp white lines */
   const F='fill="#fff" fill-opacity=".28"',W='fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
@@ -973,7 +1061,8 @@ function icon(n){
 }
 
 document.getElementById('logo').innerHTML=img('vertical_traffic_light','lg');
-function start(m){
+function start(m,retain=false){
+  if(!retain)Object.assign(browse,{filter:m==='markedq'?'marks':'all',search:'',top:0});
   let ids,type='practice',title;
   if(m==='practice'){ids=Q.map(q=>q.id);title='מצב תרגול'}
   else if(m==='wrong'){ids=shuffle(Object.keys(S.wrong).map(Number));title='חזרה על שגויות'}
@@ -1026,6 +1115,10 @@ function lesson(id,x,preview,dist=''){
 }
 function openXpl(id,preview=false){
   try{clearTimeout(autoT)}catch(e){}const nb=document.querySelector('#next.cd');if(nb)nb.classList.remove('cd');
+  const html=lessonHTML(id,preview);
+  showLesson(html);
+}
+function lessonHTML(id,preview){
   const k=xTopic(id);
   const x=XD[id-1]||['',''];
   const dist=k?`<h3 style="margin-top:18px">מרחק תגובה, בלימה ועצירה</h3><p class="sub">שלושה מרחקים, ולכל אחד כלל משלו</p>
@@ -1034,7 +1127,9 @@ function openXpl(id,preview=false){
   <p class="ex">דוגמה: 30 קמ״ש = 5 מטר. 60 קמ״ש הוא פי 2 במהירות, ולכן 2×2 = פי 4, כלומר 5×4 = 20 מטר</p></div>
   <div class="xb ${k==='stop'?'hl':''}"><b class="t">מרחק עצירה</b><p>הכול ביחד: <b>מרחק תגובה + מרחק בלימה</b>.</p></div>
   <div class="tip"><b>טיפ בלי חישוב, "כפול בכפול":</b> כמה פעמים המהירות גדלה? כופלים את המספר בעצמו. בבלימה פי 2 הופך לפי 4. בתגובה פי 2 נשאר פי 2.<br><b>למה בבלימה פי 4?</b> כשנוסעים פי 2 מהר, בכל שנייה האוטו עובר פי 2 יותר דרך, וגם הבלמים צריכים פי 2 יותר שניות לעצור אותו. 2 × 2 = 4. בזמן התגובה עוד לא בולמים, רק נוסעים, ולכן שם זה רק פי 2.</div>`:'';
-  const html=lesson(id,x,preview,dist);
+  return lesson(id,x,preview,dist);
+}
+function showLesson(html){
   const ov=document.createElement('div');ov.className='xov';ov.innerHTML=html;document.body.appendChild(ov);
   requestAnimationFrame(()=>ov.classList.add('on'));
   const close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),220);document.removeEventListener('keydown',esc_)};
@@ -1044,7 +1139,130 @@ function openXpl(id,preview=false){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-xpl]');if(b)openXpl(+b.dataset.xpl,b.classList.contains("qhelp"))});
 function markBtn(id){return `<button class="mark ${isM(id)?'on':''}" data-mark="${id}" aria-pressed="${isM(id)}">${isM(id)?STAR:STARO}<span>${isM(id)?'שמורה לחזרה':'שמור לחזרה'}</span></button>`}
-function bindMarks(root){root.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{const id=+b.dataset.mark;toggleMark(id);b.outerHTML=markBtn(id);bindMarks(root)})}
+function bindMarks(root){root.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{const id=+b.dataset.mark;toggleMark(id);if(view==='quiz'&&sess?.type==='practice'){clearTimeout(autoT);if(sess.mode==='markedq')syncSaved(sess);renderQuiz();return}b.outerHTML=markBtn(id);bindMarks(root)})}
+
+const pic=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="'+({book:'M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20',save:'M5 21V5Q5 3 7 3H17Q19 3 19 5V21L12 16Z',left:'M20 12H4L10 6M4 12L10 18',right:'M4 12H20L14 6M20 12L14 18',grid:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',swap:'M3 8H21L16 3M21 16H3L8 21',ok:'M4 12L10 18L20 6',no:'M6 6L18 18M6 18L18 6',down:'M6 9L12 15L18 9',chart:'M5 20V13M12 20V4M19 20V9'}[k])+'"/></svg>'
+const byId=id=>document.getElementById(id)
+const browse={filter:'all',search:'',top:0}
+function practiceDialog(title){
+ clearTimeout(autoT)
+ const el=document.createElement('dialog')
+ el.className='practiceDialog'
+ el.setAttribute('aria-label',title)
+ el.innerHTML='<div class="flex"><h3>'+esc(title)+'</h3><button aria-label="סגירה" autofocus>'+pic('no')+'</button></div><div class="contents"></div>'
+ document.body.append(el)
+ el.querySelector('button').onclick=()=>el.close()
+ el.onclose=()=>el.remove()
+ el.showModal()
+ return el
+}
+function openDirectory(filter){
+ const s=sess,cur=s?.items[s.i]?.id
+ if(filter){browse.filter=filter;browse.search='';browse.top=0}
+ const modal=practiceDialog('מאגר השאלות')
+ modal.querySelector('.contents').innerHTML='<div class="small">'+(PUB?'רכב ציבורי':'נהיגה נכונה')+' · '+Q.length+' שאלות</div><input type="search" id="find" placeholder="חיפוש לפי מספר או מילים בשאלה" aria-label="חיפוש שאלות"><div id="filters"></div><div id="rows"></div>'
+ const list=modal.querySelector('#rows'),find=modal.querySelector('#find'),tabs=modal.querySelector('#filters')
+ find.value=browse.search
+ let ids,changed=false
+ function draw(){
+ const term=browse.search.trim(),f=browse.filter
+ tabs.innerHTML=[['all','הכול'],['marks','שמורות ('+cnt(S.marked)+')'],['wrong','שגויות'],['open','לא נענו']].map(([key,label])=>'<button data-filter="'+key+'" aria-pressed="'+(key===f)+'">'+label+'</button>').join('')
+ ids=Q.filter(({id,q})=>(f==='all'||(f==='marks'?isM(id):f==='wrong'?S.wrong[id]:!S.seen[id]))&&(!term||(/^\d+$/.test(term)?id===Number(term):q.includes(term)))).map(q=>q.id)
+ list.innerHTML=ids.map(id=>`<div class="item ${id===cur?'current':''}"><button class="question" data-id="${id}"><small>שאלה ${id}${id===cur?' · כאן עצרת':''}${S.wrong[id]?' · שגויה':S.seen[id]?' · נענתה':''}</small>${esc(Q[id-1].q)}</button><button aria-label="${isM(id)?'הסרת סימון':'סימון'} שאלה ${id}" aria-pressed="${isM(id)}" data-save="${id}">${isM(id)?STAR:STARO}</button></div>`).join('')||'<p class="empty">'+(term?'לא נמצאו שאלות מתאימות':f==='marks'?'אין עדיין שמורות. בחרו ״הכול״ ולחצו על הסימנייה לצד שאלה.':'אין שאלות בסינון הזה')+'</p>'
+ list.scrollTop=browse.top
+ }
+ tabs.onclick=e=>{const t=e.target.closest('[data-filter]');if(t){browse.filter=t.dataset.filter;browse.top=0;draw()}}
+ find.oninput=()=>{browse.search=find.value;browse.top=0;draw()}
+ list.onscroll=()=>{if(modal.open)browse.top=list.scrollTop}
+ list.onclick=e=>{
+ const t=e.target.closest('button');if(!t)return
+ browse.top=list.scrollTop
+ if(t.dataset.save){toggleMark(+t.dataset.save);changed=true;draw();return}
+ const id=+t.dataset.id,f=browse.filter
+ changed=false;list.onscroll=null;modal.close()
+ if(f==='all'){
+   if(s?.mode==='practice'){s.i=id-1;afterMove()}
+   else{S.pos=id-1;save();start('practice',true)}
+   return
+ }
+ const mode={marks:'markedq',wrong:'wrong',open:'unseen'}[f]
+ const title={marks:'תרגול שמורות',wrong:'חזרה על שגויות',open:'שאלות שלא נענו'}[f]
+ const former=new Map(s?.mode===mode?s.items.map(it=>[it.id,it]):[])
+ sess={type:'practice',mode,title,items:ids.map(i=>former.get(i)||{id:i,ord:order(Q[i-1]),ans:null}),i:ids.indexOf(id),done:false,filter:'all'}
+ go('quiz')
+ }
+ modal.addEventListener('close',()=>{if(changed&&sess===s){if(s?.mode==='markedq')syncSaved(s);render()}})
+ draw()
+}
+function syncSaved(s){
+ const id=s.items[s.i].id
+ s.items=s.items.filter(it=>isM(it.id)||it.id===id)
+ s.i=s.items.findIndex(it=>it.id===id)
+}
+function practiceHTML(s,it,q,reveal,correct,answered,okc,skipped){
+ const n=s.items.length,full=s.mode==='practice',marked=s.mode==='markedq',last=s.i===n-1
+ return `<div class="driveCard qcard still" id="qcard">
+ <div class="driveHero"><svg class=land viewBox="0 0 380 130" aria-hidden="true">
+<defs><linearGradient id="mnt" x2="1" y2=".2"><stop stop-color="#97b7ed"/><stop offset="1" stop-color="#dceaff"/></linearGradient><linearGradient id="hill"><stop stop-color="#527fc8"/><stop offset="1" stop-color="#c1d7f9"/></linearGradient><linearGradient id="fade"><stop stop-color="white" offset=".56"/><stop stop-color="black" offset="1"/></linearGradient><mask id="mask"><path fill="url(#fade)" d="M0 0h380v130H0z"/></mask><path id="tree" d="M0 0v-10c-5 0-6-5-4-12l4-18 4 18Q7-10 1-10V0z"/></defs>
+<g mask="url(#mask)"><circle cx="145" cy="58" r="29" fill="#fff9e9"/><g stroke="white" stroke-width="3" stroke-linecap="round"><path d="M36 33h42m-30-6h17m128 16h44m-28-6h14"/></g>
+<path fill="#c2d7f9" d="M0 41L63 70 94 56 160 78 243 41 302 67 347 56 380 79V130H0Z"/>
+<path fill="url(#mnt)" d="M0 56Q54 61 130 85Q186 75 207 66T310 80L380 70V130H0Z"/>
+<path fill="#88abe7" d="M0 76Q70 58 140 89L0 110Z"/>
+<path fill="url(#hill)" d="M0 99Q83 75 148 83Q277 80 380 120V130H0Z"/>
+<path fill="#f5f9ff" d="M148 82C214 88 90 93 211 100Q291 105 350 130H55Q88 104 165 102C60 90 199 89 148 82"/>
+<path fill="#769ae1" d="M150 83C208 90 96 94 201 101Q275 106 322 130H77Q106 104 180 102C65 91 201 90 150 83"/>
+<path fill="none" stroke="white" stroke-width="2.4" d="M178 130l4-10m4-6 4-5m3-4 1-2"/><path fill="none" stroke="white" stroke-width="1" d="M180 101l-9-1m-5-1-7-1m-5-1-5-1"/>
+<g fill="#3863ae"><use href="#tree" transform="translate(25 100) scale(1.62)"/><use href="#tree" transform="translate(45 99) scale(1.05)"/><use href="#tree" transform="translate(60 99) scale(.69)"/></g><g fill="#688fd7"><use href="#tree" transform="translate(234 92) scale(.85)"/><use href="#tree" transform="translate(246 95) scale(1.22)"/><use href="#tree" transform="translate(262 101) scale(.9)"/></g>
+<path fill="#416eb9" d="M0 94Q94 92 132 104Q79 111 52 130H0Z"/><path fill="#315ba5" d="M0 106Q42 105 83 115L49 130H0Z"/>
+<g fill="none" stroke="#6588c6" stroke-width="1.4" stroke-linecap="round"><path d="M92 33q5-1 8 3 3-5 8-5m-2-9q4-1 7 2 2-3 6-4"/></g></g></svg>
+ <button id="scorePanel">${esc(s.title)} ${pic('chart')}</button>
+ <strong>שאלה ${s.i+1}</strong><span> מתוך ${n}</span>
+ <div class="driveMeter"><div style="width:${(s.i+1)*100/n}%"></div></div></div>
+ <article>
+ ${!full?'<div class="subset">מספר '+q.id+' במאגר '+(s.mode!=='plan'?'<button id="fullList">לכל השאלות</button>':'')+'</div>':''}
+ <div class="driveTools"><button id="explain" aria-expanded="false" aria-controls="inlineLesson">${pic('book')}במילים פשוטות</button>${markBtn(q.id)}</div>
+ <div class="qtext">${esc(q.q)}</div><div id="inlineLesson" hidden></div>
+ <div class="opts">${optHTML(q,it,reveal)}</div>
+ ${reveal?`<div class="fb ${correct?'ok':'bad'}">${lessonWarning(q.id)?'הניקוד לפי מפתח המאגר. חשוב לקרוא את ההסתייגות.':correct?'תשובה נכונה!':'התשובה במאגר מסומנת בירוק.'}</div>
+ <div class="reason">${esc(XD[q.id-1][1])}</div>${it.note?'<div class="fb info">'+esc(it.note)+'</div>':''}
+ ${s.mode!=='plan'?'<button id="again">לנסות שוב ↻</button>':''}`:''}
+ <nav><button id="prev" ${s.i===0?'disabled':''}>${pic('right')}הקודמת</button>
+ <button id="map">${pic('grid')}${marked?'לרשימה':s.mode==='plan'?'שאלות היום':'כל השאלות'}</button>
+ <button id="${last?'end':'next'}">${last?'סיום':'הבאה'}${pic('left')}</button></nav>
+ </article></div>
+ <div class="driveFoot"><label><input type="checkbox" id="auto" ${S.auto!==false?'checked':''}>מעבר אוטומטי</label>
+ ${s.mode==='plan'?'':`<button id="saved">${STAR} שמורות (${cnt(S.marked)})</button>`}</div>
+ ${last&&skipped.length?`<div class="skipbox"><b>דילגת על ${skipped.length} שאלות</b><div class="skl">${skipped.map(k=>'<button data-j="'+k+'">'+(k+1)+'</button>').join('')}</div></div>`:''}`
+}
+function bindPractice(s,it,q,answered,okc,reveal){
+ const $=byId
+ $('scorePanel').onclick=()=>{
+ const d=practiceDialog('התרגול הנוכחי')
+ d.querySelector('.contents').innerHTML=[['נענו',answered],['נותרו',s.items.length-answered],['נכונות',okc],['שגויות',answered-okc],['דיוק',answered?Math.round(100*okc/answered)+'%':'—'],['רצף',s.streak||0],['נקודות',s.pts||0]].map(([k,v])=>'<div class="flex metric">'+k+'<b>'+v+'</b></div>').join('')
+ }
+ $('map').onclick=()=>{
+ if(s.mode!=='plan')return openDirectory(s.mode==='markedq'&&browse.filter!=='marks'?'marks':null)
+ const d=practiceDialog('שאלות היום')
+ d.querySelector('.contents').innerHTML=s.items.map((item,i)=>'<button class="question" data-day="'+i+'">'+(i+1)+'. '+esc(Q[item.id-1].q)+'</button>').join('')
+ d.querySelectorAll('[data-day]').forEach(t=>t.onclick=()=>{s.i=+t.dataset.day;d.close();afterMove()})
+ }
+ if($('saved'))$('saved').onclick=()=>openDirectory('marks')
+ if($('fullList'))$('fullList').onclick=()=>openDirectory('all')
+ $('explain').onclick=()=>{
+ clearTimeout(autoT)
+ const box=$('inlineLesson')
+ if(!box.innerHTML){
+ const temp=document.createElement('div')
+ temp.innerHTML=lessonHTML(q.id,!reveal)
+ const el=temp.firstElementChild
+ el.removeAttribute('role');el.removeAttribute('aria-modal');el.querySelector('.sub').remove();el.querySelector('[data-xclose]').remove();box.append(el)
+ }
+ box.hidden=!box.hidden
+ $('explain').setAttribute('aria-expanded',!box.hidden)
+ $('explain').innerHTML=pic('book')+(box.hidden?'במילים פשוטות':'סגירת ההסבר')
+ }
+ if($('again'))$('again').onclick=()=>{clearTimeout(autoT);it.ans=null;it.note='';if(s.mode==='practice'&&S.pa){delete S.pa[it.id];save()}afterMove()}
+}
 
 function renderQuiz(){
   const s=sess,it=s.items[s.i],q=Q[it.id-1],n=s.items.length,exam=s.type==='exam';
@@ -1058,7 +1276,7 @@ function renderQuiz(){
   const correct=it.ans===0;
   const nextOpen=s.items.findIndex((x,k)=>k>s.i&&x.ans===null),firstOpen=s.items.findIndex(x=>x.ans===null);
   const jumpTo=nextOpen>=0?nextOpen:firstOpen;
-  app.innerHTML=`
+  app.innerHTML=!exam?practiceHTML(s,it,q,reveal,correct,answered,okc,skipped):`
   <section class="qhead">
     <div class="qh1">
       <div><span class="kick">${esc(s.title)}</span><div class="qbig">שאלה <b>${s.i+1}</b><small> מתוך ${n}</small></div></div>
@@ -1093,7 +1311,7 @@ function renderQuiz(){
     </div>
   </div>
   ${atEnd&&skipped.length?`<div class="skipbox"><b>דילגת על ${skipped.length} שאלות שעדיין לא ענית עליהן</b><span>לחץ על מספר כדי לחזור אליה:</span><div class="skl">${skipped.map(k=>`<button data-j="${k}">${k+1}</button>`).join('')}</div></div>`:''}
-  <div class="jumpbar"><div class="leg">${exam?`<span><i style="background:var(--pri)"></i>נוכחית</span><span><i style="background:var(--pri2);border:1px solid var(--pri)"></i>נענתה</span>`:`<span><i style="background:var(--ok)"></i>נכונה</span><span><i style="background:var(--bad)"></i>שגויה</span>`}<span><i style="background:var(--skip);border:1px solid var(--skipb)"></i>דילגת</span><span><i style="background:var(--card);border:1px solid var(--line)"></i>לא נענתה</span><span><i style="background:var(--c2)"></i>שמורה</span></div>${exam?`<button class="btn" id="finish2">הגשת המבחן</button>`:''}</div>
+  <div class="jumpbar"><div class="leg">${exam?`<span><i style="background:var(--pri)"></i>נוכחית</span><span><i style="background:var(--pri2);border:1px solid var(--pri)"></i>נענתה</span>`:`<span><i style="background:var(--ok)"></i>נכונה</span><span><i style="background:var(--bad)"></i>שגויה</span>`}<span><i style="background:var(--skip);border:1px solid var(--skipb)"></i>דילגת</span><span><i style="background:var(--card);border:1px solid var(--line)"></i>לא נענתה</span><span><i style="background:var(--star)"></i>שמורה</span></div>${exam?`<button class="btn" id="finish2">הגשת המבחן</button>`:''}</div>
   <div class="jump"><button class="arr" id="sl" aria-label="גלול אחורה"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="strip" id="strip">${s.items.map((x,k)=>{let c='';if(x.ans!==null)c=exam?'a':(x.ans===0?'ok':'bad');else if(x.v&&k!==s.i)c='skip';return `<button class="${c} ${k===s.i?'c':''} ${isM(x.id)?'f':''}" data-j="${k}" aria-label="שאלה ${k+1}">${k+1}</button>`}).join('')}</div><button class="arr" id="sr" aria-label="גלול קדימה"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>`;
   app.querySelectorAll('.opt:not([disabled])').forEach(b=>b.onclick=()=>{
     it.ans=+b.dataset.o;
@@ -1115,6 +1333,7 @@ function renderQuiz(){
   requestAnimationFrame(()=>app.style.minHeight='');
   runTimer();
   const au=$('auto');if(au)au.onchange=()=>{S.auto=au.checked;save()};
+  if(!exam){bindPractice(s,it,q,answered,okc,reveal);return}
   const st=$('strip');
   const cur=st.querySelector('.c');if(cur)st.scrollLeft=cur.offsetLeft-st.clientWidth/2+cur.offsetWidth/2;
   $('sl').onclick=()=>st.scrollBy({left:st.clientWidth*.8,behavior:'smooth'});
@@ -1138,11 +1357,16 @@ function fx(){
     const o=app.querySelector('.opt.ok');if(o){const r=o.getBoundingClientRect(),d=document.createElement('div');d.className='plus';d.textContent='+'+f.g;d.style.left=(r.left+40)+'px';d.style.top=(r.top+window.scrollY)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
     const st=document.getElementById('streak');if(st){st.classList.remove('bump');void st.offsetWidth;st.classList.add('bump')}
     if(MS[s.streak])toast(MS[s.streak],'ok');
-    if(S.auto!==false&&s.i<s.items.length-1){const i0=s.i;autoT=setTimeout(()=>{if(sess===s&&s.i===i0&&view==='quiz')move(1)},1300)}
+    if(S.auto!==false&&s.i<s.items.length-1){const i0=s.i;autoT=setTimeout(()=>{if(sess===s&&s.i===i0&&view==='quiz')move(1)},3800)}
   }else if(S.auto!==false&&s.i<s.items.length-1){const i0=s.i;const nb=document.getElementById('next');if(nb)nb.classList.add('cd');autoT=setTimeout(()=>{if(sess===s&&s.i===i0&&view==='quiz')move(1)},2600)}
 }
-function move(d){clearTimeout(autoT);sess.i=Math.max(0,Math.min(sess.items.length-1,sess.i+d));afterMove()}
-function afterMove(){{const it=sess.items[sess.i];if(it&&it.ans===null&&!sess.done)it.ord=order(Q[it.id-1])}if(sess.mode==='practice'){S.pos=sess.i;save()}renderQuiz();const c=app.querySelector('.qcard'),r=c.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)window.scrollTo({top:window.scrollY+r.top-80,behavior:'smooth'})}
+function move(d){clearTimeout(autoT);
+  if(sess.mode==='markedq'&&!isM(sess.items[sess.i].id)){
+    sess.items.splice(sess.i,1);if(!sess.items.length){sess=null;return go('home')}
+    sess.i=Math.min(sess.items.length-1,Math.max(0,sess.i+(d<0?-1:0)));return afterMove()
+  }
+  sess.i=Math.max(0,Math.min(sess.items.length-1,sess.i+d));afterMove()}
+function afterMove(){{const it=sess.items[sess.i];if(it&&it.ans===null&&!sess.done)it.ord=order(Q[it.id-1])}if(sess.mode==='practice'){S.pos=sess.i;save()}renderQuiz();if(sess.type==='practice'){window.scrollTo(0,0);return}const c=app.querySelector('.qcard'),r=c.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)window.scrollTo({top:window.scrollY+r.top-80,behavior:'smooth'})}
 
 let finArmed=false;
 function finish(force){
