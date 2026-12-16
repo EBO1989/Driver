@@ -1010,6 +1010,33 @@ body:has(.practiceDialog[open]){overflow:hidden}
  .withDial .snapExam{padding:10px}
  .withDial .snapHint{font-size:12px}
 }
+.knowledgePanel{margin:0 0 14px;padding:14px 18px;border-radius:19px;border:1px solid #e0e9fa;background:linear-gradient(120deg,#f3faff,#fff 60%,#f6f6ff);box-shadow:0 8px 20px -15px #19376726}
+.knowledgeHead{display:flex;align-items:center;gap:8px;line-height:1.3}
+.knowledgeHead .gi{width:29px;height:29px}
+.knowledgeHead h3{margin:0;color:#192d49;font-size:17px;font-weight:700}
+.knowledgeHead b{margin-right:auto;color:#275bb7;font-size:23px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.knowledgeTrack{background:#e4ecf8;border-radius:10px;overflow:hidden;height:7px;margin:10px 0 8px}
+.knowledgeTrack i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#20c9b1,#35b4fc 48%,#7668f1)}
+.knowledgeCount{font-size:14px;color:#334d70}
+.knowledgeNote{font-size:12px;line-height:1.5;color:#586d89;margin-top:2px}
+.examGlass .knowledgePanel{margin:9px 0 2px;background:#ffffffb8;border:1px solid #fff;box-shadow:0 3px 13px #29487c0b;padding:11px 14px;border-radius:16px}
+.examGlass .knowledgeHead h3{font-size:16px}
+.examGlass .knowledgeHead b{font-size:21px}
+.examGlass .knowledgeTrack{margin:8px 0 6px}
+.examGlass .knowledgeNote{display:none}
+.examLine .bankLabel{color:#2359a5;font-weight:600;white-space:nowrap}
+@media(min-width:640px){
+ .withDial .knowledgePanel{grid-column:2}
+ .withDial .dialArea{grid-row:2/6}
+}
+@media(max-width:365px){
+ .knowledgePanel,.examGlass .knowledgePanel{padding:11px 12px}
+ .knowledgeHead{gap:5px}.knowledgeHead .gi{width:24px;height:24px}
+ .knowledgeHead h3,.examGlass .knowledgeHead h3{font-size:15px}
+ .knowledgeHead b,.examGlass .knowledgeHead b{font-size:19px}
+ .knowledgeCount{font-size:13px}
+ .examLine .examTitle{display:none}
+}
 </style>
 </head>
 <body>
@@ -1231,7 +1258,7 @@ function renderPlan(){
     const back=document.createElement('button');back.className='lnk';back.textContent='ביטול, חזרה למסלול הקיים';back.onclick=()=>{S.plan=old;renderPlan()};app.querySelector('.plan-setup').appendChild(back)};
 }
 
-const known=()=>Object.keys(S.h).filter(k=>S.h[k].c>0).map(Number);
+const known=()=>Q.filter(q=>S.h[q.id]?.c>0).map(q=>q.id);
 const shaky=()=>Object.keys(S.h).filter(k=>S.h[k].sh).map(Number);
 const mastered=()=>Object.keys(S.h).filter(k=>S.h[k].last&&!S.h[k].sh).length;
 const cnt=o=>Object.keys(o).length;
@@ -1855,7 +1882,7 @@ function renderQuiz(){
   const jumpTo=nextOpen>=0?nextOpen:firstOpen;
   app.innerHTML=!exam?practiceHTML(s,it,q,reveal,correct,answered,okc,skipped):`
 <div class="examHead">
- <div class="examLine"><div><small>מצב מבחן</small><div><strong>שאלה ${s.i+1}</strong> מתוך ${n}</div></div>
+ <div class="examLine"><div><small><span class="examTitle">מצב מבחן · </span><span class="bankLabel">ידע במאגר <bdi dir="ltr">${bankKnowledge().percent}%</bdi></span></small><div><strong>שאלה ${s.i+1}</strong> מתוך ${n}</div></div>
  <div id="tmr" role="timer"><svg viewBox="0 0 40 40" fill="none" stroke-width="3"><circle cx="20" cy="20" r="17" stroke="currentColor" opacity=".14"/><circle id="dial" cx="20" cy="20" r="17" stroke="currentColor" pathLength="100" transform="rotate(-90 20 20)" stroke-linecap="round"/><path d="M20 10V20L26 24" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg><div><small>זמן שנותר</small><b dir="ltr" id="tmrv">${fmt(s.end-Date.now())}</b></div></div></div>
  <div class="driveMeter"><div style="width:${answered/n*100}%"></div></div>
  <div class="examLine tally"><span>נענו ${answered} מתוך ${n}</span><b>${left?'נותרו למענה '+left:'ענית על כל השאלות'}</b></div>
@@ -1980,7 +2007,7 @@ function renderResult(){
   const extra=pass?'':gap===1?'חסרה תשובה נכונה אחת למעבר':`חסרו ${gap} תשובות נכונות למעבר`;
   const label=s.timeUp?'הזמן הסתיים':'משך המבחן <bdi dir="ltr">'+fmt(s.used)+'</bdi>';
   app.innerHTML=historyNav(s.entry)+resultHeader({score,passed:pass,title:pass?'עברת את המבחן!':'לא עברת את המבחן',label,detail,extra,
-    metrics:[['isRight',correct,'נכונות'],['isWrong',wrong,'שגויות'],['isBlank',unanswered,'ללא מענה']]})+learningPanel(s.entry)+`
+    metrics:[['isRight',correct,'נכונות'],['isWrong',wrong,'שגויות'],['isBlank',unanswered,'ללא מענה']]})+knowledgePanel()+learningPanel(s.entry)+`
     <div class="resultChoices">
       ${missed?resultChoice('wr','חזרה על טעויות',repeatLabel(missed)):''}
       ${resultChoice('newExam','מבחן חדש',`${EXAM_N} שאלות · ${EXAM_MIN} דקות`,true)}
@@ -2035,7 +2062,7 @@ function renderRetryResult(){
   const original=examStats(s.sourceExam.items).score;
   app.innerHTML=resultHeader({score:examScore(correct,s.items.length),passed:!remaining.length,retry:true,
     label:'תרגול חוזר',title:remaining.length?'סיימת את הסבב':'תיקנת את כל הטעויות!',
-    detail:`ציון המבחן נשאר <b>${original}</b>`,metrics:[['isRight',correct,'נכונות בסבב'],['isWrong',remaining.length,'נותרו לחזרה']]})+`
+    detail:`ציון המבחן נשאר <b>${original}</b>`,metrics:[['isRight',correct,'נכונות בסבב'],['isWrong',remaining.length,'נותרו לחזרה']]})+knowledgePanel()+`
     <div class="resultChoices">
       ${remaining.length?resultChoice('retryRemaining','סבב נוסף',repeatLabel(remaining.length)):''}
       ${resultChoice('retryNewExam','מבחן חדש',`${EXAM_N} שאלות · ${EXAM_MIN} דקות`,true)}
@@ -2238,9 +2265,23 @@ function readinessDetails(r){
     </div>
   </details>`;
 }
+// Practice and submitted exams both call record(). Count each current bank ID once.
+function bankKnowledge(){
+  const correct=known().length,total=Q.length;
+  return {correct,total,percent:total?Math.round(1000*correct/total)/10:0};
+}
+function knowledgePanel(){
+  const {correct,total,percent}=bankKnowledge();
+  return `<section class="knowledgePanel" aria-label="אחוז הידע במאגר">
+    <div class="knowledgeHead">${img('gauge','sm')}<h3>הידע שלי במאגר</h3><b dir="ltr">${percent}%</b></div>
+    <div class="knowledgeTrack" aria-hidden="true"><i style="width:${percent}%"></i></div>
+    <div class="knowledgeCount">ענית נכון על <b>${correct} מתוך ${total}</b> שאלות</div>
+    <div class="knowledgeNote">כל שאלה נספרת פעם אחת במבחנים ובתרגולים יחד.</div>
+  </section>`;
+}
 function homeExams(){
   const {total,passed,failed}=historyTotals(),r=readiness();
-  if(!r)return `<section class="recentExams examGlass emptyGlass"><button class="examAnchor" id="showHistory">${chartIcon()}<strong>המבחנים שלי<small>מד המוכנות יופיע אחרי המבחן הראשון</small></strong><span><i>←</i></span></button><div class="firstLine">ציון עובר ${PASS_SCORE} · ${PASS} תשובות נכונות מתוך ${EXAM_N}</div></section>`;
+  if(!r)return `<section class="recentExams examGlass emptyGlass"><button class="examAnchor" id="showHistory">${chartIcon()}<strong>המבחנים שלי<small>מד המוכנות יופיע אחרי המבחן הראשון</small></strong><span><i>←</i></span></button><div class="firstLine">ציון עובר ${PASS_SCORE} · ${PASS} תשובות נכונות מתוך ${EXAM_N}</div>${knowledgePanel()}</section>`;
   const [level,tone,accent]=r.band;
   const avgLabel=r.count===1?'ממוצע':r.count===5?'ממוצע 5 אחרונים':'ממוצע '+r.count+' אחרונים';
   return `<section class="recentExams examGlass withDial" style="--level:${tone};--marker:${accent}">
@@ -2255,6 +2296,7 @@ function homeExams(){
       <div class="readyGauge">${readinessDial(r.value)}<strong>${level}</strong></div>
     </div>
     ${r.count<5?`<div class="early">הערכה ראשונית · ${r.count} מתוך 5 מבחנים${r.raw>84?' · תקרה של 84%':''}</div>`:''}
+    ${knowledgePanel()}
     <button id="readyTip">${img('bk','sm')}<span>${esc(readinessTip(r).label)}</span>${pic('left')}</button>
     <div class="snapExams">${S.hist.slice(-2).reverse().map((h,i)=>resultTile(h,total-i-1)).join('')}</div>
     <p class="readyWarning">הערכה סטטיסטית בלבד. אין בה הבטחה למעבר במבחן.</p>
@@ -2282,6 +2324,7 @@ function renderHistory(){
     <div class="scoreLine">${total?`ממוצע כל המבחנים <b>${average}</b>`:'עוד לא נבחנת'}</div></div>
     <div class="gwrap">${gauge(rate,0,'אחוז מעבר')}</div>
     <div class="hstats"><div><b>${total}</b><span>מבחנים</span></div><div class="isRight"><b>${passed}</b><span>עברת</span></div><div class="isWrong"><b>${failed}</b><span>נכשלת</span></div></div></section>
+    ${knowledgePanel()}
     ${tracked?`<section class="learnBox">
       <div class="learnHeading">${img('tgt','sm')}<h3>למידה מטעויות</h3><b>${fixed} מתוך ${tracked}</b></div>
       <div class="recTrack"><i style="width:${100*fixed/tracked}%"></i></div>
@@ -2317,7 +2360,7 @@ function historyNav(h){
 function renderSummary(){
   const h=sess.entry,n=h.n||EXAM_N,pass=examPassed(h.s,n);
   const metrics=Number.isInteger(h.u)?[['isRight',h.s,'נכונות'],['isWrong',h.w,'שגויות'],['isBlank',h.u,'ללא מענה']]:[['isRight',h.s,'נכונות'],['isWrong',n-h.s,'טעויות']];
-  app.innerHTML=historyNav(h)+resultHeader({score:examScore(h.s,n),passed:pass,title:pass?'עברת את המבחן':'לא עברת את המבחן',label:'סיכום מבחן',detail:n+' שאלות',metrics})+
+  app.innerHTML=historyNav(h)+resultHeader({score:examScore(h.s,n),passed:pass,title:pass?'עברת את המבחן':'לא עברת את המבחן',label:'סיכום מבחן',detail:n+' שאלות',metrics})+knowledgePanel()+
     `<section class="learnBox"><h3>סיכום בלבד</h3><p>${h.rows?'מאגר השאלות השתנה ולא ניתן לשחזר את המבחן במדויק.':'במבחן הזה נשמרו נתוני הסיכום בלבד. פירוט השאלות זמין במבחנים חדשים.'}</p></section>`;
   bindExamLinks();
 }
