@@ -1268,7 +1268,7 @@ function lessonHTML(id,preview){
   <div class="tip"><b>טיפ בלי חישוב, "כפול בכפול":</b> כמה פעמים המהירות גדלה? כופלים את המספר בעצמו. בבלימה פי 2 הופך לפי 4. בתגובה פי 2 נשאר פי 2.<br><b>למה בבלימה פי 4?</b> כשנוסעים פי 2 מהר, בכל שנייה האוטו עובר פי 2 יותר דרך, וגם הבלמים צריכים פי 2 יותר שניות לעצור אותו. 2 × 2 = 4. בזמן התגובה עוד לא בולמים, רק נוסעים, ולכן שם זה רק פי 2.</div>`:'';
   return lesson(id,x,preview,dist);
 }
-const FEEDBACK_URL='';/* Google Apps Script web app URL that opens a GitHub issue */
+const FEEDBACK_URL='https://formsubmit.co/ajax/Efi28.10.89@gmail.com';/* FormSubmit: reports arrive by email, no sign-up for users */
 function openFeedback(kind,qid){
   try{clearTimeout(autoT)}catch(e){}
   const K={bug:'באג',idea:'רעיון לשיפור',q:'טעות בשאלה'};kind=kind||'bug';
@@ -1279,23 +1279,22 @@ function openFeedback(kind,qid){
   ${qq?`<label class="fbq"><input type="checkbox" id="fbq" checked> לצרף את שאלה ${qid}: ${esc(qq.q.slice(0,70))}${qq.q.length>70?'…':''}</label>`:''}
   <textarea id="fbtext" rows="5" placeholder="מה קרה? מה היית רוצה שיהיה אחרת?"></textarea>
   <input id="fbhp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-  <button class="btn p cls" id="fbsend">${FEEDBACK_URL?'שליחה':'שליחה ל-GitHub'}</button>
-  ${FEEDBACK_URL?'<p class="fbn">לא צריך הרשמה. הדיווח נשלח ישירות למפתח. <button type="button" id="fbcopy">העתקת הדיווח</button></p>':'<p class="fbn">השליחה פותחת את GitHub עם הדיווח מוכן. <button type="button" id="fbcopy">העתקת הדיווח</button></p>'}
+  <button class="btn p cls" id="fbsend">שליחה</button>
+  <p class="fbn">בלי הרשמה ובלי למלא פרטים. הדיווח נשלח ישירות למפתח.</p>
   <button class="btn cls" data-xclose>ביטול</button></div>`);
   const ov=document.querySelector('.xov:last-of-type');let k=kind;
   ov.querySelectorAll('.fbt button').forEach(b=>b.onclick=()=>{k=b.dataset.k;ov.querySelectorAll('.fbt button').forEach(x=>x.classList.toggle('on',x===b))});
   const ta=ov.querySelector('#fbtext');setTimeout(()=>ta.focus(),250);
   const build=()=>{const t=ta.value.trim(),inc=qq&&ov.querySelector('#fbq')?.checked;
     const title=`[${K[k]}] ${(t.split('\n')[0]||(inc?'שאלה '+qid:K[k])).slice(0,70)}`;
-    const body=`**סוג:** ${K[k]}\n\n**תיאור:**\n${t||'(לא נכתב)'}\n`+(inc?`\n**שאלה ${qid}:** ${qq.q}\n**התשובה במאגר:** ${qq.o[0]}\n`:'')+`\n---\nמסך: ${view||''} · ${new Date().toLocaleString('he-IL')}\n${navigator.userAgent}`;
+    const body=`סוג: ${K[k]}\n\nתיאור:\n${t||'(לא נכתב)'}\n`+(inc?`\nשאלה ${qid}: ${qq.q}\nהתשובה במאגר: ${qq.o[0]}\n`:'')+`\n---\nמסך: ${view||''} · ${new Date().toLocaleString('he-IL')}\n${navigator.userAgent}`;
     return {title,body}};
   ov.querySelector('#fbsend').onclick=async e=>{const {title,body}=build();if(!ta.value.trim()){ta.classList.add('err');ta.focus();return}
-    if(!FEEDBACK_URL){window.open('https://github.com/EBO1989/Driver/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body),'_blank','noopener');return}
     const btn=e.currentTarget;btn.disabled=true;btn.textContent='שולח…';
-    try{const r=await fetch(FEEDBACK_URL,{method:'POST',body:JSON.stringify({title,body,hp:ov.querySelector('#fbhp').value})});const j=await r.json();if(!j.ok)throw 0;
+    try{const r=await fetch(FEEDBACK_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'נהיגה נכונה · '+title,_template:'box',_honey:ov.querySelector('#fbhp').value,'סוג':K[k],'דיווח':body})});
+      const j=await r.json();if(String(j.success)!=='true')throw 0;
       ov.querySelector('.xs').innerHTML='<h3>תודה! הדיווח נשלח ✓</h3><p class="sub">קיבלנו את הדיווח ונבדוק אותו בהקדם.</p><button class="btn p cls" data-xclose>סגירה</button>'}
     catch(_){btn.disabled=false;btn.textContent='לא נשלח, לנסות שוב'}};
-  ov.querySelector('#fbcopy').onclick=async e=>{const {title,body}=build();try{await navigator.clipboard.writeText(title+'\n\n'+body);e.target.textContent='הועתק ✓'}catch(_){e.target.textContent='לא הצלחתי להעתיק'}};
 }
 function showLesson(html){
   const ov=document.createElement('div');ov.className='xov';ov.innerHTML=html;document.body.appendChild(ov);
