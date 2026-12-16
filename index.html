@@ -723,6 +723,7 @@ body:has(.practiceDialog[open]){overflow:hidden}
 .tileMeter,.tileMeter i{display:block;height:6px;border-radius:8px;background:#e8eff8}
 .tileMeter i{background:var(--accent)}
 @media(max-width:620px){.topicEntry,.tileGrid{gap:10px}.topicEntry button,.tileGrid button{flex-direction:column;align-items:stretch;padding:13px;font-size:16px;border-radius:17px;gap:10px}.topicEntry small{font-size:12px}.tileArt{width:43px;height:43px;border-radius:14px}.tileGrid button{min-height:162px}.tileGrid span{font-size:12px}}
+.topicEntry{grid-template-columns:minmax(0,1fr)!important}.topicEntry button{flex-direction:row!important;align-items:center!important}
 </style>
 </head>
 <body>
@@ -1050,14 +1051,14 @@ function renderHome(){
       <div><b data-n="${m}">0</b><span>שמורות</span></div>
     </div>
   </section>
-  <div class="topicEntry"><button id="topics">${tileIcon(1)}<span>לימוד לפי נושאים<small>בחירת נושא ומעקב התקדמות</small></span></button><button id="mix">${tileIcon(13)}<span>תרגול מעורבב<small>כל המאגר בסדר אקראי</small></span></button></div>
+  <div class="topicEntry"><button id="topics">${tileIcon(1)}<span>לימוד לפי נושאים<small>בחירת נושא ומעקב התקדמות</small></span></button></div>
   <section class="modes">${modes.map(([k,t,ic,h,p,go,on])=>`<button class="mode ${t}" data-m="${k}" ${on?'':'disabled'}><span class="mtop"><span class="ic">${icon(ic)}</span>${meta(k)}</span><h3>${h}</h3><p>${esc(p)}</p>${on?`<span class="go">${go} <span aria-hidden="true">←</span></span>`:''}</button>`).join('')}</section>
   <section class="card histc">
     <h3 style="margin:0 0 4px">מבחנים אחרונים</h3>
     ${S.hist.length?`<div class="hist">${S.hist.slice(-5).reverse().map(h=>`<div><span>${esc(h.d)}</span><b style="color:${h.s>=PASS?'var(--ok)':'var(--bad)'}">${h.s}/${EXAM_N} · ${h.s>=PASS?'עבר':'נכשל'}</b></div>`).join('')}</div>`:`<p class="mut" style="margin:0">עוד לא נבחנת. כדי לעבור צריך ${PASS} תשובות נכונות מתוך ${EXAM_N}.</p>`}
   </section>
   <p class="note">ההתקדמות, השמורות והשגויות נשמרות אוטומטית. סדר התשובות מתערבב בכל פעם.</p>`;
-  byId('topics').onclick=()=>go('topics');byId('mix').onclick=()=>startTopic(-1);
+  byId('topics').onclick=()=>go('topics');
   app.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(b.dataset.m));
   app.querySelectorAll('[data-go=plan]').forEach(b=>b.onclick=()=>go('plan'));
   countUp();
