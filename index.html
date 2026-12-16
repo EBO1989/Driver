@@ -725,6 +725,7 @@ body:has(.practiceDialog[open]){overflow:hidden}
 @media(max-width:620px){.topicEntry,.tileGrid{gap:10px}.topicEntry button,.tileGrid button{flex-direction:column;align-items:stretch;padding:13px;font-size:16px;border-radius:17px;gap:10px}.topicEntry small{font-size:12px}.tileArt{width:43px;height:43px;border-radius:14px}.tileGrid button{min-height:162px}.tileGrid span{font-size:12px}}
 .topicEntry{grid-template-columns:minmax(0,1fr)!important}.topicEntry button{flex-direction:row!important;align-items:center!important}
 .tophead{background:#fff;border:1px solid #edf1f7;border-radius:22px;padding:20px 20px 16px;margin:4px 0 16px;box-shadow:0 1px 2px #0f1b2d08,0 18px 40px -26px #1e2a4a30}.tophead h2{margin:0 0 6px;font-size:24px;font-weight:700;color:#0f172a}.tophead p{margin:0 0 14px;color:#64748b;font-size:14px;line-height:1.6}.tophead small{display:block;margin-top:8px;color:#94a3b8;font-size:12.5px}.tpbar{height:6px;border-radius:99px;background:#edf1f7;overflow:hidden}.tpbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2f6bff,#22d3ee)}
+.fbhome{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #edf1f7;border-radius:22px;padding:16px 18px;margin:16px 0 0;box-shadow:0 1px 2px #0f1b2d08,0 18px 40px -26px #1e2a4a30}.fbhome b{display:block;font-size:16px;color:#0f172a}.fbhome span{font-size:13px;color:#64748b}.fbb{display:flex;gap:8px;flex-wrap:wrap}.fbb button{font:inherit;font-size:14px;font-weight:600;border-radius:12px;padding:9px 14px;min-height:42px;border:1px solid #e4e9f2;background:#f8fafc;color:#334155;cursor:pointer}.fbb button:first-child{color:#c0392b;background:#fdecec;border-color:#fbd0d0}.fbb button:last-child{color:#2f6bff;background:#eaf1ff;border-color:#cfdcff}.fbsmall{font:inherit;font-size:13.5px;color:#64748b;background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px 4px}.fbk h3{margin:0 0 4px}.fbt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.fbt button{font:inherit;font-size:14px;border:1px solid #e4e9f2;background:#f8fafc;border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer;color:#334155}.fbt button.on{background:#0f172a;color:#fff;border-color:#0f172a}.fbq{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#475569;margin:0 0 10px;line-height:1.5}.fbq input{width:18px;height:18px;flex:none;margin-top:2px}.fbk textarea{width:100%;font:inherit;font-size:16px;border:1px solid #e4e9f2;border-radius:14px;padding:12px;resize:vertical;margin-bottom:12px;color:#0f172a;background:#fff}.fbk textarea.err{border-color:#e5383b;box-shadow:0 0 0 3px #e5383b22}.fbn{font-size:12.5px;color:#64748b;line-height:1.6;margin:10px 0 6px}.fbn button{font:inherit;font-size:12.5px;color:#2f6bff;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
 </style>
 </head>
 <body>
@@ -1061,8 +1062,10 @@ function renderHome(){
     <h3 style="margin:0 0 4px">מבחנים אחרונים</h3>
     ${S.hist.length?`<div class="hist">${S.hist.slice(-5).reverse().map(h=>`<div><span>${esc(h.d)}</span><b style="color:${h.s>=PASS?'var(--ok)':'var(--bad)'}">${h.s}/${EXAM_N} · ${h.s>=PASS?'עבר':'נכשל'}</b></div>`).join('')}</div>`:`<p class="mut" style="margin:0">עוד לא נבחנת. כדי לעבור צריך ${PASS} תשובות נכונות מתוך ${EXAM_N}.</p>`}
   </section>
+  <section class="fbhome"><div><b>יש לך רעיון או מצאת תקלה?</b><span>כל דיווח עוזר לשפר את האפליקציה.</span></div><div class="fbb"><button data-fb="bug">דיווח על באג</button><button data-fb="idea">רעיון לשיפור</button></div></section>
   <p class="note">ההתקדמות, השמורות והשגויות נשמרות אוטומטית. סדר התשובות מתערבב בכל פעם.</p>`;
   byId('topics').onclick=()=>go('topics');
+  app.querySelectorAll('[data-fb]').forEach(x=>x.onclick=()=>openFeedback(x.dataset.fb));
   app.querySelectorAll('.mode').forEach(b=>b.onclick=()=>start(b.dataset.m));
   app.querySelectorAll('[data-go=plan]').forEach(b=>b.onclick=()=>go('plan'));
   countUp();
@@ -1265,6 +1268,29 @@ function lessonHTML(id,preview){
   <div class="tip"><b>טיפ בלי חישוב, "כפול בכפול":</b> כמה פעמים המהירות גדלה? כופלים את המספר בעצמו. בבלימה פי 2 הופך לפי 4. בתגובה פי 2 נשאר פי 2.<br><b>למה בבלימה פי 4?</b> כשנוסעים פי 2 מהר, בכל שנייה האוטו עובר פי 2 יותר דרך, וגם הבלמים צריכים פי 2 יותר שניות לעצור אותו. 2 × 2 = 4. בזמן התגובה עוד לא בולמים, רק נוסעים, ולכן שם זה רק פי 2.</div>`:'';
   return lesson(id,x,preview,dist);
 }
+function openFeedback(kind,qid){
+  try{clearTimeout(autoT)}catch(e){}
+  const K={bug:'באג',idea:'רעיון לשיפור',q:'טעות בשאלה'};kind=kind||'bug';
+  const qq=qid?Q[qid-1]:null;
+  showLesson(`<div class="xs fbk" role="dialog" aria-modal="true" aria-label="משוב">
+  <h3>עזרו לשפר את האפליקציה</h3><p class="sub">מצאת תקלה או יש לך רעיון? כתוב כאן והדיווח יישלח ל-GitHub של האפליקציה.</p>
+  <div class="fbt">${Object.entries(K).map(([k,v])=>`<button type="button" data-k="${k}" class="${k===kind?'on':''}">${v}</button>`).join('')}</div>
+  ${qq?`<label class="fbq"><input type="checkbox" id="fbq" checked> לצרף את שאלה ${qid}: ${esc(qq.q.slice(0,70))}${qq.q.length>70?'…':''}</label>`:''}
+  <textarea id="fbtext" rows="5" placeholder="מה קרה? מה היית רוצה שיהיה אחרת?"></textarea>
+  <button class="btn p cls" id="fbsend">שליחה ל-GitHub</button>
+  <p class="fbn">השליחה פותחת את GitHub עם הדיווח מוכן. לוחצים שם על Create (צריך חשבון GitHub). אין חשבון? <button type="button" id="fbcopy">העתקת הדיווח</button> ושליחה למפתח.</p>
+  <button class="btn cls" data-xclose>ביטול</button></div>`);
+  const ov=document.querySelector('.xov:last-of-type');let k=kind;
+  ov.querySelectorAll('.fbt button').forEach(b=>b.onclick=()=>{k=b.dataset.k;ov.querySelectorAll('.fbt button').forEach(x=>x.classList.toggle('on',x===b))});
+  const ta=ov.querySelector('#fbtext');setTimeout(()=>ta.focus(),250);
+  const build=()=>{const t=ta.value.trim(),inc=qq&&ov.querySelector('#fbq')?.checked;
+    const title=`[${K[k]}] ${(t.split('\n')[0]||(inc?'שאלה '+qid:K[k])).slice(0,70)}`;
+    const body=`**סוג:** ${K[k]}\n\n**תיאור:**\n${t||'(לא נכתב)'}\n`+(inc?`\n**שאלה ${qid}:** ${qq.q}\n**התשובה במאגר:** ${qq.o[0]}\n`:'')+`\n---\nמסך: ${view||''} · ${new Date().toLocaleString('he-IL')}\n${navigator.userAgent}`;
+    return {title,body}};
+  ov.querySelector('#fbsend').onclick=()=>{const {title,body}=build();if(!ta.value.trim()){ta.classList.add('err');ta.focus();return}
+    window.open('https://github.com/EBO1989/Driver/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body),'_blank','noopener')};
+  ov.querySelector('#fbcopy').onclick=async e=>{const {title,body}=build();try{await navigator.clipboard.writeText(title+'\n\n'+body);e.target.textContent='הועתק ✓'}catch(_){e.target.textContent='לא הצלחתי להעתיק'}};
+}
 function showLesson(html){
   const ov=document.createElement('div');ov.className='xov';ov.innerHTML=html;document.body.appendChild(ov);
   requestAnimationFrame(()=>ov.classList.add('on'));
@@ -1367,11 +1393,12 @@ function practiceHTML(s,it,q,reveal,correct,answered,okc,skipped){
  <button id="${last?'end':'next'}">${last?'סיום':'הבאה'}${pic('left')}</button></nav>
  </article></div>
  <div class="driveFoot"><label><input type="checkbox" id="auto" ${S.auto!==false?'checked':''}>מעבר אוטומטי</label>
- ${s.mode==='plan'?'':`<button id="saved">${STAR} שמורות (${cnt(S.marked)})</button>`}</div>
+ ${s.mode==='plan'?'':`<button id="saved">${STAR} שמורות (${cnt(S.marked)})</button>`}<button id="fbq1" class="fbsmall">דיווח על השאלה</button></div>
  ${last&&skipped.length?`<div class="skipbox"><b>דילגת על ${skipped.length} שאלות</b><div class="skl">${skipped.map(k=>'<button data-j="'+k+'">'+(k+1)+'</button>').join('')}</div></div>`:''}`
 }
 function bindPractice(s,it,q,answered,okc,reveal){
  const $=byId
+ if($('fbq1'))$('fbq1').onclick=()=>openFeedback('q',it.id)
  $('scorePanel').onclick=()=>{
  const d=practiceDialog('התרגול הנוכחי')
  d.querySelector('.contents').innerHTML=[['נענו',answered],['נותרו',s.items.length-answered],['נכונות',okc],['שגויות',answered-okc],['דיוק',answered?Math.round(100*okc/answered)+'%':'—'],['רצף',s.streak||0],['נקודות',s.pts||0]].map(([k,v])=>'<div class="flex metric">'+k+'<b>'+v+'</b></div>').join('')
