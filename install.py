@@ -1,5 +1,6 @@
 """Restore public web configuration from the target Firebase app before publishing."""
 import html, json, re, shutil, sys
+import hashlib, subprocess, urllib.request, urllib.error, io, tarfile
 from pathlib import Path
 
 name, email, project, app = sys.argv[1:5]
@@ -7,12 +8,18 @@ if not re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",email):
     raise SystemExit('Invalid contact email')
 if not re.fullmatch(r"[א-תA-Za-z .-]{2,70}",name):
     raise SystemExit('Invalid operator name')
-response=json.load(sys.stdin)
-config=response['result']['sdkConfig']
-if config.get('projectId')!=project or config.get('appId')!=app:
+if project!='driver-ebo' or app!='1:874083503586:web:1598bf9f7d3a8a07f47dbb':
+    raise SystemExit('Unexpected deployment target')
+print('Checking Firebase Hosting configuration for driver-ebo', flush=True)
+try:
+    with urllib.request.urlopen('https://driver-ebo.web.app/__/firebase/init.json', timeout=30) as res:
+        config=json.load(res)
+except (OSError,ValueError) as exc:
+    raise SystemExit(f'Cannot read Firebase Hosting configuration ({exc}). No changes made.')
+if not isinstance(config,dict) or config.get('projectId')!=project or config.get('appId')!=app:
     raise SystemExit('Unexpected Firebase project or app')
-key=config['apiKey']
-if not re.fullmatch(r'[A-Za-z0-9_-]{32,60}',key):
+key=config.get('apiKey')
+if not isinstance(key,str) or not re.fullmatch(r'[A-Za-z0-9_-]{32,60}',key):
     raise SystemExit('Invalid web configuration')
 target=Path('dist')
 shutil.copytree('site',target,dirs_exist_ok=True)
@@ -24,9 +31,6 @@ for file in ['index.html','app-v44.js']:
     if '__CONTACT_' in s or '__FIREBASE_WEB_' in s or email not in s or label not in s:
         raise SystemExit('Incomplete application build')
     p.write_text(s)
-import hashlib, subprocess, urllib.request,urllib.error,io,tarfile
-if project!='driver-ebo' or app!='1:874083503586:web:1598bf9f7d3a8a07f47dbb':
-    raise SystemExit('Unexpected deployment target')
 rules=Path('firestore.rules')
 rules.write_text(rules.read_text().replace('__CONTACT_MAIL__',email))
 assert "request.auth.token.email == '"+email+"'" in rules.read_text()
@@ -45,14 +49,18 @@ if '--local-check' in sys.argv[5:]:
     raise SystemExit()
 base='projects/driver-ebo/databases/(default)/documents'
 endpoint='https://firestore.googleapis.com/v1/'+base
-credential=subprocess.check_output(['gcloud','auth','print-access-token'],text=True).strip()
+try:
+    credential=subprocess.check_output(['gcloud','auth','print-access-token','--project',project],text=True).strip()
+except (OSError,subprocess.CalledProcessError):
+    raise SystemExit('Cloud Shell authorization required. No changes made.')
+if not credential: raise SystemExit('No Cloud Shell authorization. No changes made.')
 def request(path,payload=None):
     req=urllib.request.Request(endpoint+path,data=json.dumps(payload,ensure_ascii=False).encode() if payload else None,headers={'Authorization':'Bearer '+credential,'Content-Type':'application/json'})
     try:
         with urllib.request.urlopen(req,timeout=45) as f:return json.load(f)
     except urllib.error.HTTPError as e:
         if e.code==404 and not payload:return None
-        raise SystemExit('Firestore error '+str(e.code)+'. No hosting changes made.')
+        raise SystemExit('Firestore error '+str(e.code)+' '+e.reason+'. No hosting changes made.')
 writes=[]
 for k,b in banks.items():
     path='/banks/'+k
