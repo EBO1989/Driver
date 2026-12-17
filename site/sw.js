@@ -1,6 +1,6 @@
-const shell = 'drive-v41';
+const shell = 'drive-v44';
 const scope = self.registration.scope;
-const resources = ['./','index.html','auth-v41.css','app-v41.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','favicon-32.png'].map(file => new URL(file,scope).href);
+const resources = ['./','index.html','auth-v44.css','app-v44.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','favicon-32.png'].map(file => new URL(file,scope).href);
 self.addEventListener('install', e=>e.waitUntil((async()=>{
  const cache = await caches.open(shell);
  await cache.addAll(resources.map(href=>new Request(href,{cache:'reload'})));
@@ -14,4 +14,14 @@ self.addEventListener('fetch', e=>{
  const request=e.request;
  if (request.method!=='GET'||!resources.includes(request.url))return;
  e.respondWith(fetch(request,{cache:'no-cache'}).catch(async()=> (await caches.match(request))||Response.error()));
+});
+self.addEventListener('push',e=>{
+ if(!e.data)return;
+ const data=e.data.json().data;
+ if(data?.kind!=='driver-request')return;
+ e.waitUntil(self.registration.showNotification('נהיגה נכונה',{body:'בקשות גישה חדשות מחכות לאישור שלך',icon:'./icon-192.png',tag:'driver-requests'}));
+});
+self.addEventListener('notificationclick',e=>{
+ e.notification.close();
+ e.waitUntil(self.clients.openWindow(new URL('./#requests',self.registration.scope).href));
 });

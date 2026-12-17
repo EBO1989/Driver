@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function verified() {
+   return request.auth != null && request.auth.token.email_verified == true
+    && request.auth.token.firebase.sign_in_provider == 'password';
+  }
+  function self(id) { return verified() && request.auth.uid == id; }
+  function operator() {
+   return verified() && request.auth.token.email == '__CONTACT_MAIL__';
+  }
+  function admin() {
+   return operator() && get(/databases/$(database)/documents/control/owner).data.uid == request.auth.uid;
+  }
+  function allowed() {
+   let p=get(/databases/$(database)/documents/members/$(request.auth.uid)).data;
+   return verified() && p.status == 'approved' && p.email == request.auth.token.email
+     && p.version == 'driver-44';
+  }
+  match /control/owner {
+   allow get: if operator();
+   allow create: if operator() && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.uid == request.auth.uid;
+  }
+  match /members/{id} {
+   allow get: if self(id) || admin();
+   allow list: if admin();
+   allow create: if self(id) && request.resource.data.keys().hasOnly(['name','city','phone','email','version','status','created'])
+    && request.resource.data.version=='driver-44' && request.resource.data.created==request.time
+    && request.resource.data.email == request.auth.token.email
+    && request.resource.data.name is string && request.resource.data.name.size()<=75 && request.resource.data.name.matches('.*[^ ].* [^ ].*')
+    && request.resource.data.city is string && request.resource.data.city.size()<=60 && request.resource.data.city.matches('.*[^ ].*[^ ].*')
+    && request.resource.data.phone is string && request.resource.data.phone.matches('0([23489][0-9]{7}|[57][0-9]{8})')
+    && ((request.resource.data.status=='pending' && !operator()) || (request.resource.data.status=='approved' && admin()))
+    && getAfter(/databases/$(database)/documents/driverUsers/$(id)/acceptances/driver-44).data.accepted==true;
+   allow update: if admin() && id!=request.auth.uid && resource.data.status!='deleting'
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','changed'])
+    && request.resource.data.status in ['approved','frozen','rejected','deleting']
+    && request.resource.data.changed==request.time;
+  }
+  match /driverUsers/{id}/acceptances/{v} {
+   allow get: if self(id);
+   allow create: if self(id) && v=='driver-44'
+    && request.resource.data.keys().hasOnly(['accepted','at','version']) && request.resource.data.accepted==true
+    && request.resource.data.version==v && request.resource.data.at==request.time;
+  }
+  match /banks/{key} {
+   allow read: if allowed();
+   allow update: if admin() && request.resource.data.keys().hasOnly(['body','rev'])
+    && request.resource.data.body is string && request.resource.data.body.size()<970000
+    && request.resource.data.rev==resource.data.rev+1;
+  }
+  match /pictures/{key} {
+   allow get: if allowed();
+   allow create,update: if admin() && request.resource.data.keys().hasOnly(['src'])
+    && request.resource.data.src is string && request.resource.data.src.size()<400000;
+   allow delete: if admin();
+  }
+  match /members/{id}/study/{bank} {
+   allow get: if (self(id) && allowed()) || admin();
+   allow create,update: if self(id) && allowed() && bank in ['drive','public']
+    && request.resource.data.keys().hasOnly(['body','rev','at']) && request.resource.data.at==request.time
+    && request.resource.data.body is string && request.resource.data.body.size()<990000
+    && request.resource.data.rev is int
+    && ((resource==null && request.resource.data.rev==1) || request.resource.data.rev==resource.data.rev+1);
+  }
+  match /members/{id}/metrics/{bank} {
+   allow read: if admin() || (self(id) && allowed());
+   allow create,update: if self(id) && allowed() && bank in ['drive','public']
+    && request.resource.data.keys().hasOnly(['summary','at']) && request.resource.data.at==request.time
+    && request.resource.data.summary is string && request.resource.data.summary.size() < 120000;
+  }
+  match /{parent=**}/metrics/{bank} { allow list: if admin(); }
+  match /reports/{rid} {
+   allow create: if allowed() && request.resource.data.keys().hasOnly(['uid','bank','qid','text','at','done'])
+    && request.resource.data.uid==request.auth.uid && request.resource.data.done==false
+    && request.resource.data.bank in ['drive','public'] && request.resource.data.qid is int
+    && request.resource.data.text is string && request.resource.data.text.size()<=1000 && request.resource.data.text.size()>0
+    && request.resource.data.at==request.time;
+   allow read,delete: if admin();
+   allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done']) && request.resource.data.done is bool;
+  }
+  match /pushDevices/{key} {
+   allow read,delete: if admin();
+   allow create,update: if admin() && request.resource.data.keys().hasOnly(['uid','token','at'])
+    && request.resource.data.uid==request.auth.uid && request.resource.data.at==request.time
+    && request.resource.data.token is string && request.resource.data.token.size()<4096;
+  }
+  match /control/worker { allow get: if admin(); }
+ }
+}

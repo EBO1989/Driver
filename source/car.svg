@@ -1,0 +1,38 @@
+<svg viewBox="0 0 184 140" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="pave" x1=".9" y1=".05" x2=".35" y2="1"><stop stop-color="#D3EBFF"/><stop offset="1" stop-color="#92B2FA"/></linearGradient>
+<linearGradient id="blueBody" x2=".12" y2="1"><stop stop-color="#9BEAFF"/><stop offset=".48" stop-color="#468BFF"/><stop offset=".79" stop-color="#3164F1"/><stop offset="1" stop-color="#2348BE"/></linearGradient>
+<linearGradient id="blueHood" x2="1" y2=".66"><stop stop-color="#78CAFF"/><stop offset="1" stop-color="#2471FF"/></linearGradient>
+<linearGradient id="glassW" x1=".15" y1="0" x2=".7" y2=".95"><stop stop-color="#D0F7FF"/><stop offset="1" stop-color="#75AEFB"/></linearGradient>
+<linearGradient id="pinMint" x2=".25" y2="1"><stop stop-color="#8AFFE6"/><stop offset=".55" stop-color="#33D3B4"/><stop offset="1" stop-color="#03AA99"/></linearGradient>
+<linearGradient id="rubber" x2=".88" y2=".9"><stop stop-color="#5575B0"/><stop offset=".8" stop-color="#152F69"/></linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<circle cx="65" cy="74" r="60" fill="white" opacity=".48"/>
+<path d="M-8 95L29 48Q39 37 48 46L83 77 110 59Q115 55 122 61L163 98" fill="#CFDEFF" opacity=".7"/>
+<path d="M-5 80L22 64Q35 55 47 64L70 81 104 44Q110 38 117 45L160 95" fill="#C2E4FD" opacity=".59"/>
+<path d="M10 39h22m-16-5h23M60 23h21m-14-4h23" stroke="white" stroke-width="3" stroke-linecap="round"/>
+<path d="M-15 138C-5 105 123 102 128 81S46 64 52 46" stroke="url(#pave)" stroke-width="27"/>
+<path d="M-15 138C-5 105 123 102 128 81S46 64 52 46" stroke="white" stroke-dasharray="9 9" stroke-linecap="round" stroke-width="2.5"/>
+<ellipse cx="49" cy="49" rx="12" ry="4" fill="#669CDE" opacity=".45"/>
+<path d="M49 48C43 42 32 32 32 22A17 17 0 1 1 66 22C66 32 56 42 49 48" fill="url(#pinMint)" stroke="#E6FFFA" stroke-width="1.5"/>
+<circle cx="49" cy="22" r="7" fill="#F5FFFF"/>
+<path d="M37 21Q39 12 47 10" stroke="#DAFFFA" stroke-width="2.5" stroke-linecap="round"/>
+<g transform="translate(31 43) rotate(-6 60 44)">
+<ellipse cx="63" cy="61" rx="54" ry="10" opacity=".3" fill="#3653AD" filter="url(#soft)"/>
+<path d="M10 51v-9q1-8 13-12l13-14q4-5 12-5h29q9 0 14 7l11 14q13 3 16 12v7z" fill="url(#blueBody)"/>
+<path d="M27 30l12-13q2-3 9-3h10l-2 17zM60 31l2-17h7q6 0 9 5l7 13z" fill="#385EBE"/>
+<path d="M30 28l11-11h14l-2 11zM63 17h7q4 0 6 5l4 7H61z" fill="url(#glassW)"/>
+<path d="M76 14q10 0 14 7l9 12-11-1z" fill="#DAF8FF"/>
+<path d="M12 39q-5 3-4 11l2 6 77 7 29-5q4-1 4-11l-3-6-24-5-70-2z" fill="url(#blueBody)"/>
+<path d="M83 33l18-1q12 3 16 9l-28 4-24-10z" fill="url(#blueHood)"/>
+<path d="M47 36h7m10 1h7" stroke="#C9ECFF" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M80 43l10 3 2 5-11-2q-3-1-3-4zM118 42l-5 2v4l6-2z" fill="white"/>
+<path d="M96 54l15-2" stroke="#1D438F" stroke-width="3.8" stroke-linecap="round"/>
+<path d="M98 56h11v3H98z" fill="#FFE19A"/>
+<path d="M10 41h6l-1 6H9z" fill="#FF909A"/>
+<g id="tyre"><ellipse cx="30" cy="55" rx="11.5" ry="12.5" fill="url(#rubber)"/><ellipse cx="28" cy="54" rx="6.8" ry="8" fill="#C9E2FF"/><ellipse cx="28" cy="54" rx="3.5" ry="4.7" fill="#7799DB"/></g>
+<use href="#tyre" transform="translate(38 4)"/>
+<rect x="71" y="30" width="12" height="6" rx="3" fill="#3473F2" stroke="#86C9FF" stroke-width=".8"/>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+import {build} from 'esbuild';
+import {readFileSync as read,writeFileSync as write,mkdirSync,cpSync,copyFileSync} from 'node:fs';
+const text = path=>read(path,'utf8');
+mkdirSync('dist',{recursive:true});
+const entry = text('entry.html').replace('<!-- CAR -->',()=>text('car.svg'));
+const html=text('index.template.html').replace('<!-- ENTRY -->',()=>entry);
+write('dist/index.html', html);
+cpSync('assets','dist',{recursive:true});
+copyFileSync('auth.css','dist/auth-v44.css');
+copyFileSync('sw.js','dist/sw.js');
+await build({entryPoints:['auth.js'],bundle:true,format:'iife',minify:true,target:'es2020',outfile:'dist/app-v44.js'});

@@ -1,0 +1,9 @@
+# Driver EBO · 44
+
+The only release target is driver-ebo. Run bash publish.sh with the operator name and email in the project owner's Google Cloud Shell. This creates missing banks from the pinned and checked previous release, preserves existing banks, then publishes Firestore rules and Hosting. No new billing or new Google project. Never deploy the raw site/ folder or placeholder rules directly.
+
+The first verified email/password sign-in matching the configured administrator binds that Firebase UID permanently in control/owner. Use a password reset before first use if another person might have registered that address. Normal accounts require an explicit pending → approved decision, including accounts from release 41. Deleting a member blocks access immediately and queues removal for the private worker. Old cached content and Git history cannot be recalled.
+
+Run installDriver once in the owner's private Google Apps Script with the manifest in worker/. Do not publish it as a web app. It runs every five minutes. Check for a recent heartbeat in the dashboard. The iOS user must install the web app from Safari and enable push from the management screen. A logout disconnects this device. To stop the worker remove the runDriver trigger. No addresses, tokens or service account keys should be checked in.
+
+Rebuild for local tests by copying source/ to a working directory, copying the icons and webmanifest from site/ to assets/, providing Firebase client configuration in firebase-web.json, copying firebase.json and firestore.rules, setting the emulator owner to owner@example.com and enabling loopback connect-src for Firebase emulators on ports 8080 and 9099. install.py --local-check (last argument following operator, email, project and web app, with firebase apps:sdkconfig JSON on stdin) reconstructs seed.json. Run npm ci and npm test with Java 21 and Node 24. The worker test uses mock services and no real accounts.
