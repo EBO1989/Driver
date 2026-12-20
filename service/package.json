@@ -1,0 +1,1 @@
+{"name":"driver-access","version":"46.0.0","private":true,"type":"module","main":"index.js","engines":{"node":"22"},"dependencies":{"@simplewebauthn/browser":"13.3.0","@simplewebauthn/server":"13.3.3","express":"4.22.3","express-rate-limit":"8.7.6","firebase-admin":"13.10.0"}}
