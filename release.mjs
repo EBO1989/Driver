@@ -11,9 +11,9 @@ await import('./build.mjs');
 const change=s=>s.replaceAll(' http://127.0.0.1:9099 http://127.0.0.1:8080','').replaceAll("connect-src 'self'","connect-src 'self'"+origin);
 let html=change(read('dist/index.html','utf8'));
 if(service){
- move('dist/app-v47.js','dist/app-v47-key.js');
- html=html.replaceAll('app-v47.js','app-v47-key.js');
- write('dist/sw.js',read('sw.js','utf8').replace('app-v47.js','app-v47-key.js').replace("drive-v47'","drive-v4701'"));
+ move('dist/app-v48.js','dist/app-v48-key.js');
+ html=html.replaceAll('app-v48.js','app-v48-key.js');
+ write('dist/sw.js',read('sw.js','utf8').replace('app-v48.js','app-v48-key.js').replace("drive-v48'","drive-v4801'"));
 }
 write('dist/index.html',html);
 const config=JSON.parse(change(read('production.json','utf8')));

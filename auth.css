@@ -216,3 +216,10 @@ body:has(dialog[open]){overflow:hidden}
 @keyframes turn46{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){#rForm[aria-busy=true] #status::before{animation:none}}
 @media(max-width:375px){#rememberRow span{display:none}#quick46 button{font-size:14px;padding:7px 2px}}
+#quick46:not([hidden]){grid-template-columns:1fr;gap:8px}
+#quick46 #qr46{grid-row:1;min-height:60px;background:linear-gradient(110deg,#123989,#09608c);color:white;border:0;border-radius:16px;gap:13px;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 10px #10347c20}
+#quick46 #qr46 svg{width:33px;height:33px;flex:none}
+#quick46 #qr46:focus-visible{outline:3px solid #137da8;outline-offset:3px}
+#quick46 #qr46:active{transform:translateY(1px)}
+#quick46 #qrHint{grid-row:2;max-width:34ch;margin:auto}
+#quick46 #face46{grid-row:3}

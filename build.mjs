@@ -6,6 +6,6 @@ const entry = text('entry.html').replace('<!-- CAR -->',()=>text('car.svg'));
 const html=text('index.template.html').replace('<!-- ENTRY -->',()=>entry);
 write('dist/index.html', html);
 cpSync('assets','dist',{recursive:true});
-copyFileSync('auth.css','dist/auth-v46.css');
+copyFileSync('auth.css','dist/auth-v48.css');
 copyFileSync('sw.js','dist/sw.js');
-await build({define:{__AUTH_SERVICE__:JSON.stringify(process.env.DRIVER_AUTH_SERVICE||'')},entryPoints:['auth.js'],bundle:true,format:'iife',minify:true,target:'es2020',outfile:'dist/app-v47.js'});
+await build({define:{__AUTH_SERVICE__:JSON.stringify(process.env.DRIVER_AUTH_SERVICE||'')},entryPoints:['auth.js'],bundle:true,format:'iife',minify:true,target:'es2020',outfile:'dist/app-v48.js'});
