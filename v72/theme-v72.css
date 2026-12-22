@@ -1,0 +1,22 @@
+/* Driver 72: the management area uses the same blue and violet as the rest of the app. */
+#desk{--accent69:#4a5be0}
+#desk button.blue,#editor button.blue{background:linear-gradient(115deg,#2f62dc,#6a5be6);color:#fff;box-shadow:0 4px 12px #3f52c424}
+#desk button:focus-visible,#desk summary:focus-visible,#desk a:focus-visible{outline:2px solid #5563e4;outline-offset:2px}
+#desk #nav button.blue,#desk #nav .navMore69 summary.blue,#desk #nav .navMore69[open] summary{color:#3a49bd;background:#ecefff;border:1px solid #d6dcff;box-shadow:none}
+#desk #nav .navMore69 summary span{color:#5b6be0}
+#desk .queue69 button.blue{color:#3a49bd;background:#fff;box-shadow:0 1px 5px #14314d15}
+#desk .state69.good69{background:#e9edff;color:#3a49bd}
+#desk .profileAvatar69{color:#4a5be0;background:#ebeeff}
+#desk .rowIcon69{background:#edf0ff;color:#4a5be0}
+#desk .push50 p{color:#3f4fb8}
+#desk .tiles44 .stat44:nth-child(2) b{color:#5b50d6}
+
+/* WhatsApp quick message. !important replaces the inline colours of the first draft. */
+#desk a.whats72{background:#f1efff!important;border:1px solid #d9d4ff!important;color:#5146c4!important;font-size:14px}
+#desk a.whats72:active{background:#e6e2ff!important}
+
+/* The arrow glyph is mirrored in right-to-left text; isolate it so it points left. */
+#desk .profileArrow69,#desk .rowArrow69{display:inline-block;direction:ltr;unicode-bidi:isolate}
+
+/* Subscription length dialog */
+#editor button[data-days72]{background:#eef0ff;color:#3f4dc4}
