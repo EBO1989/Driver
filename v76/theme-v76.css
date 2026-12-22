@@ -1,0 +1,182 @@
+/* Driver 73: the management area in the style of the sign-in screen. */
+#desk{--accent69:#265fdc;--line69:#e3eaf5;--mut69:#596b86;--ink69:#142540;color:#142540;background:radial-gradient(ellipse at 10% 12%,#d9f5f2,transparent 46%),radial-gradient(ellipse at 90% 4%,#dee8ff,transparent 50%),#f3f6fc;padding-top:0;padding-bottom:0;overscroll-behavior-y:contain}
+#desk[open]{display:flex;flex-direction:column}
+#desk>*{flex-shrink:0}
+#desk .cap{position:relative;align-items:flex-start;flex-wrap:nowrap;box-sizing:border-box;min-height:calc(206px + env(safe-area-inset-top));padding:calc(18px + env(safe-area-inset-top)) 18px 0;border:0;color:#142540;background:linear-gradient(#bfdcff,#e6faf6);overflow:hidden;isolation:isolate}
+#desk .cap>svg{position:absolute;z-index:-1;inset:auto 0 0;width:100%;height:max(100%,230px)}
+#desk .cap b{display:block;font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.6px;color:#12264a}
+#desk .cap b::before{content:attr(data-hi);display:block;font-size:15px;font-weight:600;letter-spacing:0;color:#34507f;margin-bottom:2px}
+#desk .cap button,#desk .profileBar69 #sheetClose69{background:#ffffffc9;border:1px solid #fff;color:#395d95;border-radius:30px;min-height:44px;padding:0 16px;font-size:14px;font-weight:700;box-shadow:0 3px 12px #31497b12}
+#desk #pane{flex:1 0 auto;width:calc(100% - 28px);max-width:760px;box-sizing:border-box;margin:0 auto;padding:0 16px 28px;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 18px 52px -15px #31497b27}
+#desk .section50{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 14px;padding:20px 0 0}
+#desk .section50 h2{font-size:25px;font-weight:800;line-height:1.15;letter-spacing:-.5px;margin:0}
+#desk .section50 small{font-size:15px;color:#485f83}
+#desk #pane h3{font-size:18px;font-weight:800;margin:22px 2px 10px}
+#desk small{color:#596b86}
+
+/* Buttons */
+#desk button{border-radius:13px;background:#eaf1ff;color:#224ea6;min-height:44px;font-size:14px;font-weight:700}
+#desk button.blue,#editor button.blue{background:linear-gradient(115deg,#2756d4,#347cff);color:#fff;box-shadow:0 6px 14px -6px #245dde66}
+#desk button.red{background:#ffedf1;color:#a32d49}
+#desk button:focus-visible,#desk summary:focus-visible,#desk a:focus-visible{outline:3px solid #7ba4ff;outline-offset:2px}
+#editor button[data-days72]{flex:1 1 0;min-width:48px;background:#fafbfe;border:1px solid #dfe6f0;color:#142540;font-size:16px}
+
+/* Section bar: the existing one, on top with its own icons */
+#desk #nav{position:sticky;top:0;z-index:5;margin:0 0 14px;padding:9px 12px;background:#fff;border:0;border-top:1px solid #e9eef7;border-bottom:1px solid #e0e7f0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;overflow:visible}
+#desk #nav>button,#desk #nav .navMore69 summary{min-height:58px;font-size:12px;font-weight:650;color:#60728a;background:none;border:1px solid transparent;border-radius:10px;box-shadow:none}
+#desk #nav button.blue,#desk #nav .navMore69 summary.blue,#desk #nav .navMore69[open] summary{color:#3a49bd;background:#ecefff;border:1px solid #d6dcff;box-shadow:none}
+#desk #nav .navMore69 summary span{color:#5b6be0}
+#desk #nav .navMore69>div{top:calc(100% + 6px);left:0;border:1px solid #e3eaf5;border-radius:16px;box-shadow:0 14px 40px #1a2a4a2e;width:210px}
+#desk #nav .navMore69>div button{min-height:48px;font-size:15px;color:#142540;background:none}
+#desk #info:not(:empty){bottom:max(12px,env(safe-area-inset-bottom));z-index:4;margin:0 14px 12px;border-radius:15px;background:#142540;color:#fff;font-size:15px}
+
+/* Requests switch */
+#desk .queue69{grid-template-columns:repeat(2,minmax(0,1fr));background:#edf2fc;border-radius:15px;padding:4px}
+#desk .queue69 button{min-height:46px;font-size:15px;font-weight:700;color:#4a5c78;background:none;border-radius:12px;box-shadow:none}
+#desk .queue69 button.blue{background:#fff;color:#235de0;box-shadow:0 3px 10px #3249801c}
+#desk .queueHint69{font-size:14px;color:#596b86;margin:12px 4px}
+
+/* Cards */
+#desk article{border:1px solid #e3eaf5;border-radius:20px;box-shadow:none;padding:16px;margin-bottom:14px;background:#fff}
+#desk .top73{display:flex;align-items:center;gap:12px}
+#desk .ini73{flex:none;width:48px;height:48px;border-radius:16px;background:#e6efff;color:#235de0;display:grid;place-items:center;font-size:18px;font-weight:800}
+#desk .who73{flex:1;min-width:0}
+#desk .who73 b{display:block;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+#desk .who73 small{display:block;font-size:14px;color:#596b86}
+#desk .pill73{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:20px;background:#eef1f7;color:#4a5c78;font-size:13px;font-weight:700}
+#desk .pill73.good73{background:#e6efff;color:#224ea6}
+#desk .pill73.wait73{background:#fff1d9;color:#87410a}
+#desk .main73{margin-top:14px}
+#desk .main73 button{width:100%;min-height:50px;border-radius:15px;font-size:17px}
+#desk .links73{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+#desk .links73 button{background:none;color:#265fdc;font-size:15px;padding:0 4px;display:flex;align-items:center;gap:5px}
+#desk .links73 svg{width:16px;height:16px}
+
+/* WhatsApp */
+#desk .waRound73{flex:none;width:48px;height:48px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px -4px #25d36699}
+#desk .waRound73 svg,#desk .waWide73 svg{width:25px;height:25px}
+#desk .waWide73{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;margin-top:10px;border-radius:15px;background:#25d366;color:#06301a;font-size:17px;font-weight:700;text-decoration:none}
+#desk .waWide73 svg{color:#fff}
+
+/* Other screens */
+#desk input,#desk select,#editor :is(input:not([type=radio],[type=checkbox]),textarea,select){min-height:46px;border:1px solid #dfe6f0;border-radius:13px;background:#fafbfe;color:#142540;font-size:16px}
+#desk .tiles44 .stat44{border:1px solid #e3eaf5;border-radius:20px;background:#f8faff;box-shadow:none;color:#4a5c78}
+#desk .tiles44 .stat44 b,#desk .tiles44 .stat44:nth-child(2) b{color:#142540}
+#desk .push50 p{color:#3a6388}
+#desk .empty44{border:1px dashed #c9d6ea;border-radius:20px;color:#596b86;background:#fafbfe}
+
+/* User page */
+#desk #actionSheet69{background:none;flex:1 0 auto}
+#desk .profileBar69{position:static;background:none;color:#142540;padding:max(16px,env(safe-area-inset-top)) 18px 12px}
+#desk .profileBar69 h2{font-size:22px;font-weight:800}
+#desk .profileCard69,#desk .sheetList69{border:1px solid #fff;border-radius:22px;box-shadow:0 12px 34px -14px #31497b2b}
+#desk .profileCard69{padding:18px}
+#desk .profileAvatar69{background:#e6efff;color:#235de0;border-radius:16px}
+#desk .profileIdentity69 #sheetName69{font-size:20px;font-weight:800;color:#142540}
+#desk .profileIdentity69 :is(#sheetEmail69,#profileMeta69,#sheetNote69){font-size:14px;color:#596b86}
+#desk #profilePrimary69 button{min-height:50px;border-radius:15px;font-size:17px}
+#desk .sheetGroup69 h3{font-size:14px;font-weight:700;color:#4a5c78;margin:4px 6px 8px}
+#desk .sheetList69 button{min-height:54px;font-size:16px;color:#142540}
+#desk .rowIcon69{background:#e6efff;color:#265fdc}
+#desk .rowArrow69{display:inline-block;direction:ltr;unicode-bidi:isolate;color:#7b91b5}
+
+/* Pull to refresh and the new-version notice */
+#pull73{position:fixed;top:calc(env(safe-area-inset-top) - 46px);left:50%;transform:translate(-50%,0);z-index:9999;display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:30px;background:#fff;color:#224ea6;font:700 14px/1.2 Heebo,Arial,sans-serif;white-space:nowrap;box-shadow:0 8px 24px #1a2a4a2e;opacity:0;pointer-events:none}
+#pull73 i{width:16px;height:16px;border-radius:50%;border:2.5px solid #cfdcf8;border-top-color:#265fdc;transform:rotate(var(--turn,0deg))}
+#pull73.spin73 i{animation:spin73 .8s linear infinite}
+@keyframes spin73{to{transform:rotate(360deg)}}
+#new73,#desk #new73{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;min-height:48px;padding:0 20px;border:0;border-radius:30px;background:linear-gradient(115deg,#2756d4,#347cff);color:#fff;font:700 15px Heebo,Arial,sans-serif;white-space:nowrap;box-shadow:0 10px 26px #245dde59;cursor:pointer}
+@media(max-width:360px){#desk .section50 h2{font-size:25px}#desk .links73 button{font-size:14px}}
+#desk article.split44{display:flex;flex-wrap:nowrap}
+#desk .tools44:empty{display:none}
+
+/* Driver 74: a lower header, one white surface, and a clean users list. */
+#desk .cap{display:flex;justify-content:space-between;min-height:calc(150px + env(safe-area-inset-top));padding-top:calc(14px + env(safe-area-inset-top));background:linear-gradient(#bfdcff,#dcecff calc(100% - 32px),#3b5487 0)}
+#desk .cap>svg{inset:0 0 auto;height:calc(100% - 20px)}
+#desk .cap b{font-size:24px;font-weight:700}
+#desk .cap b::before{font-size:14px;margin-bottom:0}
+#desk #nav{margin:-24px 0 0;padding:8px 12px;gap:4px;border-top:0;border-bottom:1px solid #edf1f7;border-radius:24px 24px 0 0}
+#desk #pane{width:100%;max-width:none;padding:0 max(20px,calc((100% - 720px)/2)) 32px;border-radius:0;box-shadow:none}
+#desk #pane[data-section=members] .section50{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+#desk .find74{padding-top:16px}
+#desk .find74 input{display:block;width:100%;height:46px;box-sizing:border-box;margin:0;padding:0 42px 0 14px;border:0;border-radius:12px;background:#f4f7fc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f7089' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") right 14px center/18px no-repeat;font-size:16px}
+#desk .find74 input::placeholder{color:#5f7089}
+#desk .chips74{overflow-x:auto;scrollbar-width:none;display:flex;justify-content:space-between;gap:4px;margin:6px 0 2px}
+#desk .chips74 button{min-height:44px;margin:0;padding:0 2px;border:0;background:none;box-shadow:none;color:#5f7089;font-size:15px;font-weight:500;white-space:nowrap}
+#desk .chips74 button span{font-size:13px}
+#desk .chips74 button[aria-pressed=true]{color:#265fdc;font-weight:700}
+#desk .row74{display:flex;align-items:center;gap:12px;border-top:1px solid #edf1f7}
+#desk .row74 .open74{flex:1;min-width:0;min-height:72px;margin:0;padding:0;border:0;border-radius:12px;background:none;box-shadow:none;color:#142540;text-align:right;display:flex;align-items:center;gap:14px}
+#desk .ring74{flex:none;position:relative;width:46px;height:46px;display:grid;place-items:center}
+#desk .ring74>svg{position:absolute;inset:0;width:100%;height:100%}
+#desk .ring74>b{position:relative;font-size:16px;font-weight:600}
+#desk .ring74>b.long74{font-size:12px}
+#desk .who74{flex:1;min-width:0}
+#desk .who74 b,#desk .who74 small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#desk .who74 b{font-size:16px;font-weight:600;line-height:1.35}
+#desk .who74 small{font-size:14px;font-weight:400;line-height:1.4;color:#5f7089}
+#desk .end74{flex:none;font-size:14px;font-weight:400;color:#5f7089}
+#desk .row74 .waRound73{width:36px;height:36px;box-shadow:none;position:relative}
+#desk .row74 .waRound73::after{content:"";position:absolute;inset:-5px}
+#desk .row74 .waRound73 svg{width:20px;height:20px}
+#desk .ok74{--tone74:#1f4fc0;--ring74:#3b7bff;--track74:#e6eefb}
+#desk .soon74{--tone74:#87410a;--ring74:#f0a030;--track74:#fbeed8}
+#desk .over74{--tone74:#a32d49;--ring74:#e5486b;--track74:#f6d5dc}
+#desk .other74{--tone74:#4a5c78;--ring74:#9fb0cb;--track74:#e4e9f2}
+#desk .track74{stroke:var(--track74)}#desk .arc74{stroke:var(--ring74)}
+#desk .ring74 b{color:var(--tone74)}
+#desk :is(.soon74,.over74) .end74{color:var(--tone74)}
+#desk .default74{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;margin:0;padding:0;border:0;border-top:1px solid #edf1f7;border-radius:0;background:none;box-shadow:none;color:#5f7089;font-size:14px;font-weight:400}
+#desk .default74 b{color:#265fdc;font-weight:600}
+
+/* Details window of one user */
+#desk #user74{position:fixed;inset:auto 0 0;width:100%;max-width:520px;max-height:92dvh;margin:0 auto;padding:0;border:0;border-radius:24px 24px 0 0;background:#fff;color:#142540;overflow-y:auto}
+#desk #user74::backdrop{background:#14254059}
+#desk .in74{display:flex;flex-direction:column;gap:20px;padding:16px 20px calc(16px + env(safe-area-inset-bottom))}
+#desk .head74{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#desk .head74 h2{margin:0;font-size:21px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+#desk .head74 small{font-size:15px;color:#5f7089}
+#desk .head74 button{flex:none;width:44px;height:44px;margin:0 0 0 -10px;padding:0;border:0;background:none;box-shadow:none;color:#5f7089;display:grid;place-items:center}
+#desk .head74 svg{width:22px;height:22px}
+#desk #user74 .ring74{align-self:center;width:132px;height:132px}
+#desk .mid74{position:relative;text-align:center}
+#desk .mid74 b{display:block;font-size:38px;font-weight:700;line-height:1.05}
+#desk .mid74 small{font-size:14px;color:#5f7089}
+#desk .ask74{margin:0;text-align:center;font-size:15px;font-weight:600;color:#87410a}
+#desk .dates74{display:flex;justify-content:space-between;font-size:15px}
+#desk .dates74 small{display:block;font-size:13px;color:#5f7089}
+#desk .acts74{display:flex;gap:10px}
+#desk .acts74>*{flex:1 1 0;min-width:0;min-height:50px;margin:0;border-radius:14px;font-size:16px}
+#desk .acts74 .blue{background:#265fdc;box-shadow:none}
+#desk .acts74 .waWide73{margin:0;border:1px solid #dbe3ef;background:#fff;color:#0b6b3a;font-size:15px;font-weight:600;gap:7px}
+#desk .acts74 .waWide73 svg{width:20px;height:20px;color:#12874a}
+#desk .all74{min-height:44px;margin:-8px 0 0;background:none;box-shadow:none;color:#265fdc;font-size:15px;font-weight:600}
+
+/* Driver 75: waiting status */
+#desk .wait75{display:inline-block;margin:4px 0 2px;padding:3px 10px;border-radius:20px;background:#ffedcc;color:#87410a;font-size:14px;font-weight:800;line-height:1.35}
+#desk .wait75.ready75{background:#265fdc;color:#fff}
+#desk .row74:has(.wait75) .open74{padding:8px 0}
+#desk .row74 .end74:empty{display:none}
+#desk .pill73{font-weight:800}
+
+/* Driver 76: questions screen */
+#desk .bank76{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;border-radius:15px;background:#edf2fc}
+#desk .bank76 button{min-width:0;min-height:44px;margin:0;padding:0 4px;border:0;border-radius:12px;background:none;box-shadow:none;color:#4a5c78;font-size:15px;font-weight:700}
+#desk .bank76 button[aria-pressed=true]{background:#fff;color:#235de0;box-shadow:0 3px 10px #3249801c}
+#desk .search76{display:grid;gap:12px;margin:12px 0}
+#desk .search76>*{display:block;width:100%;min-width:0;height:46px;box-sizing:border-box;margin:0;padding:0 14px;font-size:16px}
+#desk .search76 input::placeholder{color:#5f7089;opacity:1}
+#desk .search76 select{appearance:none;-webkit-appearance:none;padding-left:42px;text-overflow:ellipsis;background:#fafbfe url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23142540' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") left 14px center/18px no-repeat}
+#desk .acts76{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin:0 0 12px}
+#desk .acts76 button{min-width:0;min-height:46px;margin:0;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;white-space:nowrap}
+#desk .acts76 svg{flex:none;width:17px;height:17px}
+#desk #pane .trash76{margin:4px 2px 10px}
+#desk article.q76{padding:16px;margin:0 0 12px}
+#desk .qtop76{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#desk .qtop76 small{min-width:0;font-size:14px;color:#596b86}
+#desk .qacts76{flex:none;display:flex;gap:8px}
+#desk .qacts76 button{margin:0;padding:0 14px}
+#desk .qacts76 .sq76{width:44px;height:44px;min-width:0;padding:0;display:grid;place-items:center}
+#desk .sq76 svg{width:20px;height:20px}
+#desk .q76 p{margin:8px 0 0;font-size:16px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:350px){#desk .acts76{gap:6px}#desk .acts76 button{font-size:13px;gap:4px}}
