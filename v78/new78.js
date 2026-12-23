@@ -1,7 +1,11 @@
 // Swipe from right to left to go back, on every screen that is not a question.
 // It presses the way back that the screen already has, so the result is always the same as the button.
+let swipes78=false,backs78=false;
+// Every question bank starts its own copy of the quiz. The finger always belongs to the newest copy.
+function own78(name){window[name]?.abort();window[name]=new AbortController;return window[name].signal}
 function back78(){
- if(window.backEbo78)return;window.backEbo78=true;
+ if(backs78)return;backs78=true;
+ const signal=own78("back78Stop");
  let g=null,busy=false;
  const root=document.documentElement,
  calm=()=>document.body.classList.contains("reduce50")||matchMedia("(prefers-reduced-motion:reduce)").matches,
@@ -53,8 +57,8 @@ function back78(){
   if(busy||!open()||e.target.closest?.("input,textarea,select,header"))return;
   const t=e.touches[0];
   g={screen:Pe,x0:t.clientX,y0:t.clientY,x:0,v:0,at:e.timeStamp,locked:false}
- },{capture:true,passive:true});
- document.addEventListener("touchmove",move,{capture:true,passive:false});
- document.addEventListener("touchend",end,{capture:true,passive:false});
- document.addEventListener("touchcancel",drop,{capture:true,passive:true})
+ },{capture:true,passive:true,signal});
+ document.addEventListener("touchmove",move,{capture:true,passive:false,signal});
+ document.addEventListener("touchend",end,{capture:true,passive:false,signal});
+ document.addEventListener("touchcancel",drop,{capture:true,passive:true,signal})
 }
