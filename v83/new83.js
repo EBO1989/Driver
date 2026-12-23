@@ -42,7 +42,7 @@
   const rows=els=>els.reduce((n,x)=>n+Math.round(x.offsetHeight/num(getComputedStyle(x).lineHeight)),0);
   const save=(els,set)=>{
    let best=1,cost=1/0;
-   for(let v=1;v>.855;v-=.02){set(v);apply(0);const n=rows(els)+(1-v)*5;if(n<cost-.01){cost=n;best=v}}
+   for(let v=1;v>.835;v-=.02){set(v);apply(0);const n=rows(els)+(1-v)*5;if(n<cost-.01){cost=n;best=v}}
    set(best)
   };
   save(items.map(i=>i.querySelector(".t")||i),v=>{k=v});

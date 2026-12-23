@@ -233,7 +233,7 @@ html.student71 body:not(:has(#prev)) main{touch-action:pan-y}
 .fit82 .driveHero .driveMeter div{height:100%;border-radius:3px 0 0 3px;background:linear-gradient(270deg,#2f7bff,#8b5cf6)}
 .fit82 .driveHero #scorePanel{align-self:center;color:#5a78ad}
 .fit82 article{padding-top:2px}
-.fit82 .driveTools button,.fit82 .driveTools #questionReport,.fit82 .driveTools .mark.on{font-size:0;gap:7px;min-height:38px;padding:0 2px;background:none;border:0;border-radius:10px;box-shadow:none;color:#4c6183;font-weight:500;transition:transform .15s}
+.fit82 .driveTools button,.fit82 .driveTools #explain,.fit82 .driveTools #questionReport,.fit82 .driveTools .mark.on{font-size:0;gap:7px;min-height:38px;padding:0 2px;background:none;border:0;border-radius:10px;box-shadow:none;color:#4c6183;font-weight:500;transition:transform .15s}
 .fit82 .driveTools button:active{transform:scale(.95)}
 .fit82 .driveTools button svg,.fit82 .driveTools .mark span{display:none}
 .fit82 .driveTools button:before{content:"";width:22px;height:22px;flex:none;background:linear-gradient(45deg,#8b5cf6,#2f7bff);-webkit-mask:var(--i83);mask:var(--i83)}
