@@ -1,5 +1,5 @@
 """Replaces the 3-answer questions in the live driving bank. Usage: python3 swap3.py check | apply | restore"""
-import json, os, subprocess, sys, time, urllib.error, urllib.request
+import json, os, re, subprocess, sys, time, urllib.error, urllib.request
 API = 'https://firestore.googleapis.com/v1/projects/driver-ebo/databases/(default)/documents/banks/drive'
 HERE = os.path.dirname(os.path.abspath(__file__))
 BACKUP = os.path.join(HERE, 'drive-bank-before.json')
@@ -11,6 +11,13 @@ def call(url, body=None):
     for k, v in (('Authorization', 'Bearer ' + TOKEN), ('x-goog-user-project', 'driver-ebo'), ('Content-Type', 'application/json')): r.add_header(k, v)
     try: return json.load(urllib.request.urlopen(r, timeout=60))
     except urllib.error.HTTPError as e: stop(f'{e.code} {e.read().decode()[:400]}')
+
+def words(b, n, text):
+    """Hard-word notes of question n that still appear in its new text."""
+    plain = lambda t: t.replace('״', '"').replace('׳', "'").replace('מאט', 'מאיט')
+    text = plain(text)
+    short = lambda t: re.split(r'[ (]', plain(t))[0]
+    return [k for k in b['i'][n - 1] if short(b['g'][k][0])[:5].rstrip('הת') in text]
 
 def three(b): return [i + 1 for i, r in enumerate(b['q']) if len(r) == 4 and i + 1 not in b['removed']]
 
@@ -26,6 +33,10 @@ def change(b, data):
         n = int(i)
         b['q'][n - 1] = row
         b['x'][n - 1] = data['x'][i]
+        if n <= len(b['i']) and b['i'][n - 1]:
+            kept = words(b, n, ' '.join(row + data['x'][i]))
+            if kept != b['i'][n - 1]: print('word notes', n, 'dropped', [b['g'][k][0] for k in b['i'][n - 1] if k not in kept])
+            b['i'][n - 1] = kept
         b['edited'][i] = b['edited'].get(i, 0) + 1
         if n in b['removed']: b['removed'].remove(n)
     b['removed'] += bin_
